@@ -850,8 +850,8 @@ nfoia = len(reqs_all)
 search_index = [
   {'t': 'Write-ups', 'type': 'Explore', 'u': 'writeups/', 'm': 'All long-form NORJAK investigative reports', 's': S.get('intro', '')},
   {'t': S['timeline']['title'], 'type': 'Explore', 'u': S['timeline']['href'], 'm': 'Interactive minute-by-minute Flight 305 timeline (246 entries)', 's': S['timeline']['summary']},
-  {'t': 'Subfiles Explorer (1–1,062)', 'type': 'Explore', 'u': 'subfiles/', 'm': 'All 1,062 NORJAK suspect and investigative subfiles with 40 portraits and 2,086 FBI pages', 's': 'subfiles suspects portraits redaction finder cohorts 1062 work copy'},
-  {'t': 'FBI Files (OCR Text & Database)', 'type': 'Explore', 'u': 'downloads/', 'm': 'All 122 FBI Vault parts, 44,238 pages searchable OCR text and SQLite downloads', 's': 'downloads ocr sqlite zip fbi vault 122 parts 44238 pages'},
+  {'t': 'Subfiles Explorer (1–1,062)', 'type': 'Explore', 'u': 'subfiles/', 'm': 'All 1,062 NORJAK suspect and investigative subfiles with 40 portraits and 5,368 FBI pages', 's': 'subfiles suspects portraits redaction finder cohorts 1062 work copy'},
+  {'t': 'FBI Files (OCR Text & Database)', 'type': 'Explore', 'u': 'downloads/', 'm': 'All 123 FBI Vault parts, 44,755 pages searchable OCR text and SQLite downloads', 's': 'downloads ocr sqlite zip fbi vault 123 parts 44755 pages'},
   {'t': 'FOIA Tracker', 'type': 'Explore', 'u': 'foia/', 'm': f'{nfoia} primary-source FBI FOIA requests with live daily counters', 's': S.get('foia', {}).get('intro', '')},
   {'t': 'Feedback & Suggestions', 'type': 'Explore', 'u': 'feedback/', 'm': 'Submit anonymous corrections, leads, or future topic ideas', 's': 'feedback anonymous suggestions tips'},
 ]
@@ -917,8 +917,8 @@ body = f'''<section class="home"><div class="hero"><div class="fr"><div><img src
 <nav class="tiles" aria-label="Explore the archive">
 <a class="tile" href="writeups/"><span class="tk">Write-ups</span><span class="td">{len(reports)} long-form primary-source investigations on Flight 305, DNA testing, Elsinore, parachutes, and Tena Bar, each tied to FBI Vault pages</span><span class="tg">Read reports →</span></a>
 <a class="tile hot" href="{S["timeline"]["href"]}"><span class="tk">Timeline</span><span class="td">Flight 305 minute by minute: 246 entries from Portland to Reno, each beside the FBI page it comes from</span><span class="tg">Open the wheel →</span></a>
-<a class="tile" href="subfiles/"><span class="tk">Subfiles (1–1,062)</span><span class="td">Every NORJAK suspect and investigative subfile, named and searchable, with 40 suspect portraits and 2,086 linked FBI pages in an in-site viewer</span><span class="tg">Explore →</span></a>
-<a class="tile" href="downloads/"><span class="tk">FBI Files</span><span class="td">All 44,238 pages of the FBI's Cooper file as searchable OCR text, with direct links to every scan on the FBI Vault</span><span class="tg">Download →</span></a>
+<a class="tile" href="subfiles/"><span class="tk">Subfiles (1–1,062)</span><span class="td">Every NORJAK suspect and investigative subfile, named and searchable, with 40 suspect portraits and 5,368 linked FBI pages in an in-site viewer</span><span class="tg">Explore →</span></a>
+<a class="tile" href="downloads/"><span class="tk">FBI Files</span><span class="td">All 44,755 pages of the FBI's Cooper file as searchable OCR text, with direct links to every scan on the FBI Vault</span><span class="tg">Download →</span></a>
 <a class="tile" href="foia/"><span class="tk">FOIA Tracker</span><span class="td">{nfoia} FOIA requests hunting missing serials, DNA bench notes, radio tapes, and unredacted files, with live daily wait counters</span><span class="tg">Track requests →</span></a>
 </nav>
 <p class="fbnote">Thoughts on a write-up, or a topic you'd like covered next? <a href="feedback/">Leave feedback or a suggestion →</a></p></section>'''
@@ -1789,7 +1789,7 @@ if os.path.exists(parts_path):
   # Automatically derive verified topic tags per Vault Part from site.json items & FOIA requests
   part_topics = {}
   def add_part_topic(pnum, label):
-    if 1 <= pnum <= 122:
+    if 1 <= pnum <= 123:
       part_topics.setdefault(pnum, [])
       if label not in part_topics[pnum]:
         part_topics[pnum].append(label)
@@ -1878,13 +1878,13 @@ if os.path.exists(parts_path):
 <h1>The FBI files, searchable</h1><p class="sub">All {len(PARTS)} Vault parts, {total:,} pages, as OCR text</p>
 <p class="lede">The FBI Vault's D.B. Cooper release is a set of scanned PDFs whose built-in text is unusable. Every page was re-read with OCR (Tesseract, 300 dpi). Two downloads hold the result; the scans themselves stay on the FBI Vault, linked below.</p>
 <div class="dl-cards">
-<div class="card"><div class="meta">ZIP · 18 MB · {len(PARTS)} text files</div><h2>OCR text pack</h2><p>One plain-text file per Vault part. Every page starts with a header line, <code>==== Part 64 · PDF page 304 · Bates DB Cooper-27170 ====</code>, so any search hit tells you exactly which page to open. Search it with any editor that searches across files, or with grep.</p><div class="btns"><a class="btn" href="norjak-fbi-ocr-text.zip">Download the OCR text</a></div></div>
-<div class="card"><div class="meta">ZIP · 37 MB · SQLite</div><h2>Searchable database</h2><p>The same text in a SQLite database with a full-text index, plus a small Python search tool for phrases, words near each other, and sound-alike matches, e.g. <code>python3 search.py '"Tena Bar"'</code>. No extra packages needed.</p><div class="btns"><a class="btn alt" href="norjak-fbi-database.zip">Download the database</a></div></div>
+<div class="card"><div class="meta">ZIP · 19 MB · {len(PARTS)} text files</div><h2>OCR text pack</h2><p>One plain-text file per Vault part. Every page starts with a header line, <code>==== Part 64 · PDF page 304 · Bates DB Cooper-27170 ====</code>, so any search hit tells you exactly which page to open. Search it with any editor that searches across files, or with grep.</p><div class="btns"><a class="btn" href="norjak-fbi-ocr-text.zip">Download the OCR text</a></div></div>
+<div class="card"><div class="meta">ZIP · 38 MB · SQLite</div><h2>Searchable database</h2><p>The same text in a SQLite database with a full-text index, plus a small Python search tool for phrases, words near each other, and sound-alike matches, e.g. <code>python3 search.py '"Tena Bar"'</code>. No extra packages needed.</p><div class="btns"><a class="btn alt" href="norjak-fbi-database.zip">Download the database</a></div></div>
 </div>
 <section class="dl-subfiles-callout" aria-label="Subfiles Explorer cross-link">
   <div>
     <h2>Looking for a specific suspect or subfile?</h2>
-    <p>Browse all 1,062 NORJAK suspect and investigative subfiles, 40 suspect portraits, and 2,086 linked FBI Vault pages in the interactive Subfiles Explorer.</p>
+    <p>Browse all 1,062 NORJAK suspect and investigative subfiles, 40 suspect portraits, and 5,368 linked FBI Vault pages in the interactive Subfiles Explorer.</p>
   </div>
   <a class="btn" href="../subfiles/">Open Subfiles Explorer →</a>
 </section>
@@ -1911,7 +1911,7 @@ if os.path.exists(parts_path):
 
   os.makedirs(os.path.join(ROOT, 'downloads'), exist_ok=True)
   open(os.path.join(ROOT, 'downloads', 'index.html'), 'w', encoding='utf-8').write(
-    page('The FBI files, searchable · Thoughts in the Vortex', 'OCR text of all 44,238 pages of the FBI Vault D.B. Cooper file, labeled by Part, PDF page and Bates number.', dl, 1, 'assets/vortex_logo.jpg', active='downloads', canonical='downloads/')
+    page('The FBI files, searchable · Thoughts in the Vortex', 'OCR text of all 44,755 pages of the FBI Vault D.B. Cooper file, labeled by Part, PDF page and Bates number.', dl, 1, 'assets/vortex_logo.jpg', active='downloads', canonical='downloads/')
   )
 
 # Build /feedback/index.html and /feedback/admin/index.html

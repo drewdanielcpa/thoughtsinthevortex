@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../assets/vortex_logo.jpg">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="canonical" href="https://thoughtsinthevortex.com/subfiles/">
 <title>NORJAK Subfiles 1–1,062 Explorer · Thoughts in the Vortex</title>
 <meta name="description" content="Interactive index of all 1,062 FBI NORJAK (D.B. Cooper) subfiles (SE 164-81 / SE 164A-81), featuring 493 named or unmasked subfiles, calibrated redaction-box widths, source of lead, how ruled out, and linked FBI Vault pages.">
+<meta property="og:title" content="NORJAK Subfiles 1–1,062 Explorer · Thoughts in the Vortex">
+<meta property="og:description" content="Interactive index of all 1,062 FBI NORJAK (D.B. Cooper) subfiles (SE 164-81 / SE 164A-81), featuring 493 named or unmasked subfiles, calibrated redaction-box widths, source of lead, how ruled out, and linked FBI Vault pages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thoughtsinthevortex.com/subfiles/">
+<meta property="og:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@500;600;700&display=swap">
@@ -15,13 +25,15 @@
   --paper: #fffdf7;
   --paper-alt: #f5efe0;
   --ink: #211d1c;
-  --muted: #5d6b69;
+  --muted: #556361;
   --teal: #2f4a4c;
   --teal2: #466567;
   --teal-soft: #e6efee;
   --line: #d8d0bb;
   --line-strong: #bfb499;
-  --gold: #c47f0e;
+  --gold: #9a5b08;
+  --gold-fill: #8f4f06;
+  --gold-text: #7c3f00;
   --gold-soft: #fef3c7;
   --blue: #2b6cb0;
   --blue-soft: #dbeafe;
@@ -42,7 +54,26 @@ body {
   font: 15.5px/1.58 var(--serif);
 }
 a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--gold); }
+a:hover { color: var(--gold-text); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--gold-fill);
+  outline-offset: 2px;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
 /* Masthead matching thoughtsinthevortex.com */
@@ -58,52 +89,61 @@ header.top .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px 18px;
   padding-top: 10px;
   padding-bottom: 10px;
   flex-wrap: wrap;
 }
-.brand-group { display: flex; align-items: center; gap: 11px; }
+.brand-group { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
 .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid #9fb6b2;
   background: #1f3436;
+  display: block;
 }
 .brand {
   font-family: var(--sans);
   font-weight: 600;
-  letter-spacing: .5px;
+  letter-spacing: .4px;
   color: #f2ead3;
   text-decoration: none;
-  font-size: 16.5px;
+  font-size: 15.5px;
+  white-space: nowrap;
 }
 .brand:hover { color: #fff; }
-header.top nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+header.top nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 header.top nav a {
   font-family: var(--sans);
   font-size: 13.5px;
+  font-weight: 500;
   color: #dfe8e5;
   text-decoration: none;
-  margin-left: 10px;
+  white-space: nowrap;
+  padding: 3px 0;
+  border-bottom: 2px solid transparent;
+  transition: color .14s, border-color .14s;
 }
-header.top nav a:hover { color: #fff; }
-.top-tab-btn {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
-  background: rgba(255,255,255,0.08);
-  color: #e9efe9;
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 5px;
-  padding: 5px 11px;
-  cursor: pointer;
-  transition: all .14s;
+header.top nav a:hover { color: #fff; border-bottom-color: rgba(244,198,118,.55); }
+header.top nav a[aria-current="page"] { color: #fff; font-weight: 600; border-bottom-color: #f4c676; }
+header.top a:focus-visible { outline: 2.5px solid #f4c676; outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 680px) {
+  header.top { position: static; }
+  header.top .wrap { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding-top: 9px; padding-bottom: 6px; }
+  header.top nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    min-height: 38px;
+    align-items: center;
+    scrollbar-width: none;
+  }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top nav a { padding: 6px 0; }
 }
-.top-tab-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
-.top-tab-btn.active { background: #f2ead3; color: var(--teal); border-color: #f2ead3; font-weight: 600; }
 
 .crumb { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 18px 0 4px; }
 .hero-head {
@@ -136,9 +176,9 @@ h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.14; margin: 2px 0 4px; 
   gap: 6px;
   transition: all .14s;
 }
-.btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn:hover { background: var(--gold-fill); border-color: var(--gold-fill); color: #fff; }
 .btn.alt { background: var(--paper); color: var(--teal); border: 1.5px solid var(--teal); }
-.btn.alt:hover { border-color: var(--gold); color: var(--gold); background: #fff; }
+.btn.alt:hover { border-color: var(--gold-text); color: var(--gold-text); background: #fff; }
 .btn.sm { font-size: 12px; padding: 4px 9px; }
 
 /* Interactive KPI Stat Cards */
@@ -167,7 +207,7 @@ h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.14; margin: 2px 0 4px; 
 .stat-card.blue { border-top-color: var(--blue); }
 .stat-card .num { font-family: var(--sans); font-size: 27px; font-weight: 700; color: var(--teal); line-height: 1.08; }
 .stat-card.green .num { color: var(--green); }
-.stat-card.gold .num { color: var(--gold); }
+.stat-card.gold .num { color: var(--gold-text); }
 .stat-card.blue .num { color: var(--blue); }
 .stat-card .lbl { font-family: var(--sans); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .75px; color: var(--muted); margin-top: 4px; }
 .stat-card .subl { font-family: var(--serif); font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
@@ -242,7 +282,7 @@ h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.14; margin: 2px 0 4px; 
 
 .ctrl-grid {
   display: grid;
-  grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(145px, 1fr)) auto;
+  grid-template-columns: minmax(200px, 1.3fr) minmax(175px, 1fr) minmax(240px, 1.35fr) minmax(185px, 1fr) auto;
   gap: 9px;
   align-items: center;
 }
@@ -259,7 +299,6 @@ h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.14; margin: 2px 0 4px; 
   padding: 7px 10px;
 }
 .ctrl-grid input:focus, .ctrl-grid select:focus, .rf-controls input:focus, .rf-controls select:focus {
-  outline: none;
   border-color: var(--teal);
   box-shadow: 0 0 0 2px rgba(47,74,76,0.12);
 }
@@ -290,7 +329,29 @@ h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.14; margin: 2px 0 4px; 
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 6px;
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#view-redaction-finder .table-shell {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.rf-table { min-width: 780px; }
+.scroll-hint {
+  display: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--teal2);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 12px;
+}
+@media (max-width: 820px) {
+  .scroll-hint { display: block; }
+  .scroll-hint + .table-shell { border-top-left-radius: 0; border-top-right-radius: 0; }
 }
 table.sub-table {
   width: 100%;
@@ -311,7 +372,7 @@ table.sub-table thead th {
   white-space: nowrap;
 }
 table.sub-table thead th.sortable { cursor: pointer; user-select: none; }
-table.sub-table thead th.sortable:hover { color: var(--gold); }
+table.sub-table thead th.sortable:hover { color: var(--gold-text); }
 table.sub-table tbody tr {
   border-bottom: 1px solid #ebe4d1;
   cursor: pointer;
@@ -439,7 +500,7 @@ table.sub-table td {
   cursor: pointer;
   user-select: none;
 }
-.status-glossary summary:hover { color: var(--gold); }
+.status-glossary summary:hover { color: var(--gold-text); }
 .glossary-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -576,7 +637,7 @@ body.drawer-open { overflow: hidden; }
   padding: 5px 10px;
   cursor: pointer;
 }
-.drawer-nav button:hover:not(:disabled) { background: var(--gold); border-color: var(--gold); }
+.drawer-nav button:hover:not(:disabled) { background: var(--gold-fill); border-color: var(--gold-fill); }
 .drawer-nav button:disabled { opacity: .4; cursor: default; }
 @media (max-width: 600px) {
   .drawer-head { flex-wrap: wrap; padding: 10px 14px; }
@@ -668,9 +729,9 @@ body.drawer-open { overflow: hidden; }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .02em;
-  color: var(--gold);
+  color: var(--gold-text);
 }
-.doc-tab.active .dt-date { color: #f6dfa0; }
+.doc-tab.active .dt-date { color: #f4c676; }
 .doc-tab .dt-date.est { font-weight: 600; font-style: italic; }
 .doc-nav, .page-nav {
   display: flex;
@@ -705,7 +766,7 @@ body.drawer-open { overflow: hidden; }
   white-space: nowrap;
 }
 .nav-btn.alt { background: #fff; color: var(--teal); border-color: var(--line-strong); }
-.nav-btn.next-doc { background: var(--gold); border-color: var(--gold); }
+.nav-btn.next-doc { background: var(--gold-fill); border-color: var(--gold-fill); }
 .nav-btn:disabled { opacity: .35; cursor: default; }
 .viewer-stage.has-pnav { border-radius: 0; }
 .viewer-bar {
@@ -739,7 +800,7 @@ body.drawer-open { overflow: hidden; }
   padding: 4px 8px;
   cursor: pointer;
 }
-.v-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.v-btn:hover:not(:disabled) { border-color: var(--gold-text); color: var(--gold-text); }
 .v-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 .v-btn:disabled { opacity: .42; cursor: default; }
 .v-select {
@@ -857,6 +918,47 @@ body.drawer-open { overflow: hidden; }
   padding: 16px 18px;
   margin-bottom: 16px;
 }
+.rf-slot-banner {
+  background: var(--teal-soft);
+  border: 1px solid #9fb6b2;
+  border-left: 4px solid var(--teal);
+  border-radius: 5px;
+  padding: 9px 12px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.rf-slot-banner b { color: var(--teal); }
+.rf-row-target { background: #fdf6e3; }
+.cross-links {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.cross-links-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+}
+.cross-links a { font-weight: 500; text-decoration: none; border-bottom: 1px solid transparent; }
+.cross-links a:hover { border-bottom-color: var(--gold-text); }
 .rf-controls {
   display: grid;
   grid-template-columns: minmax(240px, 2fr) repeat(2, minmax(150px, 1fr)) auto;
@@ -985,25 +1087,31 @@ footer {
   .mobile-cards { display: flex; }
 }
 @media (max-width: 600px) {
-  .stats-grid, .cohort-cards, .ctrl-grid, .rf-controls, .kv-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; }
+  .stat-card { padding: 10px 11px; }
+  .stat-card .num { font-size: 22px; }
+  .stat-card .lbl { font-size: 10.5px; letter-spacing: .5px; }
+  .stat-card .subl { font-size: 11.5px; line-height: 1.3; }
+  .cohort-cards, .ctrl-grid, .rf-controls, .kv-grid { grid-template-columns: 1fr; }
   .wrap { padding: 0 14px; }
   .drawer { width: 100vw; }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
     <div class="brand-group">
-      <img class="brand-logo" src="../assets/vortex_logo.jpg" alt="Thoughts in the Vortex">
+      <img class="brand-logo" src="../assets/favicon-32.png" alt="" width="28" height="28">
       <a class="brand" href="../">THOUGHTS IN THE VORTEX</a>
     </div>
-    <nav><a href="../writeups/">Write-ups</a><a href="../timeline/">Timeline</a><a href="./" aria-current="page" style="color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/">FOIA</a><a href="../feedback/">Feedback</a></nav>
+    <nav aria-label="Primary"><a href="../writeups/">Write-ups</a><a href="../timeline/">Timeline</a><a href="./" aria-current="page">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/">FOIA</a><a href="../feedback/">Feedback</a></nav>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main-content" class="wrap">
   <div class="crumb"><a href="../">Home</a> › NORJAK Subfile Explorer (1–1,062)</div>
 
   <div class="hero-head">
@@ -1165,6 +1273,7 @@ footer {
 
     <div class="rf-box">
       <h3>Test Any Suspect Name or Lead Title Against All Redacted Subfile Boxes</h3>
+      <div class="rf-slot-banner" id="rf-slot-banner" hidden></div>
       <div class="rf-controls">
         <div class="rf-field">
           <label for="rf-input">Suspect Name or Phrase to Test</label>
@@ -1222,8 +1331,9 @@ footer {
       <div class="rf-readout" id="rf-readout"></div>
     </div>
 
+    <div class="scroll-hint" aria-hidden="true">Swipe table horizontally to see calibrated box width, era, grade, and Inspect →</div>
     <div class="table-shell">
-      <table class="sub-table">
+      <table class="sub-table rf-table">
         <thead>
           <tr>
             <th>Sub #</th>
@@ -1256,8 +1366,9 @@ footer {
       </div>
       <input type="search" id="mat-search" placeholder="Filter 36 suspects…" aria-label="Filter 36-suspect matrix" style="font:13px var(--sans);padding:6px 10px;border:1.5px solid var(--line);border-radius:5px;background:#fff;min-width:220px">
     </div>
+    <div class="scroll-hint" aria-hidden="true">Swipe table horizontally to view all suspect assessment columns →</div>
     <div class="table-shell" style="overflow-x:auto">
-      <table class="sub-table">
+      <table class="sub-table rf-table">
         <thead>
           <tr>
             <th>Suspect &amp; Era</th>
@@ -1271,6 +1382,14 @@ footer {
       </table>
     </div>
   </section>
+
+  <nav class="cross-links" aria-label="Related investigations">
+    <span class="cross-links-lbl">Related research</span>
+    <a href="../r/500-down-556-to-go/">500 Down, 556 to Go (Subfile Index Report)</a>
+    <a href="../r/elsinore-ghost/">The Elsinore Ghost (Sub #394)</a>
+    <a href="../timeline/">Flight 305 Timeline Wheel</a>
+    <a href="../foia/">FOIA Tracker</a>
+  </nav>
 </main>
 
 <!-- Slide-Over Subfile Drill-Down Drawer -->
@@ -1282,6 +1401,7 @@ footer {
         <h2 id="drawer-title">Subfile Details</h2>
       </div>
       <div class="drawer-nav">
+        <button type="button" id="d-copy-link" title="Copy direct link to this subfile">Copy Link</button>
         <button type="button" id="d-wide" title="Expand or shrink reader width">⤢ Wide</button>
         <button type="button" id="d-prev" title="Previous subfile in list">‹ Prev sub</button>
         <button type="button" id="d-next" title="Next subfile in list">Next sub ›</button>
@@ -1446,8 +1566,53 @@ footer {
     page: 1,
     pageSize: 100,
     filtered: SUBS.slice(),
-    selectedNo: null
+    selectedNo: null,
+    rfSlotContext: null
   };
+  let lastDrawerTrigger = null;
+
+  function formatIdxSrc(rawSrc) {
+    const clean = String(rawSrc || "").replace(/^\[|\]$/g, "").trim();
+    if (!clean) return "Index Record";
+    const map = {
+      "Both": "Parts 90 & 106",
+      "P106": "Part 106 Master List",
+      "P106 only": "Part 106 Master List",
+      "P90 only": "Part 90 Grade List",
+      "Redacted": "Redacted on Index Lists",
+      "Both; lic in P106": "Parts 90 & 106 (license in Part 106)",
+      "P106 prefix; P90 note": "Part 106 prefix; Part 90 note",
+      "P106; suffix in P90": "Part 106; suffix in Part 90",
+      "P106; (PH) in P90": "Part 106; (PH) in Part 90",
+      "P106 ACS p.108": "Part 106 ACS p. 108",
+      "Part 77 EC": "Part 77 EC",
+      "Part 77 EC & Lab Rpt": "Part 77 EC & Lab Report",
+      "Part 77 & Part 52 ECs": "Parts 77 & 52 ECs"
+    };
+    return map[clean] || clean.replace(/\bP106\b/g, "Part 106").replace(/\bP90\b/g, "Part 90");
+  }
+
+  function eraValueForSub(no) {
+    if (no >= 1 && no <= 514) return "1-514";
+    if (no >= 515 && no <= 860) return "515-860";
+    if (no >= 861 && no <= 998) return "861-998";
+    return "999-1062";
+  }
+
+  function scrollToResultsTop() {
+    const target = document.getElementById("results-summary") || document.getElementById("mobile-cards");
+    if (target && target.scrollIntoView) {
+      target.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+
+  function parseSubfileHash() {
+    const raw = (location.hash || "").replace(/^#/, "").trim();
+    const m = raw.match(/^(?:sub=)?(\d{1,4})$/i);
+    if (!m) return null;
+    const n = parseInt(m[1], 10);
+    return SUB_BY_NO.has(n) ? n : null;
+  }
 
   function esc(str) {
     if (str === null || str === undefined) return "";
@@ -1498,9 +1663,6 @@ footer {
       const active = btn.getAttribute("data-tab") === tabName;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    document.querySelectorAll(".top-tab-btn").forEach(function(btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-top-tab") === tabName);
     });
     if (tabName === "redaction-finder") renderRedactionFinder();
     if (tabName === "cohorts") renderCohortsAndMatrix();
@@ -1724,15 +1886,36 @@ footer {
   }
 
   // Drill-Down Drawer
-  function openSubfile(subNo) {
+  function openSubfile(subNo, opts) {
     const s = SUB_BY_NO.get(Number(subNo));
     if (!s) return;
+    const backdrop = document.getElementById("drawer-backdrop");
+    const wasOpen = backdrop.classList.contains("open");
+    if (!wasOpen) {
+      lastDrawerTrigger = (opts && opts.triggerEl) || document.activeElement;
+    }
     state.selectedNo = s.no;
     renderTable();
+    if (!(opts && opts.skipHash)) {
+      try {
+        if (location.hash !== "#" + s.no) history.replaceState(null, "", "#" + s.no);
+      } catch (e) {}
+    }
 
     document.getElementById("drawer-kicker").textContent =
       (s.no >= 999 ? "SE 164A-81" : "SE 164-81") + " · SUBFILE #" + s.no + " · " + s.eraShort;
     document.getElementById("drawer-title").textContent = s.name;
+
+    const copyLinkBtn = document.getElementById("d-copy-link");
+    if (copyLinkBtn) {
+      copyLinkBtn.textContent = "Copy Link";
+      copyLinkBtn.onclick = function() {
+        const directUrl = location.origin + location.pathname + "#" + s.no;
+        copyText(directUrl, "link to Subfile #" + s.no);
+        copyLinkBtn.textContent = "Copied";
+        setTimeout(function() { if (copyLinkBtn.isConnected) copyLinkBtn.textContent = "Copy Link"; }, 1800);
+      };
+    }
 
     // Prev/Next in current filtered list
     const idx = state.filtered.findIndex(function(x) { return x.no === s.no; });
@@ -1856,7 +2039,7 @@ footer {
       '<div class="d-section">' +
         '<h3>Base-Level Subfile Overview</h3>' +
         '<div class="kv-grid">' +
-          '<div class="kv-item"><div class="k">Raw Index Entry (' + esc(s.idxSrc) + ')</div><div class="v">' + esc(s.raw) + '</div></div>' +
+          '<div class="kv-item"><div class="k">Raw Index Entry (' + esc(formatIdxSrc(s.idxSrc)) + ')</div><div class="v">' + esc(s.raw) + '</div></div>' +
           '<div class="kv-item"><div class="k">Category</div><div class="v">' + esc(s.cat) + '</div></div>' +
           '<div class="kv-item"><div class="k">Source of Lead</div><div class="v">' + esc(s.srcLead) + '</div></div>' +
           '<div class="kv-item"><div class="k">How Ruled Out / Disposition</div><div class="v">' + esc(s.ruledOut) + '</div></div>' +
@@ -2012,8 +2195,8 @@ footer {
         loadOcrForPage(curDoc.part, curPg, function(ocrPreview) {
           stage.innerHTML =
             '<div class="scan-fallback-card">' +
-              '<div style="font-family:var(--sans);font-weight:600;color:var(--teal);margin-bottom:4px">Page Scan Staged for Local Batch Render — Part ' + curDoc.part + ', Page ' + curPg + '</div>' +
-              '<div style="color:var(--muted);line-height:1.48">This standalone preview embeds all 42 Master Index &amp; ACS scans plus sample serials to stay lightweight. On <code>thoughtsinthevortex.com/subfiles/</code>, running <code>3_BUILD_SUBFILE_VAULT_PAGES.bat</code> renders <code>subfiles/pages/' + pageKey(curDoc.part, curPg) + '.webp</code> automatically from your local FBI Vault PDFs.</div>' +
+              '<div style="font-family:var(--sans);font-weight:600;color:var(--teal);margin-bottom:4px">Vault Page Scan Not Yet Available — Part ' + curDoc.part + ', Page ' + curPg + '</div>' +
+              '<div style="color:var(--muted);line-height:1.48">Vault page scan not yet available for this entry. Switch to <b>OCR Text</b> to read the privacy-screened transcript, or open the original release on the FBI Vault.</div>' +
               (ocrPreview ? '<pre style="margin:12px 0 0;padding:12px;background:#fffdf7;border:1px solid var(--line);border-radius:4px;font:12px/1.5 var(--mono);white-space:pre-wrap;max-height:280px;overflow:auto">' + esc(ocrPreview) + '</pre>' : '') +
               '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' +
                 '<a class="btn sm" href="' + esc(curDoc.vaultUrl) + '" target="_blank" rel="noopener">Open Part ' + curDoc.part + ' PDF on FBI Vault (Page ' + curPg + ') ↗</a>' +
@@ -2030,8 +2213,8 @@ footer {
       img.onerror = function() {
         stage.innerHTML =
           '<div class="scan-fallback-card">' +
-            '<div style="font-family:var(--sans);font-weight:600;color:var(--teal);margin-bottom:4px">Scan Not Yet Generated Locally (<code>' + pageKey(curDoc.part, curPg) + '.webp</code>)</div>' +
-            '<div style="color:var(--muted);line-height:1.48">Run <code>3_BUILD_SUBFILE_VAULT_PAGES.bat</code> once against your local <code>FBI Vault PDFs</code> folder to populate this scan, or click <b>OCR Text</b> above to read the privacy-screened transcript right now.</div>' +
+            '<div style="font-family:var(--sans);font-weight:600;color:var(--teal);margin-bottom:4px">Vault Page Scan Not Yet Available</div>' +
+            '<div style="color:var(--muted);line-height:1.48">Vault page scan not yet available for this entry. Click <b>OCR Text</b> below to read the privacy-screened transcript, or open Part ' + curDoc.part + ' directly on the FBI Vault.</div>' +
             '<div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">' +
               '<button type="button" class="btn sm" id="v-fallback-ocr">Read OCR Transcript</button>' +
               '<a class="btn alt sm" href="' + esc(curDoc.vaultUrl) + '" target="_blank" rel="noopener">Open Part ' + curDoc.part + ' on FBI Vault ↗</a>' +
@@ -2129,11 +2312,26 @@ footer {
 
     document.getElementById("drawer-backdrop").classList.add("open");
     document.body.classList.add("drawer-open");
+    if (!wasOpen) {
+      const closeBtn = document.getElementById("d-close");
+      if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+    }
   }
 
-  function closeDrawer() {
-    document.getElementById("drawer-backdrop").classList.remove("open");
+  function closeDrawer(opts) {
+    const backdrop = document.getElementById("drawer-backdrop");
+    if (!backdrop.classList.contains("open")) return;
+    backdrop.classList.remove("open");
     document.body.classList.remove("drawer-open");
+    if (!(opts && opts.skipHash)) {
+      try {
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      } catch (e) {}
+    }
+    if (lastDrawerTrigger && lastDrawerTrigger.isConnected && typeof lastDrawerTrigger.focus === "function") {
+      try { lastDrawerTrigger.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lastDrawerTrigger = null;
   }
 
   // ==================== REDACTION FINDER LOGIC ====================
@@ -2156,7 +2354,30 @@ footer {
     return out;
   }
 
+  function renderSlotBanner() {
+    const banner = document.getElementById("rf-slot-banner");
+    const ctx = state.rfSlotContext;
+    if (!ctx) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    banner.hidden = false;
+    const widthTxt = ctx.estChars !== null ? (ctx.estChars.toFixed(1) + " chars") : "unmeasured";
+    banner.innerHTML =
+      '<span><b>Testing Subfile #' + ctx.no + '</b> · Era ' + esc(ctx.eraShort) + ' · Calibrated box width: <b>' + esc(widthTxt) + '</b> (' + esc(ctx.prec) + '). Type a candidate name below to check its fit.</span>' +
+      '<button type="button" class="btn alt sm" id="rf-clear-slot">Clear slot filter</button>';
+    const clr = document.getElementById("rf-clear-slot");
+    if (clr) {
+      clr.onclick = function() {
+        state.rfSlotContext = null;
+        renderRedactionFinder();
+      };
+    }
+  }
+
   function renderRedactionFinder() {
+    renderSlotBanner();
     const raw = document.getElementById("rf-input").value;
     const tol = parseFloat(document.getElementById("rf-tol").value) || 1.5;
     const era = document.getElementById("rf-era").value;
@@ -2166,14 +2387,56 @@ footer {
     const variants = buildNameVariants(raw, autoSusp);
     const readout = document.getElementById("rf-readout");
     const tbody = document.getElementById("rf-tbody");
+    const slotCtx = state.rfSlotContext;
 
     if (!variants.length) {
+      if (slotCtx && slotCtx.estChars !== null) {
+        const targetW = slotCtx.estChars;
+        const siblings = SUBS.filter(function(s) {
+          if (s.estChars === null) return false;
+          if (s.no !== slotCtx.no && s.visCode !== 3 && s.visCode !== 2) return false;
+          if (era === "1-514" && (s.no < 1 || s.no > 514)) return false;
+          if (era === "515-860" && (s.no < 515 || s.no > 860)) return false;
+          if (era === "861-998" && (s.no < 861 || s.no > 998)) return false;
+          if (era === "999-1062" && s.no < 999) return false;
+          const isSingle = (s.precCode === 1 || s.precCode === 2);
+          const isBlock = (s.precCode === 3 || s.precCode === 4);
+          if (s.no !== slotCtx.no && !isSingle && !(incBlocks && isBlock)) return false;
+          return Math.abs(s.estChars - targetW) <= tol;
+        }).sort(function(a, b) {
+          if (a.no === slotCtx.no) return -1;
+          if (b.no === slotCtx.no) return 1;
+          return Math.abs(a.estChars - targetW) - Math.abs(b.estChars - targetW) || (a.no - b.no);
+        });
+        readout.innerHTML =
+          '<div><b>Target Slot:</b> <code style="background:#efe8d3;padding:2px 7px;border-radius:4px">Subfile #' + slotCtx.no + ' = <b>' + targetW.toFixed(1) + 'c</b></code></div>' +
+          '<div><b>Comparable Boxes (±' + tol.toFixed(1) + 'c in selected era):</b> <span style="color:var(--teal);font-weight:700">' + siblings.length + '</span></div>';
+        tbody.innerHTML = siblings.slice(0, 120).map(function(s) {
+          const isTarget = s.no === slotCtx.no;
+          const delta = s.estChars - targetW;
+          const sign = delta >= 0 ? "+" : "";
+          const badge = isTarget
+            ? '<span class="badge unm">Selected Slot (' + targetW.toFixed(1) + 'c)</span>'
+            : '<span class="badge red1l">Δ ' + sign + delta.toFixed(1) + 'c vs Sub #' + slotCtx.no + '</span>';
+          return (
+            '<tr data-sub="' + s.no + '"' + (isTarget ? ' class="rf-row-target"' : '') + '>' +
+              '<td class="sub-num-cell">#' + s.no + '<span class="era-mini">' + esc(s.eraShort) + '</span></td>' +
+              '<td><div style="font-family:var(--mono);font-size:13px;font-weight:600">' + esc(s.name) + '</div><div style="margin-top:3px">' + badge + '</div></td>' +
+              '<td><span style="font-family:var(--mono);font-size:12.5px;font-weight:600">' + s.estChars.toFixed(1) + 'c</span></td>' +
+              '<td style="font-size:12.5px;color:#3c3836">' + esc(s.seqLoc) + '</td>' +
+              '<td style="font-size:12.5px;color:#3c3836">' + gradeBadgeHtml(s) + esc(s.fitCand || s.ruledOut) + '</td>' +
+              '<td><button type="button" class="vault-btn" data-open-sub="' + s.no + '">Inspect →</button></td>' +
+            '</tr>'
+          );
+        }).join("");
+        return;
+      }
       readout.innerHTML = "<span>Enter a suspect name or phrase above to measure its 10-pitch Courier width against all redacted subfiles.</span>";
       tbody.innerHTML = "";
       return;
     }
 
-    // Check if already Index-Visible or Unmasked!
+    // Check if already Index-Visible or Unmasked
     const qLow = raw.trim().toLowerCase();
     const alreadyKnown = SUBS.filter(function(s) {
       return (s.visCode <= 2) && qLow.length >= 4 && s.name.toLowerCase().indexOf(qLow) >= 0;
@@ -2183,8 +2446,8 @@ footer {
     for (let i = 0; i < SUBS.length; i++) {
       const s = SUBS[i];
       if (s.estChars === null) continue;
-      // Include Redacted + Blind-Proof Unmasked slots (like 62, 394, 481) so users can see live validation!
-      if (s.visCode !== 3 && s.visCode !== 2 && s.no !== 394 && s.no !== 95 && s.no !== 748 && s.no !== 783) continue;
+      // Include Redacted + Blind-Proof Unmasked slots (like 62, 394, 481) so users can see live validation
+      if (s.visCode !== 3 && s.visCode !== 2 && s.no !== 394 && s.no !== 95 && s.no !== 748 && s.no !== 783 && (!slotCtx || s.no !== slotCtx.no)) continue;
 
       if (era === "1-514" && (s.no < 1 || s.no > 514)) continue;
       if (era === "515-860" && (s.no < 515 || s.no > 860)) continue;
@@ -2220,6 +2483,10 @@ footer {
     }
 
     matches.sort(function(a, b) {
+      if (slotCtx) {
+        if (a.s.no === slotCtx.no) return -1;
+        if (b.s.no === slotCtx.no) return 1;
+      }
       if (a.isSingle !== b.isSingle) return a.isSingle ? -1 : 1;
       return Math.abs(a.delta) - Math.abs(b.delta) || (a.s.no - b.s.no);
     });
@@ -2228,13 +2495,26 @@ footer {
       return '<code style="background:#efe8d3;padding:2px 7px;border-radius:4px">' + esc(v.text) + ' = <b>' + v.len + 'c</b></code>';
     }).join(" ");
 
+    let slotFitNote = "";
+    if (slotCtx && slotCtx.estChars !== null) {
+      const targetMatch = matches.find(function(m) { return m.s.no === slotCtx.no; });
+      if (targetMatch) {
+        const sgn = targetMatch.delta >= 0 ? "+" : "";
+        slotFitNote = ' · <span style="color:var(--green);font-weight:600">Fits Sub #' + slotCtx.no + ' (Δ ' + sgn + targetMatch.delta.toFixed(1) + 'c)</span>';
+      } else {
+        const diff = slotCtx.estChars - variants[0].len;
+        const sgn = diff >= 0 ? "+" : "";
+        slotFitNote = ' · <span style="color:var(--red);font-weight:600">Outside Sub #' + slotCtx.no + ' box (Δ ' + sgn + diff.toFixed(1) + 'c vs ' + slotCtx.estChars.toFixed(1) + 'c)</span>';
+      }
+    }
+
     const knownNote = alreadyKnown.length
       ? ' · <span style="color:var(--green);font-weight:600">Already Identified on Subfile ' + alreadyKnown.map(function(k) { return "#" + k.no + " (" + esc(k.name) + ")"; }).join(", ") + '</span>'
       : '';
 
     readout.innerHTML =
       '<div><b>Tested Strings:</b> ' + varPills + '</div>' +
-      '<div><b>Matching Slots:</b> <span style="color:var(--teal);font-weight:700">' + matches.length + '</span>' + knownNote + '</div>';
+      '<div><b>Matching Slots:</b> <span style="color:var(--teal);font-weight:700">' + matches.length + '</span>' + slotFitNote + knownNote + '</div>';
 
     if (!matches.length) {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--muted)">No single-line boxes within ±' + tol.toFixed(1) + ' chars in this era. Try enabling <b>Include Multi-Line Block ceilings</b> or widening the Era filter.</td></tr>';
@@ -2243,15 +2523,16 @@ footer {
 
     tbody.innerHTML = matches.slice(0, 120).map(function(m) {
       const s = m.s;
+      const isTarget = slotCtx && s.no === slotCtx.no;
       const sign = m.delta >= 0 ? "+" : "";
       const pct = Math.min(100, Math.max(12, Math.round((m.vr.len / Math.max(m.vr.len, s.estChars)) * 100)));
       const dBadge = m.isSingle
         ? '<span class="badge ' + (Math.abs(m.delta) <= 0.7 ? 'unm' : 'red1l') + '">Δ ' + sign + m.delta.toFixed(1) + 'c (1-Line)</span>'
         : '<span class="badge redblk">Fits ≤ ' + s.estChars.toFixed(1) + 'c Block</span>';
       return (
-        '<tr data-sub="' + s.no + '">' +
+        '<tr data-sub="' + s.no + '"' + (isTarget ? ' class="rf-row-target"' : '') + '>' +
           '<td class="sub-num-cell">#' + s.no + '<span class="era-mini">' + esc(s.eraShort) + '</span></td>' +
-          '<td><div style="font-family:var(--mono);font-size:13px;font-weight:600">' + esc(m.vr.text) + ' (' + m.vr.len + 'c)</div><div style="margin-top:3px">' + dBadge + '</div></td>' +
+          '<td><div style="font-family:var(--mono);font-size:13px;font-weight:600">' + esc(m.vr.text) + ' (' + m.vr.len + 'c)</div><div style="margin-top:3px">' + dBadge + (isTarget ? ' <span class="badge vis">Target Slot</span>' : '') + '</div></td>' +
           '<td><div class="fit-bar-wrap"><div class="fit-bar-fill' + (Math.abs(m.delta) <= 0.7 ? ' exact' : '') + '" style="width:' + pct + '%"></div></div><span style="font-family:var(--mono);font-size:12.5px;font-weight:600">' + s.estChars.toFixed(1) + 'c</span></td>' +
           '<td style="font-size:12.5px;color:#3c3836">' + esc(s.seqLoc) + '</td>' +
           '<td style="font-size:12.5px;color:#3c3836">' + gradeBadgeHtml(s) + esc(s.fitCand || s.ruledOut) + '</td>' +
@@ -2373,9 +2654,6 @@ footer {
   document.querySelectorAll(".mode-tab").forEach(function(btn) {
     btn.addEventListener("click", function() { setTab(btn.getAttribute("data-tab")); });
   });
-  document.querySelectorAll(".top-tab-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() { setTab(btn.getAttribute("data-top-tab")); });
-  });
   document.getElementById("btn-open-rf").addEventListener("click", function() { setTab("redaction-finder"); });
   document.getElementById("btn-export-csv").addEventListener("click", exportFilteredCsv);
 
@@ -2467,16 +2745,16 @@ footer {
   });
 
   // Pagination buttons
-  document.getElementById("pg-first").addEventListener("click", function() { state.page = 1; renderTable(); window.scrollTo(0, 260); });
-  document.getElementById("pg-prev").addEventListener("click", function() { if (state.page > 1) { state.page--; renderTable(); window.scrollTo(0, 260); } });
+  document.getElementById("pg-first").addEventListener("click", function() { state.page = 1; renderTable(); scrollToResultsTop(); });
+  document.getElementById("pg-prev").addEventListener("click", function() { if (state.page > 1) { state.page--; renderTable(); scrollToResultsTop(); } });
   document.getElementById("pg-next").addEventListener("click", function() {
     const maxPg = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
-    if (state.page < maxPg) { state.page++; renderTable(); window.scrollTo(0, 260); }
+    if (state.page < maxPg) { state.page++; renderTable(); scrollToResultsTop(); }
   });
   document.getElementById("pg-last").addEventListener("click", function() {
     state.page = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
     renderTable();
-    window.scrollTo(0, 260);
+    scrollToResultsTop();
   });
 
   // Delegated clicks for subfile rows, cards, xrefs, and Redaction Finder
@@ -2488,20 +2766,30 @@ footer {
     }
     const testSlotBtn = e.target.closest("[data-test-slot]");
     if (testSlotBtn) {
+      const slotNo = parseInt(testSlotBtn.getAttribute("data-test-slot"), 10);
+      const slotSub = SUB_BY_NO.get(slotNo) || null;
       closeDrawer();
+      if (slotSub) {
+        state.rfSlotContext = slotSub;
+        document.getElementById("rf-era").value = eraValueForSub(slotSub.no);
+        document.getElementById("rf-blocks").checked = (slotSub.precCode === 3 || slotSub.precCode === 4);
+        document.getElementById("rf-input").value = "";
+      }
       setTab("redaction-finder");
-      document.getElementById("rf-input").focus();
+      const rfInput = document.getElementById("rf-input");
+      if (rfInput) rfInput.focus();
       return;
     }
     const openBtn = e.target.closest("[data-open-sub]");
     if (openBtn) {
       e.stopPropagation();
-      openSubfile(parseInt(openBtn.getAttribute("data-open-sub"), 10));
+      openSubfile(parseInt(openBtn.getAttribute("data-open-sub"), 10), { triggerEl: openBtn });
       return;
     }
     const rowOrCard = e.target.closest("[data-sub]");
     if (rowOrCard && !e.target.closest("a")) {
-      openSubfile(parseInt(rowOrCard.getAttribute("data-sub"), 10));
+      const btn = rowOrCard.querySelector("[data-open-sub]");
+      openSubfile(parseInt(rowOrCard.getAttribute("data-sub"), 10), { triggerEl: btn || rowOrCard });
     }
   });
 
@@ -2510,15 +2798,18 @@ footer {
     const isW = dr.classList.toggle("wide-reader");
     this.textContent = isW ? "⤡ Narrow" : "⤢ Wide";
   });
-  document.getElementById("d-close").addEventListener("click", closeDrawer);
+  document.getElementById("d-close").addEventListener("click", function() { closeDrawer(); });
   document.getElementById("drawer-backdrop").addEventListener("click", function(e) {
     if (e.target.id === "drawer-backdrop") closeDrawer();
   });
   document.addEventListener("keydown", function(e) {
     const isOpen = document.getElementById("drawer-backdrop").classList.contains("open");
     if (!isOpen) return;
-    if (e.key === "Escape") closeDrawer();
-    else if (e.key === "ArrowLeft") document.getElementById("d-prev").click();
+    if (e.key === "Escape") { closeDrawer(); return; }
+    const ae = document.activeElement;
+    const tag = ae ? ae.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ae && ae.isContentEditable)) return;
+    if (e.key === "ArrowLeft") document.getElementById("d-prev").click();
     else if (e.key === "ArrowRight") document.getElementById("d-next").click();
   });
 
@@ -2530,6 +2821,7 @@ footer {
   document.getElementById("rf-presets").addEventListener("click", function(e) {
     const btn = e.target.closest(".preset-btn");
     if (!btn) return;
+    state.rfSlotContext = null;
     const parts = btn.getAttribute("data-preset").split("|");
     document.getElementById("rf-input").value = parts[0];
     document.getElementById("rf-era").value = parts[1];
@@ -2539,8 +2831,22 @@ footer {
 
   document.getElementById("mat-search").addEventListener("input", renderSuspectMatrix);
 
-  // Initial render
+  // Initial render & URL hash deep-linking (/subfiles/#394 or #sub=394)
   applyFilters();
+  const initialHashSub = parseSubfileHash();
+  if (initialHashSub !== null) {
+    openSubfile(initialHashSub, { skipHash: true });
+  }
+  window.addEventListener("hashchange", function() {
+    const hSub = parseSubfileHash();
+    if (hSub !== null) {
+      if (!document.getElementById("drawer-backdrop").classList.contains("open") || state.selectedNo !== hSub) {
+        openSubfile(hSub, { skipHash: true });
+      }
+    } else if (document.getElementById("drawer-backdrop").classList.contains("open")) {
+      closeDrawer({ skipHash: true });
+    }
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /feedback/admin/
+Sitemap: https://thoughtsinthevortex.com/sitemap.xml

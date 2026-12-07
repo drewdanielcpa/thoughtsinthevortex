@@ -1,46 +1,64 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FOIA Tracker · Thoughts in the Vortex</title><meta name="description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days since submission update automatically every day until a final determination is issued.">
-<meta property="og:title" content="FOIA Tracker · Thoughts in the Vortex"><meta property="og:description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days since submission update automatically every day until a final determination is issued."><meta property="og:type" content="website"><meta property="og:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
-<link rel="icon" href="../assets/vortex_logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@500;600&display=swap"><link rel="stylesheet" href="../assets/site.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../">THOUGHTS IN THE VORTEX</a><nav><a href="../writeups/">Write-ups</a><a href="../timeline/">Timeline</a><a href="../subfiles/">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/">FOIA</a><a href="../feedback/">Feedback</a></nav></div></header>
-<main class="wrap"><div class="crumb"><a href="../">Home</a> › FOIA Tracker</div>
+<title>FOIA Tracker · Thoughts in the Vortex</title><meta name="description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days…">
+<link rel="canonical" href="https://thoughtsinthevortex.com/foia/">
+<meta property="og:title" content="FOIA Tracker · Thoughts in the Vortex"><meta property="og:description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days…"><meta property="og:type" content="website"><meta property="og:url" content="https://thoughtsinthevortex.com/foia/"><meta property="og:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FOIA Tracker · Thoughts in the Vortex"><meta name="twitter:description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days…"><meta name="twitter:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="Thoughts in the Vortex" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@500;600&display=swap"><link rel="stylesheet" href="../assets/site.css?v=a8a14e78"></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap top-in"><div class="top-row1"><a class="brand" href="../"><img class="brand-emblem" src="../assets/favicon-32.png" alt="" width="28" height="28"><span>THOUGHTS IN THE VORTEX</span></a><button type="button" class="nav-search-btn" id="tv-search-open" aria-label="Search site"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button></div><nav class="top-nav" aria-label="Primary"><a href="../writeups/">Write-ups</a><a href="../timeline/">Timeline</a><a href="../subfiles/">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/" aria-current="page">FOIA</a><a href="../feedback/">Feedback</a></nav></div></header>
+<main id="main-content" class="wrap"><div class="crumb"><a href="../">Home</a> › FOIA Tracker</div>
 <h1>FOIA Tracker</h1>
 <p class="sub">Primary-source requests for unreleased NORJAK serials, lab bench notes, physical exhibits, and unredacted files</p>
 <p class="lede">Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days since submission update automatically every day until a final determination is issued.</p>
 
-<div class="foia-stats">
-  <div class="fstat">
+<div class="foia-stats" role="group" aria-label="Filter by request status summary">
+  <button type="button" class="fstat" data-kpi-status="all" aria-pressed="true" onclick="setFoiaStatus('all')">
     <div class="num" id="stat-total">15</div>
-    <div class="lbl">Requests Filed</div>
-    <div class="subl">10 acknowledged · 3 awaiting intake · 2 closed</div>
-  </div>
-  <div class="fstat gold">
-    <div class="num" id="stat-pending">13</div>
-    <div class="lbl">Active in FBI Queue</div>
-    <div class="subl">10 in RIDS processing · 3 awaiting FOIPA #</div>
-  </div>
-  <div class="fstat blue">
-    <div class="num" id="stat-max-days">—</div>
-    <div class="lbl">Longest Active Wait</div>
-    <div class="subl" id="stat-avg-days">Calculated live each day</div>
-  </div>
-  <div class="fstat red">
+    <div class="lbl">All Requests Filed</div>
+    <div class="subl">10 processing · 3 intake · 2 closed</div>
+  </button>
+  <button type="button" class="fstat blue" data-kpi-status="processing" aria-pressed="false" onclick="setFoiaStatus('processing')">
+    <div class="num" id="stat-ack">10</div>
+    <div class="lbl">In Processing</div>
+    <div class="subl">Acknowledged by FBI RIDS</div>
+  </button>
+  <button type="button" class="fstat gold" data-kpi-status="intake" aria-pressed="false" onclick="setFoiaStatus('intake')">
+    <div class="num" id="stat-intake">3</div>
+    <div class="lbl">Awaiting Intake</div>
+    <div class="subl">Submitted via eFOIPA · pending #</div>
+  </button>
+  <button type="button" class="fstat red" data-kpi-status="closed-all" aria-pressed="false" onclick="setFoiaStatus('closed-all')">
     <div class="num" id="stat-resolved">2</div>
     <div class="lbl">Closed / Appealable</div>
     <div class="subl">1 no CRS records · 1 reprocessing refused</div>
-  </div>
+  </button>
 </div>
+<div class="foia-live-note"><span>Longest active wait: <b id="stat-max-days">—</b></span> · <span id="stat-avg-days">Calculated live each day</span></div>
 
 <div class="foia-bar">
-  <div class="foia-pills" role="group" aria-label="Filter by investigation">
-    <button type="button" class="fpill active" data-filter-slug="all" onclick="setFoiaSlug('all', this)">All Requests (15)</button>
+  <div class="foia-bar-row">
+    <div class="foia-pills" role="group" aria-label="Filter by investigation">
+      <span class="foia-pills-lbl">Topic</span>
+      <button type="button" class="fpill active" data-filter-slug="all" onclick="setFoiaSlug('all', this)">All (15)</button>
     <button type="button" class="fpill" data-filter-slug="elsinore-ghost" onclick="setFoiaSlug('elsinore-ghost', this)">Elsinore Ghost (6)</button>
     <button type="button" class="fpill" data-filter-slug="splitting-hairs-slides" onclick="setFoiaSlug('splitting-hairs-slides', this)">Splitting Hair(s) Slides / DNA (5)</button>
     <button type="button" class="fpill" data-filter-slug="oscillations" onclick="setFoiaSlug('oscillations', this)">Oscillations / Flight 305 Tape (1)</button>
     <button type="button" class="fpill" data-filter-slug="tena-bar-seven-gates-to-pass" onclick="setFoiaSlug('tena-bar-seven-gates-to-pass', this)">Tena Bar (3)</button>
+    </div>
+  </div>
+  <div class="foia-bar-row">
+    <div class="foia-pills" role="group" aria-label="Filter by status">
+      <span class="foia-pills-lbl">Status</span>
+      <button type="button" class="fpill active" data-filter-status="all" onclick="setFoiaStatus('all')">All (15)</button>
+      <button type="button" class="fpill" data-filter-status="processing" onclick="setFoiaStatus('processing')">In Processing (10)</button>
+      <button type="button" class="fpill" data-filter-status="intake" onclick="setFoiaStatus('intake')">Awaiting Intake (3)</button>
+      <button type="button" class="fpill" data-filter-status="closed" onclick="setFoiaStatus('closed')">Closed / Appealable (2)</button>
+      <button type="button" class="fpill" data-filter-status="released" onclick="setFoiaStatus('released')">Released (0)</button>
+    </div>
   </div>
   <div class="foia-ctrls">
-    <input type="search" id="foia-q" placeholder="Search FOIPA #, Bates, name…" aria-label="Search FOIA requests" oninput="filterFoia()">
+    <input type="search" id="foia-q" placeholder="Search FOIPA #, Bates, serial, name…" aria-label="Search FOIA requests" oninput="filterFoia()">
     <select id="foia-sort" aria-label="Sort requests" onchange="sortFoia()">
       <option value="wait-desc">Sort: Longest wait first</option>
       <option value="date-desc">Sort: Newest filed first</option>
@@ -52,19 +70,22 @@
 </div>
 
 <div class="foia-list" id="foia-list">
-<article class="fcard" id="fbi-nwa-radio-tape" data-filed="2026-10-22" data-closed="" data-appeal="" data-tone="blue" data-slug="oscillations" data-track="Case File / Audio &amp; Paper" data-status="In Processing (Acknowledged)" data-title="Northwest Airlines Company-Radio Tape, Minneapolis &quot;NWA Monitors&quot; Reply &amp; Seattle Sub I Index">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-nwa-radio-tape')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-nwa-radio-tape');}">
-    <div>
+<article class="fcard" id="fbi-nwa-radio-tape" data-filed="2026-10-22" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="oscillations" data-track="Case File / Audio &amp; Paper" data-status="In Processing (Acknowledged)" data-title="Northwest Airlines Company-Radio Tape, Minneapolis &quot;NWA Monitors&quot; Reply &amp; Seattle Sub I Index">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">NWA-1</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Case File / Audio &amp; Paper</span>
-        <a class="fbadge teal" href="../r/oscillations/" onclick="event.stopPropagation()">Report: We&#x27;re Getting Some Oscillations in My Sanity ↗</a>
+        <a class="fbadge teal" href="../r/oscillations/">Report: We&#x27;re Getting Some Oscillations in My Sanity ↗</a>
       </div>
-      <h3>Northwest Airlines Company-Radio Tape, Minneapolis &quot;NWA Monitors&quot; Reply &amp; Seattle Sub I Index</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Bufile 164-2111 · Seattle 164-81 (Sub I &amp; 1A-622) · Minneapolis 164-73 · Butte 164-26</code> · <b>Case #:</b> <b>FOIPA #1765173-000</b></div>
-      <p class="fwhy-preview">Northwest Airlines&#x27; January 9, 1972 drop-zone memo (110 / 267 / 566) and Seattle&#x27;s May 30, 1973 report (41 / 30–32 / 11398–11400) both cite an NWA communications-network tape recording and timed printout of Flight 305&#x27;s radio traffic, including the 8:11 PM oscillation call. Neither the audio recording, the voice-recorder printout sought by Seattle in 1977 (40 / 218–219 / 15913–15914), nor Minneapolis&#x27;s reply to the November 26, 1971 &quot;NWA monitors&quot; lead (111 / 23 / 1737) appears in Parts 1–122 of the FBI Vault release.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-nwa-radio-tape" onclick="toggleFoiaCard('fbi-nwa-radio-tape')">
+        <h2>Northwest Airlines Company-Radio Tape, Minneapolis &quot;NWA Monitors&quot; Reply &amp; Seattle Sub I Index</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Bufile 164-2111 · Seattle 164-81 (Sub I &amp; 1A-622) · Minneapolis 164-73 · Butte 164-26</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1765173-000</span></div>
+        <p class="fwhy-preview">Northwest Airlines&#x27; January 9, 1972 drop-zone memo (110 / 267 / 566) and Seattle&#x27;s May 30, 1973 report (41 / 30–32 / 11398–11400) both cite an NWA communications-network tape recording and timed printout of Flight 305&#x27;s radio traffic, including the 8:11 PM oscillation call. Neither the audio recording, the voice-recorder printout sought by Seattle in 1977 (40 / 218–219 / 15913–15914), nor Minneapolis&#x27;s reply to the November 26, 1971 &quot;NWA monitors&quot; lead (111 / 23 / 1737) appears in Parts 1–122 of the FBI Vault release.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-nwa-radio-tape">
       <div>
@@ -77,10 +98,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-nwa-radio-tape">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Northwest Airlines&#x27; January 9, 1972 drop-zone memo (110 / 267 / 566) and Seattle&#x27;s May 30, 1973 report (41 / 30–32 / 11398–11400) both cite an NWA communications-network tape recording and timed printout of Flight 305&#x27;s radio traffic, including the 8:11 PM oscillation call. Neither the audio recording, the voice-recorder printout sought by Seattle in 1977 (40 / 218–219 / 15913–15914), nor Minneapolis&#x27;s reply to the November 26, 1971 &quot;NWA monitors&quot; lead (111 / 23 / 1737) appears in Parts 1–122 of the FBI Vault release.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-19)</b>
@@ -88,7 +109,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Minneapolis (164-73) and Seattle (164-81) serials from 11/26/1971–12/31/1971 responding to Director teletype 164-81-79 (111 / 23 / 1737: &quot;MINNEAPOLIS CONDUCT SIMILAR INQUIRY NORTHWEST ORIENT AIRLINES MONITORS&quot;).</li><li>Any copy, dub, transcript, or timed printout of the &quot;NWA communications network tape recording&quot; (110 / 267 / 566; 41 / 30–32 / 11398–11400; 40 / 218–219 / 15913–15914), plus any FD-192, FD-597, or 1A/1B custody, transfer, or destruction records.</li><li>The complete index or serial list of Seattle 164-81 Sub I (&quot;Tapes and Films&quot;, 50 / 388 / 21088) and any Sub I serial concerning Northwest Airlines recordings.</li><li>Exhibit 164-81-1A-622 forwarded with Butte letter dated 10/13/1977 (40 / 307 / 16109), containing investigative notes from the 9/27/1977 interview of a former NWA official.</li></ol>
       </div>
     </div>
@@ -97,19 +118,22 @@
       <span><a href="../r/oscillations/">Read We&#x27;re Getting Some Oscillations in My Sanity →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-elsinore-omitted-serials" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="blue" data-slug="elsinore-ghost" data-track="Small Track (&lt;25 pp.)" data-status="In Processing (Acknowledged)" data-title="Omitted Elsinore Return Serials: San Francisco &quot;Los Gatos&quot; Lead, SLC/Provo JPL Alibi &amp; 2002 LA ECC Inventory">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-elsinore-omitted-serials')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-elsinore-omitted-serials');}">
-    <div>
+</article><article class="fcard" id="fbi-elsinore-omitted-serials" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="elsinore-ghost" data-track="Small Track (&lt;25 pp.)" data-status="In Processing (Acknowledged)" data-title="Omitted Elsinore Return Serials: San Francisco &quot;Los Gatos&quot; Lead, SLC/Provo JPL Alibi &amp; 2002 LA ECC Inventory">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">ELS-1</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Small Track (&lt;25 pp.)</span>
-        <a class="fbadge teal" href="../r/elsinore-ghost/" onclick="event.stopPropagation()">Report: Elsinore Ghost ↗</a>
+        <a class="fbadge teal" href="../r/elsinore-ghost/">Report: Elsinore Ghost ↗</a>
       </div>
-      <h3>Omitted Elsinore Return Serials: San Francisco &quot;Los Gatos&quot; Lead, SLC/Provo JPL Alibi &amp; 2002 LA ECC Inventory</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Specific Serials)</code> · <b>Case #:</b> <b>FOIPA #1763839-000</b></div>
-      <p class="fwhy-preview">After pulling 12,000 Elsinore parachute registration cards and narrowing them to 15 suspect cards in December 1971, the FBI set out leads to interview all 15 men. Fourteen return serials appear in the Vault release (recording 13 eliminations), but the return serial for the 15th cardholder in Los Gatos, California and the Salt Lake City/Provo alibi check on the JPL Pasadena jumper were omitted—along with the 2002 Los Angeles Evidence Control Center search reply when LA shipped its Elsinore files to Seattle.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-elsinore-omitted-serials" onclick="toggleFoiaCard('fbi-elsinore-omitted-serials')">
+        <h2>Omitted Elsinore Return Serials: San Francisco &quot;Los Gatos&quot; Lead, SLC/Provo JPL Alibi &amp; 2002 LA ECC Inventory</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Specific Serials)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1763839-000</span></div>
+        <p class="fwhy-preview">After pulling 12,000 Elsinore parachute registration cards and narrowing them to 15 suspect cards in December 1971, the FBI set out leads to interview all 15 men. Fourteen return serials appear in the Vault release (recording 13 eliminations), but the return serial for the 15th cardholder in Los Gatos, California and the Salt Lake City/Provo alibi check on the JPL Pasadena jumper were omitted—along with the 2002 Los Angeles Evidence Control Center search reply when LA shipped its Elsinore files to Seattle.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-elsinore-omitted-serials">
       <div>
@@ -122,10 +146,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-elsinore-omitted-serials">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>After pulling 12,000 Elsinore parachute registration cards and narrowing them to 15 suspect cards in December 1971, the FBI set out leads to interview all 15 men. Fourteen return serials appear in the Vault release (recording 13 eliminations), but the return serial for the 15th cardholder in Los Gatos, California and the Salt Lake City/Provo alibi check on the JPL Pasadena jumper were omitted—along with the 2002 Los Angeles Evidence Control Center search reply when LA shipped its Elsinore files to Seattle.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-05)</b>
@@ -133,7 +157,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>The San Francisco Division return serial (FD-302 / airtel) for the &quot;Los Gatos, California&quot; lead set out by Los Angeles airtel dated 12/22/1971 (64 / 405 / 26855; duplicate at 70 / 100 / 29852) to interview and eliminate the 15th Elsinore registration cardholder.</li><li>The Salt Lake City Division return serial (FD-302 / airtel) for the &quot;Provo / Salt Lake City, Utah&quot; alibi verification referenced in LA communication dated 1/17/1972 (56 / 21 / 23406) for the Elsinore jumper employed at Jet Propulsion Laboratory (JPL) in Pasadena.</li><li>The July 2002 or later Los Angeles Evidence Control Center (ECC) reply, inventory, or FD-192 generated in response to the 7/23/2002 LA-to-Seattle file transfer (52 / 34–36 / 21635–21637) instructing ECC to search for any 1B and 1C exhibits.</li></ol>
       </div>
     </div>
@@ -142,19 +166,22 @@
       <span><a href="../r/elsinore-ghost/">Read Elsinore Ghost →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-elsinore-lyle-cameron" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="blue" data-slug="elsinore-ghost" data-track="Small Track (Deceased Subject)" data-status="In Processing (Acknowledged)" data-title="Deceased Skydiver Editor &amp; Tipster: Lyle Hazen Cameron (1931–1993) — Unprocessed LA 44-895 &amp; LA 164-497 Cross-References">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-elsinore-lyle-cameron')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-elsinore-lyle-cameron');}">
-    <div>
+</article><article class="fcard" id="fbi-elsinore-lyle-cameron" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="elsinore-ghost" data-track="Small Track (Deceased Subject)" data-status="In Processing (Acknowledged)" data-title="Deceased Skydiver Editor &amp; Tipster: Lyle Hazen Cameron (1931–1993) — Unprocessed LA 44-895 &amp; LA 164-497 Cross-References">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">ELS-6</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Small Track (Deceased Subject)</span>
-        <a class="fbadge teal" href="../r/elsinore-ghost/" onclick="event.stopPropagation()">Report: Elsinore Ghost ↗</a>
+        <a class="fbadge teal" href="../r/elsinore-ghost/">Report: Elsinore Ghost ↗</a>
       </div>
-      <h3>Deceased Skydiver Editor &amp; Tipster: Lyle Hazen Cameron (1931–1993) — Unprocessed LA 44-895 &amp; LA 164-497 Cross-References</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Los Angeles 44-895 (p. 39) · Los Angeles 164-497 &amp; Sub A (FOIPA #1358876-000 Follow-Up)</code> · <b>Case #:</b> <b>FOIPA #1763783-000</b></div>
-      <p class="fwhy-preview">Lyle Hazen Cameron (DOB 1/2/1931, DOD 6/19/1993), founder and editor of Skydiver Magazine at Lake Elsinore, was the August 1971 Skylark Field source who reported the fortyish stranger asking how to jump from a jet and where the Seattle and Portland drop zones were. Although the FBI confirmed Cameron&#x27;s death under prior FOIPA #1358876-000 (released 8/30/2018), that release covered only his 1966 main file and omitted his Central Records System cross-reference serials—including the Los Angeles NORJAK file (LA 164-497) where his identity remained redacted under (b)(6)/(b)(7)(C).</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-elsinore-lyle-cameron" onclick="toggleFoiaCard('fbi-elsinore-lyle-cameron')">
+        <h2>Deceased Skydiver Editor &amp; Tipster: Lyle Hazen Cameron (1931–1993) — Unprocessed LA 44-895 &amp; LA 164-497 Cross-References</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Los Angeles 44-895 (p. 39) · Los Angeles 164-497 &amp; Sub A (FOIPA #1358876-000 Follow-Up)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1763783-000</span></div>
+        <p class="fwhy-preview">Lyle Hazen Cameron (DOB 1/2/1931, DOD 6/19/1993), founder and editor of Skydiver Magazine at Lake Elsinore, was the August 1971 Skylark Field source who reported the fortyish stranger asking how to jump from a jet and where the Seattle and Portland drop zones were. Although the FBI confirmed Cameron&#x27;s death under prior FOIPA #1358876-000 (released 8/30/2018), that release covered only his 1966 main file and omitted his Central Records System cross-reference serials—including the Los Angeles NORJAK file (LA 164-497) where his identity remained redacted under (b)(6)/(b)(7)(C).</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-elsinore-lyle-cameron">
       <div>
@@ -167,10 +194,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-elsinore-lyle-cameron">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Lyle Hazen Cameron (DOB 1/2/1931, DOD 6/19/1993), founder and editor of Skydiver Magazine at Lake Elsinore, was the August 1971 Skylark Field source who reported the fortyish stranger asking how to jump from a jet and where the Seattle and Portland drop zones were. Although the FBI confirmed Cameron&#x27;s death under prior FOIPA #1358876-000 (released 8/30/2018), that release covered only his 1966 main file and omitted his Central Records System cross-reference serials—including the Los Angeles NORJAK file (LA 164-497) where his identity remained redacted under (b)(6)/(b)(7)(C).</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-05)</b>
@@ -178,7 +205,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Unprocessed cross-reference serial from Los Angeles file 44-895 / 45-895 (FD-302 dated 9/1/1964, p. 39, titled &quot;Jack L. Ruby, aka; Lee Harvey Oswald (dec.), Victim — Civil Rights&quot;) regarding telephone calls from BB 5-6315 to Cameron&#x27;s number (521-3169).</li><li>All Central Records System cross-reference serials indexed to Lyle Hazen Cameron in Los Angeles file 164-497 and 164-497 Sub A (consolidated into Seattle 164A-81-G), including unredaction of his name and identifying details on 64 / 333–335, 363–364, 387, 389–395, 404–406 and 24 / 383.</li></ol>
       </div>
     </div>
@@ -187,19 +214,22 @@
       <span><a href="../r/elsinore-ghost/">Read Elsinore Ghost →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-elsinore-bulky-exhibits" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="gold" data-slug="elsinore-ghost" data-track="Physical Exhibit / Complex Track" data-status="Submitted · Awaiting Intake" data-title="Bulky Exhibit LA 164-497-1B1 (433 Card Photos &amp; 55 Flight Logs) &amp; Seattle Enclosure 1A(827) (McCary Photo &amp; Logbook)">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-elsinore-bulky-exhibits')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-elsinore-bulky-exhibits');}">
-    <div>
+</article><article class="fcard" id="fbi-elsinore-bulky-exhibits" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="gold" data-bucket="intake" data-slug="elsinore-ghost" data-track="Physical Exhibit / Complex Track" data-status="Submitted · Awaiting Intake" data-title="Bulky Exhibit LA 164-497-1B1 (433 Card Photos &amp; 55 Flight Logs) &amp; Seattle Enclosure 1A(827) (McCary Photo &amp; Logbook)">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">ELS-2</span>
         <span class="fbadge gold">Submitted · Awaiting Intake</span>
+        
         <span class="fbadge blue">FBI · Physical Exhibit / Complex Track</span>
-        <a class="fbadge teal" href="../r/elsinore-ghost/" onclick="event.stopPropagation()">Report: Elsinore Ghost ↗</a>
+        <a class="fbadge teal" href="../r/elsinore-ghost/">Report: Elsinore Ghost ↗</a>
       </div>
-      <h3>Bulky Exhibit LA 164-497-1B1 (433 Card Photos &amp; 55 Flight Logs) &amp; Seattle Enclosure 1A(827) (McCary Photo &amp; Logbook)</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Bulky Exhibit LA 164-497-1B1 · Seattle 164A-81-G Enclosure 1A(827)</code> · <b>Case #:</b> <b>Pending RIDS Intake</b></div>
-      <p class="fwhy-preview">Form FD-192 (&quot;Register of Bulky Exhibits&quot;) in Part 53 (p. 338, Bates 22174) shows that Los Angeles logged Bulky Exhibit 164-497-1B1 on February 4, 1972 containing 433 photographs of Elsinore registration cards and 55 photographs of August 1971 flight records, with signed semi-annual retention checks through January 28, 1983. Meanwhile, Part 89 (pp. 23–31) reproduces only a degraded photocopy of Seattle Enclosure 1A(827)—Don Allen McCary&#x27;s 8½×10 Skylark Field photograph and 5-page jump logbook—obscuring the aircraft tail number (&quot;...810&quot;) and redacted certifying signatures.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-elsinore-bulky-exhibits" onclick="toggleFoiaCard('fbi-elsinore-bulky-exhibits')">
+        <h2>Bulky Exhibit LA 164-497-1B1 (433 Card Photos &amp; 55 Flight Logs) &amp; Seattle Enclosure 1A(827) (McCary Photo &amp; Logbook)</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Bulky Exhibit LA 164-497-1B1 · Seattle 164A-81-G Enclosure 1A(827)</code> · <b>Case #:</b> <span class="foipa-id">Pending RIDS Intake</span></div>
+        <p class="fwhy-preview">Form FD-192 (&quot;Register of Bulky Exhibits&quot;) in Part 53 (p. 338, Bates 22174) shows that Los Angeles logged Bulky Exhibit 164-497-1B1 on February 4, 1972 containing 433 photographs of Elsinore registration cards and 55 photographs of August 1971 flight records, with signed semi-annual retention checks through January 28, 1983. Meanwhile, Part 89 (pp. 23–31) reproduces only a degraded photocopy of Seattle Enclosure 1A(827)—Don Allen McCary&#x27;s 8½×10 Skylark Field photograph and 5-page jump logbook—obscuring the aircraft tail number (&quot;...810&quot;) and redacted certifying signatures.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-elsinore-bulky-exhibits">
       <div>
@@ -212,10 +242,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-elsinore-bulky-exhibits">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Form FD-192 (&quot;Register of Bulky Exhibits&quot;) in Part 53 (p. 338, Bates 22174) shows that Los Angeles logged Bulky Exhibit 164-497-1B1 on February 4, 1972 containing 433 photographs of Elsinore registration cards and 55 photographs of August 1971 flight records, with signed semi-annual retention checks through January 28, 1983. Meanwhile, Part 89 (pp. 23–31) reproduces only a degraded photocopy of Seattle Enclosure 1A(827)—Don Allen McCary&#x27;s 8½×10 Skylark Field photograph and 5-page jump logbook—obscuring the aircraft tail number (&quot;...810&quot;) and redacted certifying signatures.</p>
         <div class="foutcome gold">
           <b>Current Status &amp; Latest FBI Response (2026-10-30)</b>
@@ -223,7 +253,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Digital copies (or complete FD-192 / FD-340 disposition and destruction logs if destroyed after 1/28/1983) of Bulky Exhibit LA 164-497-1B1: 433 photographs of Elsinore registration cards (1969–1971) and 55 photographs of August 1971 flight records (53 / 338 / 22174; transferred to Seattle 164A-81-G in July 2002 per 52 / 34–36 / 21635–21637).</li><li>High-resolution color or grayscale scan of the original 8½×10 photograph in Seattle Enclosure 1A(827) (106 / 148 / 48444; low-res copy at 89 / 24 / 39411) so the aircraft tail number (&quot;...810&quot;) and jump pilot in the doorway can be read clearly.</li><li>Reprocessing of Exemption (b)(6)/(b)(7)(C) redactions in the &quot;Signature &amp; License No.&quot; column on McCary&#x27;s 5-page jump logbook (89 / 27–31 / 39414–39418) for any deceased certifying pilot or instructor (including Lyle Hazen Cameron, d. 6/19/1993, FOIPA #1358876-000).</li></ol>
       </div>
     </div>
@@ -232,19 +262,22 @@
       <span><a href="../r/elsinore-ghost/">Read Elsinore Ghost →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-elsinore-jack-douglas" data-filed="2026-10-30" data-closed="2026-11-09" data-appeal="2027-02-07" data-tone="red" data-slug="elsinore-ghost" data-track="Small Track (100-Yr Rule + Proof of Death)" data-status="Closed · No CRS Records" data-title="Deceased Elsinore Jumper: Jack D. Douglas (born John David Swacina, 1919–1994) — CRS Search &amp; Part 56/64 Unredactions">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-elsinore-jack-douglas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-elsinore-jack-douglas');}">
-    <div>
+</article><article class="fcard" id="fbi-elsinore-jack-douglas" data-filed="2026-10-30" data-closed="2026-11-09" data-appeal="2027-02-07" data-tone="red" data-bucket="closed" data-slug="elsinore-ghost" data-track="Small Track (100-Yr Rule + Proof of Death)" data-status="Closed · No CRS Records" data-title="Deceased Elsinore Jumper: Jack D. Douglas (born John David Swacina, 1919–1994) — CRS Search &amp; Part 56/64 Unredactions">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">ELS-3</span>
         <span class="fbadge red">Closed · No CRS Records</span>
+        <span class="fbadge appeal" data-appeal-pill>Appeal due 2027-02-07</span>
         <span class="fbadge blue">FBI · Small Track (100-Yr Rule + Proof of Death)</span>
-        <a class="fbadge teal" href="../r/elsinore-ghost/" onclick="event.stopPropagation()">Report: Elsinore Ghost ↗</a>
+        <a class="fbadge teal" href="../r/elsinore-ghost/">Report: Elsinore Ghost ↗</a>
       </div>
-      <h3>Deceased Elsinore Jumper: Jack D. Douglas (born John David Swacina, 1919–1994) — CRS Search &amp; Part 56/64 Unredactions</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Deceased Subject)</code> · <b>Case #:</b> <b>FOIPA #1764119-000</b></div>
-      <p class="fwhy-preview">Jack D. Douglas (born John David Swacina, DOB 12/2/1919, DOD 6/24/1994; 13023 Cimmaron Ave., Gardena, CA) is one of eight men left unredacted on the December 10, 1971 Elsinore Paricenter jumper list (64 / 373 / 26823). Redaction-width measurements show that &quot;JACK D. DOUGLAS&quot; and his 19-character former street address (&quot;13023 Cimmaron Ave.&quot;) are an exact character-width fit for the redacted Hawthorne/Big Bear jumper interviewed by SA Edward A. Romanoff on January 19, 1972 (64 / 386 / 26836). Because he was born 106 years ago and died in 1994, privacy exemptions (b)(6) and (b)(7)(C) are waived.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-elsinore-jack-douglas" onclick="toggleFoiaCard('fbi-elsinore-jack-douglas')">
+        <h2>Deceased Elsinore Jumper: Jack D. Douglas (born John David Swacina, 1919–1994) — CRS Search &amp; Part 56/64 Unredactions</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Deceased Subject)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1764119-000</span></div>
+        <p class="fwhy-preview">Jack D. Douglas (born John David Swacina, DOB 12/2/1919, DOD 6/24/1994; 13023 Cimmaron Ave., Gardena, CA) is one of eight men left unredacted on the December 10, 1971 Elsinore Paricenter jumper list (64 / 373 / 26823). Redaction-width measurements show that &quot;JACK D. DOUGLAS&quot; and his 19-character former street address (&quot;13023 Cimmaron Ave.&quot;) are an exact character-width fit for the redacted Hawthorne/Big Bear jumper interviewed by SA Edward A. Romanoff on January 19, 1972 (64 / 386 / 26836). Because he was born 106 years ago and died in 1994, privacy exemptions (b)(6) and (b)(7)(C) are waived.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-elsinore-jack-douglas">
       <div>
@@ -257,10 +290,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-elsinore-jack-douglas">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Jack D. Douglas (born John David Swacina, DOB 12/2/1919, DOD 6/24/1994; 13023 Cimmaron Ave., Gardena, CA) is one of eight men left unredacted on the December 10, 1971 Elsinore Paricenter jumper list (64 / 373 / 26823). Redaction-width measurements show that &quot;JACK D. DOUGLAS&quot; and his 19-character former street address (&quot;13023 Cimmaron Ave.&quot;) are an exact character-width fit for the redacted Hawthorne/Big Bear jumper interviewed by SA Edward A. Romanoff on January 19, 1972 (64 / 386 / 26836). Because he was born 106 years ago and died in 1994, privacy exemptions (b)(6) and (b)(7)(C) are waived.</p>
         <div class="foutcome red">
           <b>Current Status &amp; Latest FBI Response (2026-11-09)</b>
@@ -268,7 +301,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>All Central Records System (CRS) main file and cross-reference serials indexed to Jack D. Douglas / John David Swacina (DOB 12/2/1919, DOD 6/24/1994).</li><li>Reprocessing and lifting of Exemption (b)(6) and (b)(7)(C) privacy redactions for Jack D. Douglas on 64 / 386 / 26836 (the 1/19/1972 Hawthorne / Big Bear jumper interview) and 56 / 21, 190–191 (23406, 23591–23592).</li><li>Unredaction of whichever of the 15 photographed Elsinore &quot;Adult Registration Form&quot; cards (64 / 396–403 / 26846–26853) belongs to Jack D. Douglas.</li></ol>
       </div>
     </div>
@@ -277,19 +310,22 @@
       <span><a href="../r/elsinore-ghost/">Read Elsinore Ghost →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-elsinore-john-nowell" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="blue" data-slug="elsinore-ghost" data-track="Small Track (100-Yr Rule + Proof of Death)" data-status="In Processing (Acknowledged)" data-title="Deceased Elsinore Jumper: John Loftin Nowell Jr. (1921–1992) — CRS Search &amp; Part 56/64 Unredactions">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-elsinore-john-nowell')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-elsinore-john-nowell');}">
-    <div>
+</article><article class="fcard" id="fbi-elsinore-john-nowell" data-filed="2026-10-30" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="elsinore-ghost" data-track="Small Track (100-Yr Rule + Proof of Death)" data-status="In Processing (Acknowledged)" data-title="Deceased Elsinore Jumper: John Loftin Nowell Jr. (1921–1992) — CRS Search &amp; Part 56/64 Unredactions">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">ELS-4</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Small Track (100-Yr Rule + Proof of Death)</span>
-        <a class="fbadge teal" href="../r/elsinore-ghost/" onclick="event.stopPropagation()">Report: Elsinore Ghost ↗</a>
+        <a class="fbadge teal" href="../r/elsinore-ghost/">Report: Elsinore Ghost ↗</a>
       </div>
-      <h3>Deceased Elsinore Jumper: John Loftin Nowell Jr. (1921–1992) — CRS Search &amp; Part 56/64 Unredactions</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Deceased Subject)</code> · <b>Case #:</b> <b>FOIPA #1764066-000</b></div>
-      <p class="fwhy-preview">John Loftin Nowell Jr. (DOB 2/13/1921, DOD 10/21/1992; 6432 Los Arcos St., Long Beach, CA) is the only jumper whose name appears unredacted twice on the December 10, 1971 Elsinore Paricenter list (64 / 377 / 26827). His name length fits multiple redacted boxes in the January–March 1972 Southern California jumper interviews (including the Long Beach / Epp Bros. Construction interview at 64 / 385 / 26835 and Orange County interviews at 56 / 190–191). Both the FBI 100-Year Rule (born 105 years ago) and his confirmed 1992 death extinguish privacy withholdings.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-elsinore-john-nowell" onclick="toggleFoiaCard('fbi-elsinore-john-nowell')">
+        <h2>Deceased Elsinore Jumper: John Loftin Nowell Jr. (1921–1992) — CRS Search &amp; Part 56/64 Unredactions</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Deceased Subject)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1764066-000</span></div>
+        <p class="fwhy-preview">John Loftin Nowell Jr. (DOB 2/13/1921, DOD 10/21/1992; 6432 Los Arcos St., Long Beach, CA) is the only jumper whose name appears unredacted twice on the December 10, 1971 Elsinore Paricenter list (64 / 377 / 26827). His name length fits multiple redacted boxes in the January–March 1972 Southern California jumper interviews (including the Long Beach / Epp Bros. Construction interview at 64 / 385 / 26835 and Orange County interviews at 56 / 190–191). Both the FBI 100-Year Rule (born 105 years ago) and his confirmed 1992 death extinguish privacy withholdings.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-elsinore-john-nowell">
       <div>
@@ -302,10 +338,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-elsinore-john-nowell">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>John Loftin Nowell Jr. (DOB 2/13/1921, DOD 10/21/1992; 6432 Los Arcos St., Long Beach, CA) is the only jumper whose name appears unredacted twice on the December 10, 1971 Elsinore Paricenter list (64 / 377 / 26827). His name length fits multiple redacted boxes in the January–March 1972 Southern California jumper interviews (including the Long Beach / Epp Bros. Construction interview at 64 / 385 / 26835 and Orange County interviews at 56 / 190–191). Both the FBI 100-Year Rule (born 105 years ago) and his confirmed 1992 death extinguish privacy withholdings.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-06)</b>
@@ -313,7 +349,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>All Central Records System (CRS) main file and cross-reference serials indexed to John Loftin Nowell Jr. (JOHN L. NOWELL, DOB 2/13/1921, DOD 10/21/1992).</li><li>Reprocessing and lifting of Exemption (b)(6) and (b)(7)(C) redactions for John L. Nowell on 56 / 190–191 / 23591–23592 (Orange County / Laguna Beach / Anaheim jumper interviews), 64 / 385 / 26835 &amp; 56 / 23 / 23408 (Long Beach / Epp Bros. Construction interview), and 56 / 21 / 23406 (JPL Pasadena interview).</li><li>Unredaction of any of the 15 photographed Elsinore registration cards (64 / 396–403 / 26846–26853) belonging to John L. Nowell.</li></ol>
       </div>
     </div>
@@ -322,19 +358,22 @@
       <span><a href="../r/elsinore-ghost/">Read Elsinore Ghost →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-elsinore-gerald-booth" data-filed="2026-10-30" data-closed="2026-11-04" data-appeal="2027-02-02" data-tone="red" data-slug="elsinore-ghost" data-track="Small Track (100-Yr Rule + Proof of Death)" data-status="Denied · Reprocessing Refused" data-title="Deceased Elsinore Jumper: Gerald Edwin Booth (1918–2009) — CRS Search &amp; Part 56/64 Unredactions">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-elsinore-gerald-booth')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-elsinore-gerald-booth');}">
-    <div>
+</article><article class="fcard" id="fbi-elsinore-gerald-booth" data-filed="2026-10-30" data-closed="2026-11-04" data-appeal="2027-02-02" data-tone="red" data-bucket="closed" data-slug="elsinore-ghost" data-track="Small Track (100-Yr Rule + Proof of Death)" data-status="Denied · Reprocessing Refused" data-title="Deceased Elsinore Jumper: Gerald Edwin Booth (1918–2009) — CRS Search &amp; Part 56/64 Unredactions">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">ELS-5</span>
         <span class="fbadge red">Denied · Reprocessing Refused</span>
+        <span class="fbadge appeal" data-appeal-pill>Appeal due 2027-02-02</span>
         <span class="fbadge blue">FBI · Small Track (100-Yr Rule + Proof of Death)</span>
-        <a class="fbadge teal" href="../r/elsinore-ghost/" onclick="event.stopPropagation()">Report: Elsinore Ghost ↗</a>
+        <a class="fbadge teal" href="../r/elsinore-ghost/">Report: Elsinore Ghost ↗</a>
       </div>
-      <h3>Deceased Elsinore Jumper: Gerald Edwin Booth (1918–2009) — CRS Search &amp; Part 56/64 Unredactions</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Deceased Subject)</code> · <b>Case #:</b> <b>FOIPA #1763828-000</b></div>
-      <p class="fwhy-preview">Gerald Edwin Booth (DOB 7/2/1918, DOD 1/7/2009; 2275 W. Carson St., Torrance, CA)—a Morrison-Knudsen civilian contractor captured on Wake Island in December 1941 and held as a WWII POW in Japan for 44 months—appears unredacted on the December 10, 1971 Elsinore jumper list (64 / 372 / 26822). His character width matches several redacted boxes across the January–March 1972 Elsinore interview memos and registration cards, and both his 1918 birth (108 years ago) and 2009 death waive (b)(6)/(b)(7)(C) privacy redactions.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-elsinore-gerald-booth" onclick="toggleFoiaCard('fbi-elsinore-gerald-booth')">
+        <h2>Deceased Elsinore Jumper: Gerald Edwin Booth (1918–2009) — CRS Search &amp; Part 56/64 Unredactions</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Los Angeles 164-497 Sub A · Seattle 164A-81-G (Deceased Subject)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1763828-000</span></div>
+        <p class="fwhy-preview">Gerald Edwin Booth (DOB 7/2/1918, DOD 1/7/2009; 2275 W. Carson St., Torrance, CA)—a Morrison-Knudsen civilian contractor captured on Wake Island in December 1941 and held as a WWII POW in Japan for 44 months—appears unredacted on the December 10, 1971 Elsinore jumper list (64 / 372 / 26822). His character width matches several redacted boxes across the January–March 1972 Elsinore interview memos and registration cards, and both his 1918 birth (108 years ago) and 2009 death waive (b)(6)/(b)(7)(C) privacy redactions.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-elsinore-gerald-booth">
       <div>
@@ -347,10 +386,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-elsinore-gerald-booth">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Gerald Edwin Booth (DOB 7/2/1918, DOD 1/7/2009; 2275 W. Carson St., Torrance, CA)—a Morrison-Knudsen civilian contractor captured on Wake Island in December 1941 and held as a WWII POW in Japan for 44 months—appears unredacted on the December 10, 1971 Elsinore jumper list (64 / 372 / 26822). His character width matches several redacted boxes across the January–March 1972 Elsinore interview memos and registration cards, and both his 1918 birth (108 years ago) and 2009 death waive (b)(6)/(b)(7)(C) privacy redactions.</p>
         <div class="foutcome red">
           <b>Current Status &amp; Latest FBI Response (2026-11-04)</b>
@@ -358,7 +397,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>All Central Records System (CRS) main file and cross-reference serials indexed to Gerald Edwin Booth (GERALD E. BOOTH, DOB 7/2/1918, DOD 1/7/2009).</li><li>Reprocessing and lifting of Exemption (b)(6) and (b)(7)(C) privacy redactions for Gerald E. Booth across the January–March 1972 Elsinore interview memos (56 / 20–23, 190–191; 64 / 383–386) and the 15 photographed Elsinore registration cards (64 / 396–403).</li></ol>
       </div>
     </div>
@@ -367,19 +406,22 @@
       <span><a href="../r/elsinore-ghost/">Read Elsinore Ghost →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-dna-tie-bench-notes" data-filed="2026-11-02" data-closed="" data-appeal="" data-tone="blue" data-slug="splitting-hairs-slides" data-track="Lab Case File / CD &amp; Bench Notes (58 pp.)" data-status="In Processing (Acknowledged)" data-title="2001–2002 Tie &amp; Ticket Lab Bench Notes, 9-Locus STR Allele Tables &amp; Pre-Test Photos (1D 889, 1D 890 &amp; 1A 887)">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-dna-tie-bench-notes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-dna-tie-bench-notes');}">
-    <div>
+</article><article class="fcard" id="fbi-dna-tie-bench-notes" data-filed="2026-11-02" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="splitting-hairs-slides" data-track="Lab Case File / CD &amp; Bench Notes (58 pp.)" data-status="In Processing (Acknowledged)" data-title="2001–2002 Tie &amp; Ticket Lab Bench Notes, 9-Locus STR Allele Tables &amp; Pre-Test Photos (1D 889, 1D 890 &amp; 1A 887)">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">DNA-1</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Lab Case File / CD &amp; Bench Notes (58 pp.)</span>
-        <a class="fbadge teal" href="../r/splitting-hairs-slides/" onclick="event.stopPropagation()">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
+        <a class="fbadge teal" href="../r/splitting-hairs-slides/">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
       </div>
-      <h3>2001–2002 Tie &amp; Ticket Lab Bench Notes, 9-Locus STR Allele Tables &amp; Pre-Test Photos (1D 889, 1D 890 &amp; 1A 887)</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Seattle 164A-81 Enclosures 1D 889, 1D 890 &amp; 1A 887 (Lab #010904012 HL MD &amp; #010823017 HL)</code> · <b>Case #:</b> <b>FOIPA #1765103-000</b></div>
-      <p class="fwhy-preview">Because the April 2, 2002 FBI Laboratory report on combined specimens Q40/Q41 (Tie/Clip, 52 / 23–24 / 21624–25) is a one-page narrative summary that prints no allele repeat numbers, the actual 9-locus AmpFlSTR Profiler Plus allele calls and capillary electrophoresis peak heights sit inside Seattle&#x27;s withheld Laboratory bench-note enclosures (1D 889 and 1D 890, indexed at 89 / 219 / 39743)—alongside the missing trace examination text from the September 12, 2001 report (52 / 7–8 / 21606–07) and pre-testing photographs of the tie and boarding ticket (1A 887).</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-dna-tie-bench-notes" onclick="toggleFoiaCard('fbi-dna-tie-bench-notes')">
+        <h2>2001–2002 Tie &amp; Ticket Lab Bench Notes, 9-Locus STR Allele Tables &amp; Pre-Test Photos (1D 889, 1D 890 &amp; 1A 887)</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle 164A-81 Enclosures 1D 889, 1D 890 &amp; 1A 887 (Lab #010904012 HL MD &amp; #010823017 HL)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1765103-000</span></div>
+        <p class="fwhy-preview">Because the April 2, 2002 FBI Laboratory report on combined specimens Q40/Q41 (Tie/Clip, 52 / 23–24 / 21624–25) is a one-page narrative summary that prints no allele repeat numbers, the actual 9-locus AmpFlSTR Profiler Plus allele calls and capillary electrophoresis peak heights sit inside Seattle&#x27;s withheld Laboratory bench-note enclosures (1D 889 and 1D 890, indexed at 89 / 219 / 39743)—alongside the missing trace examination text from the September 12, 2001 report (52 / 7–8 / 21606–07) and pre-testing photographs of the tie and boarding ticket (1A 887).</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-dna-tie-bench-notes">
       <div>
@@ -392,10 +434,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-dna-tie-bench-notes">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Because the April 2, 2002 FBI Laboratory report on combined specimens Q40/Q41 (Tie/Clip, 52 / 23–24 / 21624–25) is a one-page narrative summary that prints no allele repeat numbers, the actual 9-locus AmpFlSTR Profiler Plus allele calls and capillary electrophoresis peak heights sit inside Seattle&#x27;s withheld Laboratory bench-note enclosures (1D 889 and 1D 890, indexed at 89 / 219 / 39743)—alongside the missing trace examination text from the September 12, 2001 report (52 / 7–8 / 21606–07) and pre-testing photographs of the tie and boarding ticket (1A 887).</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-19)</b>
@@ -403,7 +445,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Exhibit SE 164A-81-1D889 (89 / 219 / 39743, &quot;D7 889: LAB #010823017-8PGS / LAB #010904012-10PGS / 0-4 1PG&quot;): The 8 pages of FBI Lab notes for Lab No. 010823017 HL, the 10 pages of FBI Lab notes for Lab No. 010904012 HL (8/23/2001 resubmission of Q40 Tie [1B7], Q41 Tie clip [1B7], and ticket [1B21]), and the 1-page 0-4 form.</li><li>Exhibit SE 164A-81-1D890 (89 / 219 / 39743, &quot;D7 890: LAB-#010904012 HL MD — LABORATORY NOTES FOR [Examiner] (MD) 39 PAGES, 1 CD, 1 FILM&quot;): All 39 pages of DNA Analysis Unit I bench notes, the digital files on the 1 CD, and a scan of the 1 quantification film (&quot;probed DNA membrane&quot;), including extraction/quantification worksheets, electropherograms, and Profiler Plus / COfiler STR allele call tables for Q40/Q41.</li><li>Exhibit SE 164A-81-1A887 (89 / 219 / 39743, &quot;SE 887: FD-441A FOR 1B7 AND 1B21&quot;): The FD-441a card and pre-testing photographs of 1B7 (tie/clip) and 1B21 (ticket) taken per Seattle Lead 1 dated 8/23/2001 (52 / 3 / 21602).</li></ol>
       </div>
     </div>
@@ -412,19 +454,22 @@
       <span><a href="../r/splitting-hairs-slides/">Read Splitting Hair(s) Slides: DNA Deep Dive →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-dna-omitted-lab-reports" data-filed="2026-11-02" data-closed="" data-appeal="" data-tone="blue" data-slug="splitting-hairs-slides" data-track="Lab Reports &amp; Subfile Index" data-status="In Processing (Acknowledged)" data-title="Omitted 2004–2011 DNA Lab Reports (L.D. Cooper 19 Items, Christiansen, Peterson 1D 14, Franklin) &amp; CODIS Status">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-dna-omitted-lab-reports')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-dna-omitted-lab-reports');}">
-    <div>
+</article><article class="fcard" id="fbi-dna-omitted-lab-reports" data-filed="2026-11-02" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="splitting-hairs-slides" data-track="Lab Reports &amp; Subfile Index" data-status="In Processing (Acknowledged)" data-title="Omitted 2004–2011 DNA Lab Reports (L.D. Cooper 19 Items, Christiansen, Peterson 1D 14, Franklin) &amp; CODIS Status">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">DNA-2</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Lab Reports &amp; Subfile Index</span>
-        <a class="fbadge teal" href="../r/splitting-hairs-slides/" onclick="event.stopPropagation()">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
+        <a class="fbadge teal" href="../r/splitting-hairs-slides/">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
       </div>
-      <h3>Omitted 2004–2011 DNA Lab Reports (L.D. Cooper 19 Items, Christiansen, Peterson 1D 14, Franklin) &amp; CODIS Status</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Seattle Subfile SE 164A-81-DNA (Part 77, pp. 109–321 &amp; Part 89, p. 196)</code> · <b>Case #:</b> <b>FOIPA #1765110-000</b></div>
-      <p class="fwhy-preview">Seattle&#x27;s DNA subfile (SE 164A-81-DNA) logs secondary DNA tubes, bench-note packets, and evidence submissions for several now-deceased suspects whose final FBI Laboratory reports were omitted from the Vault release—including Sheridan Peterson (Lab #040107005 PG MD &amp; 52-page bench notes 1D 14), Kenneth Christiansen (Lab #070816002, 7 secondary DNA tubes logged 6/8/2011), and Lynn Doyle (&quot;L.D.&quot;) Cooper (19 personal items Q64–Q89 acknowledged 8/31/2011 under Lab #110822002 QB for minor-contributor comparison).</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-dna-omitted-lab-reports" onclick="toggleFoiaCard('fbi-dna-omitted-lab-reports')">
+        <h2>Omitted 2004–2011 DNA Lab Reports (L.D. Cooper 19 Items, Christiansen, Peterson 1D 14, Franklin) &amp; CODIS Status</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle Subfile SE 164A-81-DNA (Part 77, pp. 109–321 &amp; Part 89, p. 196)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1765110-000</span></div>
+        <p class="fwhy-preview">Seattle&#x27;s DNA subfile (SE 164A-81-DNA) logs secondary DNA tubes, bench-note packets, and evidence submissions for several now-deceased suspects whose final FBI Laboratory reports were omitted from the Vault release—including Sheridan Peterson (Lab #040107005 PG MD &amp; 52-page bench notes 1D 14), Kenneth Christiansen (Lab #070816002, 7 secondary DNA tubes logged 6/8/2011), and Lynn Doyle (&quot;L.D.&quot;) Cooper (19 personal items Q64–Q89 acknowledged 8/31/2011 under Lab #110822002 QB for minor-contributor comparison).</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-dna-omitted-lab-reports">
       <div>
@@ -437,10 +482,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-dna-omitted-lab-reports">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Seattle&#x27;s DNA subfile (SE 164A-81-DNA) logs secondary DNA tubes, bench-note packets, and evidence submissions for several now-deceased suspects whose final FBI Laboratory reports were omitted from the Vault release—including Sheridan Peterson (Lab #040107005 PG MD &amp; 52-page bench notes 1D 14), Kenneth Christiansen (Lab #070816002, 7 secondary DNA tubes logged 6/8/2011), and Lynn Doyle (&quot;L.D.&quot;) Cooper (19 personal items Q64–Q89 acknowledged 8/31/2011 under Lab #110822002 QB for minor-contributor comparison).</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-18)</b>
@@ -448,7 +493,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Final Nuclear DNA and Latent Print Reports of Examination for Lab No. 110822002 QB (19 items Q64–Q89 of deceased suspect Lynn Doyle Cooper submitted 8/16/2011 and acknowledged 8/31/2011 at 77 / 312–316 / 33674–33678).</li><li>Final Nuclear DNA and Latent Print Reports of Examination for the 9/30/2011 Exclusion Samples (1B11, 1B12, 1B13 acknowledged 10/14/2011 at 77 / 317–321 / 33679–33683).</li><li>Omitted Laboratory reports and return serials for deceased suspects: (a) Kenneth Peter Christiansen (d. 1994, two envelopes submitted 8/8/2007 at 77 / 291–292 / 33651–52; 7 tubes logged under Lab #070816002 at 77 / 304 / 33666); (b) Lyle Collins / Clark Franklin (d. 3/31/2007, Anchorage lead 4/30/2007 at 77 / 287–290 / 33648–50); and (c) Sheridan Peterson (d. 1/8/2021, Lab Report #040107005 PG MD for 1B6 at 77 / 166 / 33499 and 52-page bench notes SE 164A-81-DNA-1D14 at 89 / 196 / 39641).</li><li>All 1A/1D index pages for SE 164A-81-DNA after item SE 16 (9/14/2006, 89 / 196 / 39641), plus any record stating whether Q40/Q41 was retained in or removed from CODIS after the 2006 &quot;exclusion only&quot; finding (52 / 284 / 21966) and 2010 &quot;three or more individuals&quot; finding (77 / 297 / 33659).</li></ol>
       </div>
     </div>
@@ -457,19 +502,22 @@
       <span><a href="../r/splitting-hairs-slides/">Read Splitting Hair(s) Slides: DNA Deep Dive →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-dna-hair-slide-custody" data-filed="2026-11-02" data-closed="" data-appeal="" data-tone="blue" data-slug="splitting-hairs-slides" data-track="Small Track / Custody &amp; Lab Notes" data-status="In Processing (Acknowledged)" data-title="Flight 305 Headrest Hair Slide (PC-H3225 MC / LA 164-497-1A56) &amp; Las Vegas Cigarette Butt Custody/Destruction Logs">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-dna-hair-slide-custody')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-dna-hair-slide-custody');}">
-    <div>
+</article><article class="fcard" id="fbi-dna-hair-slide-custody" data-filed="2026-11-02" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="splitting-hairs-slides" data-track="Small Track / Custody &amp; Lab Notes" data-status="In Processing (Acknowledged)" data-title="Flight 305 Headrest Hair Slide (PC-H3225 MC / LA 164-497-1A56) &amp; Las Vegas Cigarette Butt Custody/Destruction Logs">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">DNA-3</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Small Track / Custody &amp; Lab Notes</span>
-        <a class="fbadge teal" href="../r/splitting-hairs-slides/" onclick="event.stopPropagation()">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
+        <a class="fbadge teal" href="../r/splitting-hairs-slides/">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
       </div>
-      <h3>Flight 305 Headrest Hair Slide (PC-H3225 MC / LA 164-497-1A56) &amp; Las Vegas Cigarette Butt Custody/Destruction Logs</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Bufile 164-2111 · Seattle 164A-81 &amp; 164A-81-G · Las Vegas 164-60 · Los Angeles 164-497</code> · <b>Case #:</b> <b>FOIPA #1765106-000</b></div>
-      <p class="fwhy-preview">In February 2002, Las Vegas reported it had no record of receiving the 1971 Seat 18-E headrest hair slide (Q2, Lab No. PC-H3225 MC) after the 1974 and 1984 microscopic comparisons (52 / 16 / 21615). When Seattle asked Los Angeles to search its files, LA shipped &quot;Volume 6, 1A56&quot; containing &quot;a glass slide with a hair sample&quot; on July 23, 2002 (52 / 35 / 21636)—after which the released files go completely silent on whether 1A56 was Cooper&#x27;s Q2 slide or the 1974 LA suspect&#x27;s K7 hair.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-dna-hair-slide-custody" onclick="toggleFoiaCard('fbi-dna-hair-slide-custody')">
+        <h2>Flight 305 Headrest Hair Slide (PC-H3225 MC / LA 164-497-1A56) &amp; Las Vegas Cigarette Butt Custody/Destruction Logs</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Bufile 164-2111 · Seattle 164A-81 &amp; 164A-81-G · Las Vegas 164-60 · Los Angeles 164-497</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1765106-000</span></div>
+        <p class="fwhy-preview">In February 2002, Las Vegas reported it had no record of receiving the 1971 Seat 18-E headrest hair slide (Q2, Lab No. PC-H3225 MC) after the 1974 and 1984 microscopic comparisons (52 / 16 / 21615). When Seattle asked Los Angeles to search its files, LA shipped &quot;Volume 6, 1A56&quot; containing &quot;a glass slide with a hair sample&quot; on July 23, 2002 (52 / 35 / 21636)—after which the released files go completely silent on whether 1A56 was Cooper&#x27;s Q2 slide or the 1974 LA suspect&#x27;s K7 hair.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-dna-hair-slide-custody">
       <div>
@@ -482,10 +530,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-dna-hair-slide-custody">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>In February 2002, Las Vegas reported it had no record of receiving the 1971 Seat 18-E headrest hair slide (Q2, Lab No. PC-H3225 MC) after the 1974 and 1984 microscopic comparisons (52 / 16 / 21615). When Seattle asked Los Angeles to search its files, LA shipped &quot;Volume 6, 1A56&quot; containing &quot;a glass slide with a hair sample&quot; on July 23, 2002 (52 / 35 / 21636)—after which the released files go completely silent on whether 1A56 was Cooper&#x27;s Q2 slide or the 1974 LA suspect&#x27;s K7 hair.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-18)</b>
@@ -493,7 +541,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>All Seattle (SE 164A-81, SE 164A-81-G, SE 164A-81-DNA), Los Angeles (LA 164-497), or FBI Lab records generated on or after 7/23/2002 documenting the receipt, logging (FD-192 / FD-340), examination, identification, or disposition of LA 164-497-1A56 (52 / 34–37 / 21635–21638).</li><li>FBI Lab bench notes, worksheets, and FD-441a return receipts for the Seat 18-E Towel Hair Slide (PC-H3225 MC, Q2, 12/9/1971 report at 16 / 66–67 / 4370–4371), the April 1972 Richard Floyd McCoy Jr. hair comparison ordered by Bureau airtel dated 4/21/1972 (25 / 33 / 8007; 110 / 482), the 4/19/1974 Los Angeles comparison (34 / 186–187 / 12807–12808), and the 9/24/1984 Jackson/Toomsuba comparison (Lab Nos. 40907024 S/D WK LL and 40918030 S WK, 47 / 225–229 / 19545–19549).</li><li>All Las Vegas (LV 164-60 / 164A-60) and Seattle (SE 164A-81) FD-192 bulky exhibit pages, FD-340 1A inventories, transfer receipts, or destruction logs for the eight Raleigh 85mm filter cigarette butts (Q1, reported destroyed in Las Vegas at 51 / 196 / 21311) and the PC-H3225 MC hair slide and fiber pillbox after 9/24/1984.</li></ol>
       </div>
     </div>
@@ -502,19 +550,22 @@
       <span><a href="../r/splitting-hairs-slides/">Read Splitting Hair(s) Slides: DNA Deep Dive →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-dna-subject-x-photos" data-filed="2026-11-05" data-closed="" data-appeal="" data-tone="blue" data-slug="splitting-hairs-slides" data-track="Small Track / Omitted Pages &amp; Photos" data-status="In Processing (Acknowledged)" data-title="Subject &quot;X&quot; Photographs (SE 164A-81-9412): Omitted Bates 21708 &amp; 21712 (NPRC FOIA Military Photo), Masked Photos (Bates 21709) &amp; Segregable Hairline Crop">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-dna-subject-x-photos')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-dna-subject-x-photos');}">
-    <div>
+</article><article class="fcard" id="fbi-dna-subject-x-photos" data-filed="2026-11-05" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="splitting-hairs-slides" data-track="Small Track / Omitted Pages &amp; Photos" data-status="In Processing (Acknowledged)" data-title="Subject &quot;X&quot; Photographs (SE 164A-81-9412): Omitted Bates 21708 &amp; 21712 (NPRC FOIA Military Photo), Masked Photos (Bates 21709) &amp; Segregable Hairline Crop">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">DNA-4</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Small Track / Omitted Pages &amp; Photos</span>
-        <a class="fbadge teal" href="../r/splitting-hairs-slides/" onclick="event.stopPropagation()">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
+        <a class="fbadge teal" href="../r/splitting-hairs-slides/">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
       </div>
-      <h3>Subject &quot;X&quot; Photographs (SE 164A-81-9412): Omitted Bates 21708 &amp; 21712 (NPRC FOIA Military Photo), Masked Photos (Bates 21709) &amp; Segregable Hairline Crop</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Seattle 164A-81 Serials 9411–9413 (Part 52, pp. 84–106, Bates DB Cooper-21697 to 21721)</code> · <b>Case #:</b> <b>FOIPA #1765098-000</b></div>
-      <p class="fwhy-preview">In April–May 2003 (Serials SE 164A-81-9411 to 9413), an attorney submitted a suspect&#x27;s (&quot;X&quot;) military record, a c. 1971 skyjacking-era photo, a 2003 photo, his DOB/SSN, and an Orchid Cellmark STR report on his bloodstained handkerchief. Rather than comparing the 13-locus profile against Q40/Q41 (Tie/Clip), the Seattle case agent eliminated &quot;X&quot; on May 14, 2003 solely from his photos (&quot;Noticed that Cooper was not balding. 5/14/03 Elim&quot;, 52 / 94 / 21707; &quot;balding across the top&quot;, 52 / 100 / 21715). Visual inspection of Part 52 (pp. 94–99) revealed that two entire Bates pages—DB Cooper-21708 and DB Cooper-21712 (immediately following a 5/21/1997 NPRC sheet checked &quot;Photo, F.O.I.A.&quot; and &quot;PHOTOGRAPH: Yes&quot;)—were omitted in full from the Vault PDF, while the two photo boxes on Bates 21709 were masked.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-dna-subject-x-photos" onclick="toggleFoiaCard('fbi-dna-subject-x-photos')">
+        <h2>Subject &quot;X&quot; Photographs (SE 164A-81-9412): Omitted Bates 21708 &amp; 21712 (NPRC FOIA Military Photo), Masked Photos (Bates 21709) &amp; Segregable Hairline Crop</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle 164A-81 Serials 9411–9413 (Part 52, pp. 84–106, Bates DB Cooper-21697 to 21721)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1765098-000</span></div>
+        <p class="fwhy-preview">In April–May 2003 (Serials SE 164A-81-9411 to 9413), an attorney submitted a suspect&#x27;s (&quot;X&quot;) military record, a c. 1971 skyjacking-era photo, a 2003 photo, his DOB/SSN, and an Orchid Cellmark STR report on his bloodstained handkerchief. Rather than comparing the 13-locus profile against Q40/Q41 (Tie/Clip), the Seattle case agent eliminated &quot;X&quot; on May 14, 2003 solely from his photos (&quot;Noticed that Cooper was not balding. 5/14/03 Elim&quot;, 52 / 94 / 21707; &quot;balding across the top&quot;, 52 / 100 / 21715). Visual inspection of Part 52 (pp. 94–99) revealed that two entire Bates pages—DB Cooper-21708 and DB Cooper-21712 (immediately following a 5/21/1997 NPRC sheet checked &quot;Photo, F.O.I.A.&quot; and &quot;PHOTOGRAPH: Yes&quot;)—were omitted in full from the Vault PDF, while the two photo boxes on Bates 21709 were masked.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-dna-subject-x-photos">
       <div>
@@ -527,10 +578,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-dna-subject-x-photos">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>In April–May 2003 (Serials SE 164A-81-9411 to 9413), an attorney submitted a suspect&#x27;s (&quot;X&quot;) military record, a c. 1971 skyjacking-era photo, a 2003 photo, his DOB/SSN, and an Orchid Cellmark STR report on his bloodstained handkerchief. Rather than comparing the 13-locus profile against Q40/Q41 (Tie/Clip), the Seattle case agent eliminated &quot;X&quot; on May 14, 2003 solely from his photos (&quot;Noticed that Cooper was not balding. 5/14/03 Elim&quot;, 52 / 94 / 21707; &quot;balding across the top&quot;, 52 / 100 / 21715). Visual inspection of Part 52 (pp. 94–99) revealed that two entire Bates pages—DB Cooper-21708 and DB Cooper-21712 (immediately following a 5/21/1997 NPRC sheet checked &quot;Photo, F.O.I.A.&quot; and &quot;PHOTOGRAPH: Yes&quot;)—were omitted in full from the Vault PDF, while the two photo boxes on Bates 21709 were masked.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-17)</b>
@@ -538,7 +589,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Omitted Bates page DB Cooper-21712 (between Part 52, pp. 97 and 98), containing the U.S. Air Force file photograph already officially released under FOIA by the National Personnel Records Center (NPRC) on 5/21/1997 per Bates 21710–21711 (&quot;Photo, F.O.I.A.&quot; / &quot;PHOTOGRAPH: Yes&quot;), with any name or service-number caption redacted.</li><li>Omitted Bates page DB Cooper-21708 (between Part 52, pp. 94 and 95), the two masked photographs on Bates DB Cooper-21709 (Part 52, p. 95, &quot;Picture of [ ] suspect&quot;), and any 1A/1B photo enclosure or post-SE 896 1A index entry for Serial SE 164A-81-9412—including an internal death-index check using the unredacted name, DOB, and SSN on Bates 21707 and 21713 (as the subject completed 8 years of college and 2 years of USAF duty at Travis AFB by 8/14/1965, placing his birth c. 1935–1939).</li><li>If the subject is not confirmed deceased, the reasonably segregable upper-head / scalp / hairline portion of the c. 1971 photo (and military/2003 photos) under 5 U.S.C. § 552(b) with the eyes, lower face, and name masked, showing the visual basis for the 5/14/2003 &quot;Cooper was not balding&quot; elimination without revealing identifying facial features.</li></ol>
       </div>
     </div>
@@ -547,19 +598,22 @@
       <span><a href="../r/splitting-hairs-slides/">Read Splitting Hair(s) Slides: DNA Deep Dive →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-dna-subject-x-identity-str" data-filed="2026-11-05" data-closed="" data-appeal="" data-tone="blue" data-slug="splitting-hairs-slides" data-track="Small Track / Index &amp; Deceased Check" data-status="In Processing (Acknowledged)" data-title="Subject &quot;X&quot; Identity, Unreleased 2003 CRS/1A Index Entries, Deceased Status Check &amp; Orchid Cellmark Handkerchief STR Profile (SE 164A-81-9411 to 9413)">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-dna-subject-x-identity-str')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-dna-subject-x-identity-str');}">
-    <div>
+</article><article class="fcard" id="fbi-dna-subject-x-identity-str" data-filed="2026-11-05" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="splitting-hairs-slides" data-track="Small Track / Index &amp; Deceased Check" data-status="In Processing (Acknowledged)" data-title="Subject &quot;X&quot; Identity, Unreleased 2003 CRS/1A Index Entries, Deceased Status Check &amp; Orchid Cellmark Handkerchief STR Profile (SE 164A-81-9411 to 9413)">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">DNA-5</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Small Track / Index &amp; Deceased Check</span>
-        <a class="fbadge teal" href="../r/splitting-hairs-slides/" onclick="event.stopPropagation()">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
+        <a class="fbadge teal" href="../r/splitting-hairs-slides/">Report: Splitting Hair(s) Slides: DNA Deep Dive ↗</a>
       </div>
-      <h3>Subject &quot;X&quot; Identity, Unreleased 2003 CRS/1A Index Entries, Deceased Status Check &amp; Orchid Cellmark Handkerchief STR Profile (SE 164A-81-9411 to 9413)</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Seattle 164A-81 Serials 9411–9413 · CRS &amp; Post-2002 1A Index (Part 52, pp. 84–106)</code> · <b>Case #:</b> <b>FOIPA #1765112-000</b></div>
-      <p class="fwhy-preview">When FBI Seattle serialized the three submissions on Subject &quot;X&quot; in April–May 2003 (SE 164A-81-9411, 9412, and 9413), each cover letter was stamped &quot;SEARCHED / INDEXED / SERIALIZED / FILED&quot;—yet the released Seattle 1A exhibit index in Vault Part 89 (p. 219, Bates 39743) cuts off at item SE 896 (c. 2002) and omits all 2003 entries. Because &quot;X&quot;&#x27;s name is redacted on Bates 21707–21720, an outside researcher cannot independently run a death-index search, even though the unredacted NPRC military sheet on Bates 21711 (&quot;8.14.65&quot;, &quot;College (8)&quot;, &quot;3 DEP&quot;, Elizabethton TN to Travis AFB) places his birth year c. 1935–1939 (~87–91 years old today) and the FBI holds his exact unredacted DOB and SSN on Bates 21707 and 21713.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-dna-subject-x-identity-str" onclick="toggleFoiaCard('fbi-dna-subject-x-identity-str')">
+        <h2>Subject &quot;X&quot; Identity, Unreleased 2003 CRS/1A Index Entries, Deceased Status Check &amp; Orchid Cellmark Handkerchief STR Profile (SE 164A-81-9411 to 9413)</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle 164A-81 Serials 9411–9413 · CRS &amp; Post-2002 1A Index (Part 52, pp. 84–106)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1765112-000</span></div>
+        <p class="fwhy-preview">When FBI Seattle serialized the three submissions on Subject &quot;X&quot; in April–May 2003 (SE 164A-81-9411, 9412, and 9413), each cover letter was stamped &quot;SEARCHED / INDEXED / SERIALIZED / FILED&quot;—yet the released Seattle 1A exhibit index in Vault Part 89 (p. 219, Bates 39743) cuts off at item SE 896 (c. 2002) and omits all 2003 entries. Because &quot;X&quot;&#x27;s name is redacted on Bates 21707–21720, an outside researcher cannot independently run a death-index search, even though the unredacted NPRC military sheet on Bates 21711 (&quot;8.14.65&quot;, &quot;College (8)&quot;, &quot;3 DEP&quot;, Elizabethton TN to Travis AFB) places his birth year c. 1935–1939 (~87–91 years old today) and the FBI holds his exact unredacted DOB and SSN on Bates 21707 and 21713.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-dna-subject-x-identity-str">
       <div>
@@ -572,10 +626,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-dna-subject-x-identity-str">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>When FBI Seattle serialized the three submissions on Subject &quot;X&quot; in April–May 2003 (SE 164A-81-9411, 9412, and 9413), each cover letter was stamped &quot;SEARCHED / INDEXED / SERIALIZED / FILED&quot;—yet the released Seattle 1A exhibit index in Vault Part 89 (p. 219, Bates 39743) cuts off at item SE 896 (c. 2002) and omits all 2003 entries. Because &quot;X&quot;&#x27;s name is redacted on Bates 21707–21720, an outside researcher cannot independently run a death-index search, even though the unredacted NPRC military sheet on Bates 21711 (&quot;8.14.65&quot;, &quot;College (8)&quot;, &quot;3 DEP&quot;, Elizabethton TN to Travis AFB) places his birth year c. 1935–1939 (~87–91 years old today) and the FBI holds his exact unredacted DOB and SSN on Bates 21707 and 21713.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-11-18)</b>
@@ -583,7 +637,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>All unreleased post-SE 896 1A/1B exhibit index entries for Serials SE 164A-81-9411 to 9413, all Central Records System (CRS) index records created when Serials 9411–9413 were stamped &quot;SEARCHED / INDEXED / SERIALIZED / FILED&quot;, and any FBI Lab or Seattle record comparing the Orchid Cellmark profile (Serial 9413) against Q40/Q41.</li><li>Verification of Subject &quot;X&quot;&#x27;s deceased status by checking the unredacted Date of Birth and Social Security Number on Bates DB Cooper-21707 (Part 52, p. 94) and DB Cooper-21713 (Part 52, p. 98) against standard death indices.</li><li>Upon confirming that Subject &quot;X&quot; is deceased (or born &gt;=100 years ago), release of his name, birth year, military service dates/rank (Bates 21707–21713), and the &quot;HANDKERCHIEF&quot; row of the Orchid Cellmark Profiler Plus and COfiler STR tables on Bates DB Cooper-21719 to 21720 (Part 52, pp. 104–105), while keeping his SSN, street address, and living third parties (attorney, wife, Swab B donor) redacted.</li></ol>
       </div>
     </div>
@@ -592,19 +646,22 @@
       <span><a href="../r/splitting-hairs-slides/">Read Splitting Hair(s) Slides: DNA Deep Dive →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-tena-bar-microfilm-1b3" data-filed="2026-11-24" data-closed="" data-appeal="" data-tone="gold" data-slug="tena-bar-seven-gates-to-pass" data-track="Microfilm / Bulky Exhibit Track" data-status="Submitted · Awaiting Intake" data-title="1971 Sea-First 16mm Recordak Microfilm Reel SE 164-81-1B(3) (Lab K4) &amp; FBIHQ Retained Print Copies">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-tena-bar-microfilm-1b3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-tena-bar-microfilm-1b3');}">
-    <div>
+</article><article class="fcard" id="fbi-tena-bar-microfilm-1b3" data-filed="2026-11-24" data-closed="" data-appeal="" data-tone="gold" data-bucket="intake" data-slug="tena-bar-seven-gates-to-pass" data-track="Microfilm / Bulky Exhibit Track" data-status="Submitted · Awaiting Intake" data-title="1971 Sea-First 16mm Recordak Microfilm Reel SE 164-81-1B(3) (Lab K4) &amp; FBIHQ Retained Print Copies">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">TB-1</span>
         <span class="fbadge gold">Submitted · Awaiting Intake</span>
+        
         <span class="fbadge blue">FBI · Microfilm / Bulky Exhibit Track</span>
-        <a class="fbadge teal" href="../r/tena-bar-seven-gates-to-pass/" onclick="event.stopPropagation()">Report: Tena Bar - Seven Gates to Pass ↗</a>
+        <a class="fbadge teal" href="../r/tena-bar-seven-gates-to-pass/">Report: Tena Bar - Seven Gates to Pass ↗</a>
       </div>
-      <h3>1971 Sea-First 16mm Recordak Microfilm Reel SE 164-81-1B(3) (Lab K4) &amp; FBIHQ Retained Print Copies</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Seattle Bulky Exhibit SE 164-81-1B(3) (Lab K4) · FBIHQ 164-2111 Microfilm Copies</code> · <b>Case #:</b> <b>Pending RIDS Intake</b></div>
-      <p class="fwhy-preview">Because the FBI sorted the public 34-page Ransom List alphabetically by Federal Reserve prefix (Part 55, pp. 158–192), it erased the physical 100-bill packet sequence photographed on Seattle-First National Bank&#x27;s 16mm Recordak Model RW600 microfilm strip (29 / 196 / 10264). Seattle retained that original reel indefinitely as Bulky Exhibit 164-81-1B(3) (21 / 10–11 / 6233–6234; examined as Lab K4 and returned 11/29/1972 at 29 / 9 / 10063), while FBIHQ retained separate paper copies (21 / 8 / 6231). Comparing Part 97&#x27;s 238+ Tena Bar serials against 1B(3)&#x27;s 100-frame packet blocks can test directly whether Tena Bar&#x27;s three clumps came from three intact $2,000 packets and a single $10,000 five-pack.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-tena-bar-microfilm-1b3" onclick="toggleFoiaCard('fbi-tena-bar-microfilm-1b3')">
+        <h2>1971 Sea-First 16mm Recordak Microfilm Reel SE 164-81-1B(3) (Lab K4) &amp; FBIHQ Retained Print Copies</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle Bulky Exhibit SE 164-81-1B(3) (Lab K4) · FBIHQ 164-2111 Microfilm Copies</code> · <b>Case #:</b> <span class="foipa-id">Pending RIDS Intake</span></div>
+        <p class="fwhy-preview">Because the FBI sorted the public 34-page Ransom List alphabetically by Federal Reserve prefix (Part 55, pp. 158–192), it erased the physical 100-bill packet sequence photographed on Seattle-First National Bank&#x27;s 16mm Recordak Model RW600 microfilm strip (29 / 196 / 10264). Seattle retained that original reel indefinitely as Bulky Exhibit 164-81-1B(3) (21 / 10–11 / 6233–6234; examined as Lab K4 and returned 11/29/1972 at 29 / 9 / 10063), while FBIHQ retained separate paper copies (21 / 8 / 6231). Comparing Part 97&#x27;s 238+ Tena Bar serials against 1B(3)&#x27;s 100-frame packet blocks can test directly whether Tena Bar&#x27;s three clumps came from three intact $2,000 packets and a single $10,000 five-pack.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-tena-bar-microfilm-1b3">
       <div>
@@ -617,10 +674,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-tena-bar-microfilm-1b3">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Because the FBI sorted the public 34-page Ransom List alphabetically by Federal Reserve prefix (Part 55, pp. 158–192), it erased the physical 100-bill packet sequence photographed on Seattle-First National Bank&#x27;s 16mm Recordak Model RW600 microfilm strip (29 / 196 / 10264). Seattle retained that original reel indefinitely as Bulky Exhibit 164-81-1B(3) (21 / 10–11 / 6233–6234; examined as Lab K4 and returned 11/29/1972 at 29 / 9 / 10063), while FBIHQ retained separate paper copies (21 / 8 / 6231). Comparing Part 97&#x27;s 238+ Tena Bar serials against 1B(3)&#x27;s 100-frame packet blocks can test directly whether Tena Bar&#x27;s three clumps came from three intact $2,000 packets and a single $10,000 five-pack.</p>
         <div class="foutcome gold">
           <b>Current Status &amp; Latest FBI Response (2026-11-24)</b>
@@ -628,7 +685,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Digital frame scans/exports of Seattle Bulky Exhibit SE 164-81-1B(3) (FBI Lab Specimen K4, Lab Nos. D-720505058 LL &amp; D-720505122 LL; 21 / 10–11 / 6233–6234; 25 / 145, 237 / 8123, 8221; 29 / 9, 196 / 10063, 10264)—the 16mm Recordak RW600 microfilm photographing all $230,000 (11,500 notes in 115 packets) of pre-staged Sea-First $20 bills in physical stack order.</li><li>The &quot;copies of the bills contained in this microfilm ... retained at the Bureau&quot; referenced in Seattle&#x27;s January 25, 1972 memorandum (21 / 8 / 6231), plus any raw, unalphabetized transcription or printout compiled from the microfilm in FBIHQ 164-2111 or SE 164-81 (11/24/1971–2/15/1972).</li><li>All FD-192 Bulky Exhibit inventories, ICM/PROL/Sentinel property logs, Lab K4 worksheets, or post-1972 transfer/disposition records for SE 164-81-1B(3).</li></ol>
       </div>
     </div>
@@ -637,19 +694,22 @@
       <span><a href="../r/tena-bar-seven-gates-to-pass/">Read Tena Bar - Seven Gates to Pass →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-tena-bar-photos-bench-notes" data-filed="2026-11-24" data-closed="" data-appeal="" data-tone="gold" data-slug="tena-bar-seven-gates-to-pass" data-track="Lab Bench Notes &amp; Evidence Photos Track" data-status="Submitted · Awaiting Intake" data-title="Unreleased 1986 Tena Bar Currency Photographs (1B3&amp;4, Q60–Q63), 1980 Lab Bench Notes (#00214031) &amp; Omitted Serial 9309">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-tena-bar-photos-bench-notes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-tena-bar-photos-bench-notes');}">
-    <div>
+</article><article class="fcard" id="fbi-tena-bar-photos-bench-notes" data-filed="2026-11-24" data-closed="" data-appeal="" data-tone="gold" data-bucket="intake" data-slug="tena-bar-seven-gates-to-pass" data-track="Lab Bench Notes &amp; Evidence Photos Track" data-status="Submitted · Awaiting Intake" data-title="Unreleased 1986 Tena Bar Currency Photographs (1B3&amp;4, Q60–Q63), 1980 Lab Bench Notes (#00214031) &amp; Omitted Serial 9309">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">TB-2</span>
         <span class="fbadge gold">Submitted · Awaiting Intake</span>
+        
         <span class="fbadge blue">FBI · Lab Bench Notes &amp; Evidence Photos Track</span>
-        <a class="fbadge teal" href="../r/tena-bar-seven-gates-to-pass/" onclick="event.stopPropagation()">Report: Tena Bar - Seven Gates to Pass ↗</a>
+        <a class="fbadge teal" href="../r/tena-bar-seven-gates-to-pass/">Report: Tena Bar - Seven Gates to Pass ↗</a>
       </div>
-      <h3>Unreleased 1986 Tena Bar Currency Photographs (1B3&amp;4, Q60–Q63), 1980 Lab Bench Notes (#00214031) &amp; Omitted Serial 9309</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Portland PD 164-41-1928 · FBIHQ Lab #00214031 &amp; #00304057 · Seattle SE 164A-81-9309</code> · <b>Case #:</b> <b>Pending RIDS Intake</b></div>
-      <p class="fwhy-preview">On January 22, 1986, an FBI Photographer in Portland photographed Tena Bar ransom exhibits 1B3 and 1B4 alongside the 22-folder serial inventory (97 / 99 / 43528), and in March 1986 the FBI Lab separately photographed the four intact Tena Bar twenties Q60–Q63 (43 / 422 / 17671)—yet none of those photographs appear in the Vault. Likewise, only a one-page summary report was released for the February 1980 clump separation (Lab #00214031, 43 / 281 / 17504), omitting the Documents Division bench notes showing which bills came from each of the three recovered clumps, as well as omitted FD-302 Serial SE 164A-81-9309 cited on Seattle&#x27;s property log (52 / 115 / 21728).</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-tena-bar-photos-bench-notes" onclick="toggleFoiaCard('fbi-tena-bar-photos-bench-notes')">
+        <h2>Unreleased 1986 Tena Bar Currency Photographs (1B3&amp;4, Q60–Q63), 1980 Lab Bench Notes (#00214031) &amp; Omitted Serial 9309</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Portland PD 164-41-1928 · FBIHQ Lab #00214031 &amp; #00304057 · Seattle SE 164A-81-9309</code> · <b>Case #:</b> <span class="foipa-id">Pending RIDS Intake</span></div>
+        <p class="fwhy-preview">On January 22, 1986, an FBI Photographer in Portland photographed Tena Bar ransom exhibits 1B3 and 1B4 alongside the 22-folder serial inventory (97 / 99 / 43528), and in March 1986 the FBI Lab separately photographed the four intact Tena Bar twenties Q60–Q63 (43 / 422 / 17671)—yet none of those photographs appear in the Vault. Likewise, only a one-page summary report was released for the February 1980 clump separation (Lab #00214031, 43 / 281 / 17504), omitting the Documents Division bench notes showing which bills came from each of the three recovered clumps, as well as omitted FD-302 Serial SE 164A-81-9309 cited on Seattle&#x27;s property log (52 / 115 / 21728).</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-tena-bar-photos-bench-notes">
       <div>
@@ -662,10 +722,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-tena-bar-photos-bench-notes">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>On January 22, 1986, an FBI Photographer in Portland photographed Tena Bar ransom exhibits 1B3 and 1B4 alongside the 22-folder serial inventory (97 / 99 / 43528), and in March 1986 the FBI Lab separately photographed the four intact Tena Bar twenties Q60–Q63 (43 / 422 / 17671)—yet none of those photographs appear in the Vault. Likewise, only a one-page summary report was released for the February 1980 clump separation (Lab #00214031, 43 / 281 / 17504), omitting the Documents Division bench notes showing which bills came from each of the three recovered clumps, as well as omitted FD-302 Serial SE 164A-81-9309 cited on Seattle&#x27;s property log (52 / 115 / 21728).</p>
         <div class="foutcome gold">
           <b>Current Status &amp; Latest FBI Response (2026-11-24)</b>
@@ -673,7 +733,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>All unreleased January 22, 1986 Portland FBI Photographer prints, contact sheets, negatives, and 1A photo enclosures of Tena Bar currency exhibits 1B3 and 1B4 (PD 164-41-1928, 97 / 99 / 43528), plus the unreleased March 1986 FBI Laboratory photographs of Q60–Q63 (Lab #00304057 D LL VZ, 43 / 422 / 17671).</li><li>All underlying 1D envelopes and FBI Laboratory Documents, Mineralogy, and Latent Fingerprint (Case No. A-45410) bench notes and clump-separation worksheets for Lab No. 00214031 D/S LL VZ (2/25/1980 on Q58 currency and Q59 sand, 43 / 281, 427 / 17504, 17676) and Lab No. 00304057 D LL VZ.</li><li>Omitted FD-302 Serial SE 164A-81-9309 (cited on Seattle&#x27;s ICM log for 1B20 at 52 / 115 / 21728) and all return/destruction receipts and court-division logs for PD 164-41-1B3, 1B4, and 1B5 (90 / 52–56 / 40035–40039).</li></ol>
       </div>
     </div>
@@ -682,19 +742,22 @@
       <span><a href="../r/tena-bar-seven-gates-to-pass/">Read Tena Bar - Seven Gates to Pass →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
-</article><article class="fcard" id="fbi-tena-bar-william-grinnell" data-filed="2026-11-24" data-closed="" data-appeal="" data-tone="blue" data-slug="tena-bar-seven-gates-to-pass" data-track="Deceased Individual Track (Proof of Death)" data-status="In Processing (Acknowledged)" data-title="Deceased Sea-First Ransom Courier: William Charles &quot;Bill&quot; Grinnell (1946–2025) — CRS Search, FD-302s &amp; 1971 Packaging Serials">
-  <div class="fhead" role="button" tabindex="0" aria-expanded="false" onclick="toggleFoiaCard('fbi-tena-bar-william-grinnell')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFoiaCard('fbi-tena-bar-william-grinnell');}">
-    <div>
+</article><article class="fcard" id="fbi-tena-bar-william-grinnell" data-filed="2026-11-24" data-closed="" data-appeal="" data-tone="blue" data-bucket="processing" data-slug="tena-bar-seven-gates-to-pass" data-track="Deceased Individual Track (Proof of Death)" data-status="In Processing (Acknowledged)" data-title="Deceased Sea-First Ransom Courier: William Charles &quot;Bill&quot; Grinnell (1946–2025) — CRS Search, FD-302s &amp; 1971 Packaging Serials">
+  <div class="fhead">
+    <div class="fhead-main">
       <div class="fbadges">
         <span class="fbadge teal" style="font-weight:600">TB-3</span>
         <span class="fbadge blue">In Processing (Acknowledged)</span>
+        
         <span class="fbadge blue">FBI · Deceased Individual Track (Proof of Death)</span>
-        <a class="fbadge teal" href="../r/tena-bar-seven-gates-to-pass/" onclick="event.stopPropagation()">Report: Tena Bar - Seven Gates to Pass ↗</a>
+        <a class="fbadge teal" href="../r/tena-bar-seven-gates-to-pass/">Report: Tena Bar - Seven Gates to Pass ↗</a>
       </div>
-      <h3>Deceased Sea-First Ransom Courier: William Charles &quot;Bill&quot; Grinnell (1946–2025) — CRS Search, FD-302s &amp; 1971 Packaging Serials</h3>
-      <div class="ftarget"><b>Target File:</b> <code>Seattle SE 164-81 / SE 164A-81 · FBIHQ 164-2111 (Deceased Subject)</code> · <b>Case #:</b> <b>FOIPA #1766679-000</b></div>
-      <p class="fwhy-preview">Seattle-First National Bank messenger and Corporate Security Investigator William Charles &quot;Bill&quot; Grinnell (DOB 2/15/1946, DOD 12/19/2025) and his predeceased first wife Judy Nicholson Grinnell (d. 2004) described Sea-First packaging the ransom in five $2,000 paper-strapped packets rubber-banded together into $10,000 bricks, while forum commenters have disputed whether the FBI re-interviewed Grinnell around 2008. Zero &quot;Grinnell&quot; hits appear in the released 122-part Vault because living bank employees&#x27; names were redacted in Parts 10–29 and post-2004 interviews were withheld.</p>
-      <div class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-tena-bar-william-grinnell" onclick="toggleFoiaCard('fbi-tena-bar-william-grinnell')">
+        <h2>Deceased Sea-First Ransom Courier: William Charles &quot;Bill&quot; Grinnell (1946–2025) — CRS Search, FD-302s &amp; 1971 Packaging Serials</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle SE 164-81 / SE 164A-81 · FBIHQ 164-2111 (Deceased Subject)</code> · <b>Case #:</b> <span class="foipa-id">FOIPA #1766679-000</span></div>
+        <p class="fwhy-preview">Seattle-First National Bank messenger and Corporate Security Investigator William Charles &quot;Bill&quot; Grinnell (DOB 2/15/1946, DOD 12/19/2025) and his predeceased first wife Judy Nicholson Grinnell (d. 2004) described Sea-First packaging the ransom in five $2,000 paper-strapped packets rubber-banded together into $10,000 bricks, while forum commenters have disputed whether the FBI re-interviewed Grinnell around 2008. Zero &quot;Grinnell&quot; hits appear in the released 122-part Vault because living bank employees&#x27; names were redacted in Parts 10–29 and post-2004 interviews were withheld.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
     </div>
     <div class="fclock" data-clock-for="fbi-tena-bar-william-grinnell">
       <div>
@@ -707,10 +770,10 @@
       </div>
     </div>
   </div>
-  <div class="fbody">
+  <div class="fbody" id="fbody-fbi-tena-bar-william-grinnell">
     <div class="fbody-grid">
       <div>
-        <h4>Why This Request Was Filed</h4>
+        <h3>Why This Request Was Filed</h3>
         <p>Seattle-First National Bank messenger and Corporate Security Investigator William Charles &quot;Bill&quot; Grinnell (DOB 2/15/1946, DOD 12/19/2025) and his predeceased first wife Judy Nicholson Grinnell (d. 2004) described Sea-First packaging the ransom in five $2,000 paper-strapped packets rubber-banded together into $10,000 bricks, while forum commenters have disputed whether the FBI re-interviewed Grinnell around 2008. Zero &quot;Grinnell&quot; hits appear in the released 122-part Vault because living bank employees&#x27; names were redacted in Parts 10–29 and post-2004 interviews were withheld.</p>
         <div class="foutcome blue">
           <b>Current Status &amp; Latest FBI Response (2026-12-03)</b>
@@ -718,7 +781,7 @@
         </div>
       </div>
       <div>
-        <h4>Exact Records &amp; Serials Requested</h4>
+        <h3>Exact Records &amp; Serials Requested</h3>
         <ol><li>Full Central Records System (CRS), Sentinel, and ACS main and cross-reference search (1971–present) for William Charles Grinnell / William C. Grinnell / Bill Grinnell (DOB 2/15/1946, DOD 12/19/2025), including any 1971–1973 or 2007–2016 FD-302 interview reports and 1A handwritten agent notes in SE 164-81 / SE 164A-81.</li><li>Targeted Valencia-Lucena retrieval of the unredacted source serials in SE 164-81 / FBIHQ 164-2111 for the November 1971–January 1973 Sea-First ransom-delivery and Recordak microfilm chain (10 / 459–460 / 1692–1693; 12 / 3–4, 180 / 2615–2616, 7316; 14 / 387–388 / 3762–3763; 21 / 8–11 / 6231–6234; 29 / 196 / 10264), releasing any entries or redacted names referencing William Charles Grinnell or Judy Nicholson Grinnell.</li></ol>
       </div>
     </div>
@@ -737,10 +800,10 @@
   <p><b>Why Requests Are Split by Track:</b> The FBI's Record/Information Dissemination Section (RIDS) routes requests by page volume and subject type. Narrow paper requests under 50 pages qualify for the <b>Small Track</b> queue, whereas requests for physical evidence envelopes (such as Bulky Exhibit <code>LA 164-497-1B1</code>) or Laboratory bench-note packets (<code>SE 164A-81-1D890</code>) require a manual Evidence Control Center or case-file pull. Deceased-individual requests attach official proof of death or birth records over 100 years old so RIDS analysts can lift Exemption <code>(b)(6)</code> and <code>(b)(7)(C)</code> personal-privacy redactions.</p>
   <p style="margin-bottom:0">Spot an unreleased serial citation in the Vault that should be requested next? <a href="../feedback/?w=foia">Send a suggestion →</a></p>
 </div>
-
 <script>
 (function(){
   var activeSlug = 'all';
+  var activeStatus = 'all';
   var allOpen = false;
 
   function parseLocalDate(str) {
@@ -790,13 +853,30 @@
       var lblEl = card.querySelector('[data-days-lbl]');
       var subEl = card.querySelector('[data-days-sub]');
       var barEl = card.querySelector('[data-days-bar]');
+      var apPill = card.querySelector('[data-appeal-pill]');
+
+      if (appealStr) {
+        var apDate = parseLocalDate(appealStr);
+        var apLeft = apDate ? Math.ceil((apDate - today) / 86400000) : null;
+        if (apPill && apLeft !== null) {
+          if (apLeft > 0) apPill.textContent = apLeft + (apLeft === 1 ? ' day left to appeal' : ' days left to appeal');
+          else if (apLeft === 0) apPill.textContent = 'Appeal deadline today';
+          else apPill.textContent = 'Appeal window closed';
+        }
+      }
 
       if (closedStr) {
         numEl.textContent = diffDays + (diffDays === 1 ? ' day' : ' days');
         if (tone === 'red') {
           var stTxt = card.getAttribute('data-status') || '';
           lblEl.textContent = stTxt.indexOf('No CRS') !== -1 ? 'Closed (No Records)' : 'Closed (Denied)';
-          subEl.textContent = appealStr ? ('Appeal due ' + fmtDateShort(appealStr)) : ('Closed ' + fmtDateShort(closedStr));
+          if (appealStr) {
+            var apD = parseLocalDate(appealStr);
+            var left = apD ? Math.ceil((apD - today) / 86400000) : 0;
+            subEl.textContent = left > 0 ? ('Appeal due ' + fmtDateShort(appealStr) + ' · ' + left + 'd left') : ('Appeal due ' + fmtDateShort(appealStr));
+          } else {
+            subEl.textContent = 'Closed ' + fmtDateShort(closedStr);
+          }
           clock.className = 'fclock denied';
         } else {
           lblEl.textContent = 'Total Turnaround';
@@ -822,36 +902,52 @@
     if (maxEl) maxEl.textContent = activeCount ? (maxActiveDays + (maxActiveDays === 1 ? ' day' : ' days')) : '0 days';
     if (avgEl && activeCount) {
       var avg = (sumActiveDays / activeCount).toFixed(1).replace(/\.0$/, '');
-      avgEl.textContent = 'Avg ' + avg + ' days across ' + activeCount + ' active';
+      avgEl.textContent = 'Average ' + avg + ' days across ' + activeCount + ' active requests';
     }
   }
 
-  window.toggleFoiaCard = function(id) {
+  window.toggleFoiaCard = function(id, forceOpen) {
     var card = document.getElementById(id);
     if (!card) return;
-    var isOpen = card.classList.toggle('open');
-    var head = card.querySelector('.fhead');
+    var isOpen = typeof forceOpen === 'boolean' ? forceOpen : !card.classList.contains('open');
+    card.classList.toggle('open', isOpen);
+    var btn = card.querySelector('.fhead-btn');
     var lbl = card.querySelector('.ftoggle-lbl');
-    if (head) head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (lbl) lbl.textContent = isOpen ? 'Hide request details ↑' : 'Why we filed & exact records requested ↓';
   };
 
   window.toggleAllFoia = function() {
     allOpen = !allOpen;
     document.querySelectorAll('.fcard').forEach(function(card) {
-      card.classList.toggle('open', allOpen);
-      var head = card.querySelector('.fhead');
-      var lbl = card.querySelector('.ftoggle-lbl');
-      if (head) head.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
-      if (lbl) lbl.textContent = allOpen ? 'Hide request details ↑' : 'Why we filed & exact records requested ↓';
+      window.toggleFoiaCard(card.id, allOpen);
     });
     var btn = document.getElementById('foia-exp-btn');
     if (btn) btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
   };
 
+  function syncStatusUI() {
+    document.querySelectorAll('button.fstat[data-kpi-status]').forEach(function(b) {
+      var st = b.getAttribute('data-kpi-status');
+      var pressed = (st === activeStatus) || (st === 'closed-all' && (activeStatus === 'closed' || activeStatus === 'released'));
+      b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    });
+    document.querySelectorAll('.fpill[data-filter-status]').forEach(function(p) {
+      var ps = p.getAttribute('data-filter-status');
+      var on = (ps === activeStatus) || (activeStatus === 'closed-all' && ps === 'closed');
+      p.classList.toggle('active', on);
+    });
+  }
+
+  window.setFoiaStatus = function(status) {
+    activeStatus = (activeStatus === status && status !== 'all') ? 'all' : status;
+    syncStatusUI();
+    filterFoia();
+  };
+
   window.setFoiaSlug = function(slug, btn) {
     activeSlug = slug;
-    document.querySelectorAll('.fpill').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.fpill[data-filter-slug]').forEach(function(p) { p.classList.remove('active'); });
     if (btn) btn.classList.add('active');
     filterFoia();
   };
@@ -861,8 +957,12 @@
     var visible = 0;
     document.querySelectorAll('.fcard').forEach(function(card) {
       var slugMatch = (activeSlug === 'all') || (card.getAttribute('data-slug') === activeSlug);
+      var bkt = card.getAttribute('data-bucket');
+      var statusMatch = (activeStatus === 'all')
+        || (activeStatus === 'closed-all' && (bkt === 'closed' || bkt === 'released'))
+        || (bkt === activeStatus);
       var textMatch = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-      var show = slugMatch && textMatch;
+      var show = slugMatch && statusMatch && textMatch;
       card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
@@ -895,10 +995,193 @@
     cards.forEach(function(c) { list.appendChild(c); });
   };
 
+  function openHashCard() {
+    var h = (window.location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    var target = document.getElementById(h);
+    if (target && target.classList.contains('fcard')) {
+      activeSlug = 'all';
+      activeStatus = 'all';
+      syncStatusUI();
+      document.querySelectorAll('.fpill[data-filter-slug]').forEach(function(p) {
+        p.classList.toggle('active', p.getAttribute('data-filter-slug') === 'all');
+      });
+      var qEl = document.getElementById('foia-q');
+      if (qEl) qEl.value = '';
+      filterFoia();
+      window.toggleFoiaCard(h, true);
+      setTimeout(function() { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+  }
+
   updateClocks();
   sortFoia();
+  syncStatusUI();
+  openHashCard();
+  window.addEventListener('hashchange', openHashCard);
   setInterval(updateClocks, 60000);
 })();
 </script></main>
-<footer><div class="wrap">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></footer>
-</body></html>
+<footer><div class="wrap">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20" target="_blank" rel="noopener">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></footer>
+<div id="tv-search-modal" role="dialog" aria-modal="true" aria-label="Search site" data-root="../">
+  <div class="smod-box">
+    <div class="smod-head">
+      <input type="search" id="tv-search-in" placeholder="Search write-ups, sections, FOIA requests, files…" autocomplete="off" aria-label="Search Thoughts in the Vortex">
+      <button type="button" id="tv-search-close">Close</button>
+    </div>
+    <div class="smod-meta"><span id="tv-search-stat">Type to search write-ups, sections, and FOIA filings</span><span>↑↓ navigate · Enter open · Esc close</span></div>
+    <div class="smod-results" id="tv-search-res"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('tv-search-modal');
+  var openBtn = document.getElementById('tv-search-open');
+  var closeBtn = document.getElementById('tv-search-close');
+  var inp = document.getElementById('tv-search-in');
+  var resEl = document.getElementById('tv-search-res');
+  var statEl = document.getElementById('tv-search-stat');
+  if (!modal || !openBtn || !inp) return;
+  var root = modal.getAttribute('data-root') || '';
+  var idxData = null;
+  var loading = false;
+  var selIdx = -1;
+  var lastFocus = null;
+
+  function escHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function loadIndex(){
+    if (idxData || loading) return;
+    loading = true;
+    statEl.textContent = 'Loading search index…';
+    fetch(root + '_search-index.json')
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(data){
+        idxData = Array.isArray(data) ? data : [];
+        loading = false;
+        runSearch();
+      })
+      .catch(function(){
+        loading = false;
+        statEl.textContent = 'Search index could not be loaded.';
+      });
+  }
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    loadIndex();
+    setTimeout(function(){ inp.focus(); inp.select(); }, 20);
+  }
+
+  function closeModal(){
+    modal.classList.remove('open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  function updateSel(newIdx){
+    var links = resEl.querySelectorAll('a.smod-item');
+    if (!links.length) { selIdx = -1; return; }
+    selIdx = ((newIdx % links.length) + links.length) % links.length;
+    links.forEach(function(a, i){
+      a.classList.toggle('sel', i === selIdx);
+      if (i === selIdx) a.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function runSearch(){
+    if (!idxData) return;
+    var q = (inp.value || '').trim().toLowerCase();
+    selIdx = -1;
+    if (!q) {
+      var featured = idxData.filter(function(x){ return x.type === 'Write-up' || x.type === 'Explore'; }).slice(0, 10);
+      renderGroups(featured, 'Quick links across the archive');
+      return;
+    }
+    var toks = q.split(/\s+/).filter(Boolean);
+    var scored = [];
+    for (var i = 0; i < idxData.length; i++) {
+      var item = idxData[i];
+      var tLow = (item.t || '').toLowerCase();
+      var sLow = (item.s || '').toLowerCase();
+      var mLow = (item.m || '').toLowerCase();
+      var allTxt = tLow + ' ' + mLow + ' ' + sLow;
+      var ok = true;
+      var score = 0;
+      for (var j = 0; j < toks.length; j++) {
+        var tk = toks[j];
+        if (allTxt.indexOf(tk) === -1) { ok = false; break; }
+        if (tLow.indexOf(tk) !== -1) score += 6;
+        if (mLow.indexOf(tk) !== -1) score += 3;
+        if (sLow.indexOf(tk) !== -1) score += 1;
+      }
+      if (ok) {
+        if (item.type === 'Write-up') score += 4;
+        else if (item.type === 'Explore') score += 2;
+        scored.push({ score: score, item: item });
+      }
+    }
+    scored.sort(function(a, b){ return b.score - a.score; });
+    var top = scored.slice(0, 18).map(function(x){ return x.item; });
+    renderGroups(top, scored.length + (scored.length === 1 ? ' match' : ' matches'));
+  }
+
+  function renderGroups(list, summary){
+    statEl.textContent = summary;
+    if (!list.length) {
+      resEl.innerHTML = '<div class="smod-empty">No matching pages, sections, or FOIA requests found.</div>';
+      return;
+    }
+    var order = ['Write-up', 'Section', 'FOIA', 'Explore'];
+    var labels = { 'Write-up': 'Write-ups', 'Section': 'Article Sections', 'FOIA': 'FOIA Requests', 'Explore': 'Archive & Tools' };
+    var byType = {};
+    list.forEach(function(it){
+      if (!byType[it.type]) byType[it.type] = [];
+      byType[it.type].push(it);
+    });
+    var htmlOut = '';
+    order.forEach(function(tp){
+      if (!byType[tp] || !byType[tp].length) return;
+      htmlOut += '<div class="smod-grp">' + labels[tp] + '</div>';
+      byType[tp].forEach(function(it){
+        var href = root + it.u;
+        htmlOut += '<a class="smod-item" href="' + escHtml(href) + '"><div class="smod-item-t">' + escHtml(it.t) + '</div><div class="smod-item-m">' + escHtml(it.m) + '</div></a>';
+      });
+    });
+    resEl.innerHTML = htmlOut;
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  inp.addEventListener('input', runSearch);
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown') { e.preventDefault(); updateSel(selIdx + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); updateSel(selIdx - 1); }
+    else if (e.key === 'Enter') {
+      var links = resEl.querySelectorAll('a.smod-item');
+      var target = selIdx >= 0 ? links[selIdx] : links[0];
+      if (target) { e.preventDefault(); window.location.href = target.getAttribute('href'); }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (modal.classList.contains('open')) {
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openModal();
+      return;
+    }
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+      e.preventDefault();
+      openModal();
+    }
+  });
+})();
+</script>
+</body></html>

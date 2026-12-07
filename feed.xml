@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Thoughts in the Vortex</title>
+    <link>https://thoughtsinthevortex.com/</link>
+    <description>Research notes on the 1971 NORJAK hijacking, built from the FBI Vault D.B. Cooper files.</description>
+    <language>en-us</language>
+    <atom:link href="https://thoughtsinthevortex.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Tena Bar - Seven Gates to Pass</title>
+      <link>https://thoughtsinthevortex.com/r/tena-bar-seven-gates-to-pass/read/</link>
+      <guid isPermaLink="true">https://thoughtsinthevortex.com/r/tena-bar-seven-gates-to-pass/read/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+      <description>On February 10, 1980, eight-year-old Brian Ingram scraped a campfire pit at Tena Bar (Columbia River Mile 96.9) and uncovered three rotted stacks of Cooper's ransom twenties. Any explanation of how that money got there has to pass seven gates: river routing and tides, the flight clock, three-bundle cohesion, spring diatoms, stationary rot, buoyancy and burial, and finally human motive. The report runs every theory through all seven and asks which way Occam's Razor really cuts.</description>
+    </item>
+    <item>
+      <title>500 Down, 556 to Go</title>
+      <link>https://thoughtsinthevortex.com/r/500-down-556-to-go/read/</link>
+      <guid isPermaLink="true">https://thoughtsinthevortex.com/r/500-down-556-to-go/read/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+      <description>After the tie DNA came back with no CODIS hits, Seattle set out to review all 1,057 suspect subfiles opened since 1971 and pick the best men for direct DNA testing. In early 2004 one agent graded folders 1–500 by hand on a 22-page "Work Copy," circled nine entries, and sent five men to DNA. Then he drew a line under #500 and handed the project off with orders to review the remaining 556 folders "as soon as possible." As far as the released files show, that second half was never done. Part 1 covers the biological evidence and the lab testing.</description>
+    </item>
+    <item>
+      <title>Splitting Hair(s) Slides</title>
+      <link>https://thoughtsinthevortex.com/r/splitting-hairs-slides/read/</link>
+      <guid isPermaLink="true">https://thoughtsinthevortex.com/r/splitting-hairs-slides/read/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Every biological item the FBI took off Flight 305 and what became of it: the eight Raleigh cigarette butts destroyed in Las Vegas, the Seat 18-E headrest hair slide last returned to Las Vegas in 1984, and the clip-on tie that gave up a 9-locus DNA mixture in 2002. The report follows how the Lab's reading of that mixture changed through 2011, every suspect compared against it, and what sits in the 58 pages of unreleased bench notes. Part 2, 500 Down, 556 to Go, covers the 2004 subfile audit that picked the first suspects.</description>
+    </item>
+    <item>
+      <title>Elsinore Ghost</title>
+      <link>https://thoughtsinthevortex.com/r/elsinore-ghost/read/</link>
+      <guid isPermaLink="true">https://thoughtsinthevortex.com/r/elsinore-ghost/read/</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <description>In August 1971 a fortyish stranger in military jump boots asked Skydiver editor Lyle Cameron at Skylark Field, Elsinore, how a man could jump out of a jet. After the hijacking the FBI went through 12,000 registration cards looking for him. Who the tipster was, how the card sweep worked, who was on the list, and what is still unreleased.</description>
+    </item>
+    <item>
+      <title>We're Getting Some Oscillations in My Sanity</title>
+      <link>https://thoughtsinthevortex.com/r/oscillations/read/</link>
+      <guid isPermaLink="true">https://thoughtsinthevortex.com/r/oscillations/read/</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <description>When Cooper left the plane, where the plane was, and every place the FBI decided he could have landed. The report also tests the "later jump" theory, shows how Cooper's own demands pinned the plane to Victor 23, and rebuilds the drop zone with the 1971 weather-balloon winds.</description>
+    </item>
+    <item>
+      <title>Two Cards, One Chute</title>
+      <link>https://thoughtsinthevortex.com/r/two-cards-one-chute/read/</link>
+      <guid isPermaLink="true">https://thoughtsinthevortex.com/r/two-cards-one-chute/read/</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <description>The leftover back parachute from Flight 305 carried two packing cards, both signed by rigger Earl Cossey on May 21, 1971. What the FBI recorded, what the 2011 inspection shows, and how the second card got there.</description>
+    </item>
+  </channel>
+</rss>

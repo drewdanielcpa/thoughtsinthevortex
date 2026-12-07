@@ -7,23 +7,23 @@
 </div>
 <div class="fbgrid" data-api="{{API}}">
 <form class="fbox" id="feedback" data-kind="feedback" novalidate>
-<h2>Feedback on a write-up</h2>
-<p>Corrections, questions, sources, or anything else about a specific write-up.</p>
-<label for="fb-w">Which write-up?</label>
-<select id="fb-w" name="writeup" required><option value="">Choose a write-up…</option>{{OPTIONS}}</select>
+<h2>Feedback on a write-up or page</h2>
+<p>Corrections, questions, sources, or anything else about a specific write-up or section of the site.</p>
+<label for="fb-w">Which write-up or section?</label>
+<select id="fb-w" name="writeup" required><option value="">Choose a write-up or section…</option>{{OPTIONS}}</select>
 <label for="fb-m">Your feedback</label>
 <textarea id="fb-m" name="message" maxlength="5000" required placeholder="If you're citing the FBI file, Vault part / PDF page / Bates number helps."></textarea>
 <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><span class="cnt">0 / 5000</span><button type="submit">Send feedback</button></div>
+<div class="row"><span class="cnt" aria-live="polite">0 / 5000</span><button type="submit">Send feedback</button></div>
 <div class="fmsg" role="status" aria-live="polite"></div>
 </form>
 <form class="fbox" id="suggest" data-kind="suggestion" novalidate>
 <h2>Suggest a future topic</h2>
-<p>A question, a document, a theory or a person you'd like a future write-up to dig into.</p>
+<p>A question, a document, a theory, or a person you'd like a future write-up to dig into.</p>
 <label for="sg-m">Your suggestion</label>
 <textarea id="sg-m" name="message" maxlength="5000" required placeholder="What should a future write-up cover? Add any leads or file pages worth starting from."></textarea>
 <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><span class="cnt">0 / 5000</span><button type="submit">Send suggestion</button></div>
+<div class="row"><span class="cnt" aria-live="polite">0 / 5000</span><button type="submit">Send suggestion</button></div>
 <div class="fmsg" role="status" aria-live="polite"></div>
 </form>
 </div>
@@ -42,7 +42,7 @@
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var kind=f.getAttribute('data-kind'), s=f.querySelector('select');
-      if(s&&!s.value){say('Choose which write-up this is about.','err');s.focus();return;}
+      if(s&&!s.value){say('Choose which write-up or section this is about.','err');s.focus();return;}
       if(ta.value.trim().length<3){say('Please write a little more.','err');ta.focus();return;}
       btn.disabled=true;btn.textContent='Sending…';say('');
       var data={kind:kind,message:ta.value,website:f.querySelector('[name=website]').value,t:Date.now()-t0};

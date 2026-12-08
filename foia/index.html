@@ -4,7 +4,7 @@
 <meta property="og:title" content="FOIA Tracker · Thoughts in the Vortex"><meta property="og:description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days…"><meta property="og:type" content="website"><meta property="og:url" content="https://thoughtsinthevortex.com/foia/"><meta property="og:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FOIA Tracker · Thoughts in the Vortex"><meta name="twitter:description" content="Every Freedom of Information Act (FOIA) request filed for Thoughts in the Vortex, why we filed it, the exact serials or exhibits targeted, and where it stands in the agency queue. Days…"><meta name="twitter:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="Thoughts in the Vortex" href="../feed.xml">
-<script>(function(){try{var q=location.search.match(/[?&]theme=(dark|light)/);var s=localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme");var t=(q&&q[1])||s||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");if(localStorage.getItem("tv_motion")==="paused")document.documentElement.setAttribute("data-motion","paused");}catch(e){}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Rokkitt:wght@700;800&display=swap"><link rel="stylesheet" href="../assets/site.css?v=67181736"></head><body>
+<script>(function(){try{var q=location.search.match(/[?&]theme=(dark|light)/);var s=localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme");var t=(q&&q[1])||s||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");if(localStorage.getItem("tv_motion")==="paused")document.documentElement.setAttribute("data-motion","paused");}catch(e){}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Rokkitt:wght@700;800&display=swap"><link rel="stylesheet" href="../assets/site.css?v=24898594"></head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="top"><div class="wrap top-in"><div class="top-row1"><a class="brand" href="../"><span class="brand-logo-mini" aria-hidden="true"><img class="brand-mini-vortex" src="../assets/vortex_medallion.webp" alt="" width="40" height="40"><img class="brand-mini-brain" src="../assets/brain_emblem.webp" alt="" width="24" height="24"></span><span>Thoughts in the Vortex</span></a><div class="header-actions"><button type="button" class="nav-pill theme-btn" id="tv-theme-toggle" aria-pressed="false" aria-label="Switch light or dark theme"><span id="tv-theme-ico" aria-hidden="true">☾</span><span id="tv-theme-lbl">Dark</span></button><button type="button" class="nav-pill motion-btn" id="tv-motion-toggle" aria-pressed="false" aria-label="Pause or resume logo animation"><span id="tv-motion-ico" aria-hidden="true">⏸</span><span id="tv-motion-lbl">Motion</span></button><button type="button" class="nav-pill" id="tv-search-open" aria-label="Search site"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button></div></div><nav class="top-nav" aria-label="Primary"><a href="../writeups/">Write-ups</a><a href="../timeline/">Timeline</a><a href="../subfiles/">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/" aria-current="page">FOIA</a><a href="../feedback/">Feedback</a></nav></div></header>
 <main id="main-content" class="wrap"><div class="crumb"><a href="../">Home</a> › FOIA Tracker</div>
@@ -14,9 +14,9 @@
 
 <div class="foia-stats" role="group" aria-label="Filter by request status summary">
   <button type="button" class="fstat" data-kpi-status="all" aria-pressed="true" onclick="setFoiaStatus('all')">
-    <div class="num" id="stat-total">15</div>
+    <div class="num" id="stat-total">16</div>
     <div class="lbl">All Requests Filed</div>
-    <div class="subl">12 processing · 1 intake · 2 closed</div>
+    <div class="subl">12 processing · 2 intake · 2 closed</div>
   </button>
   <button type="button" class="fstat blue" data-kpi-status="processing" aria-pressed="false" onclick="setFoiaStatus('processing')">
     <div class="num" id="stat-ack">12</div>
@@ -24,7 +24,7 @@
     <div class="subl">Acknowledged by FBI RIDS</div>
   </button>
   <button type="button" class="fstat gold" data-kpi-status="intake" aria-pressed="false" onclick="setFoiaStatus('intake')">
-    <div class="num" id="stat-intake">1</div>
+    <div class="num" id="stat-intake">2</div>
     <div class="lbl">Awaiting Intake</div>
     <div class="subl">Submitted via eFOIPA · pending #</div>
   </button>
@@ -40,19 +40,20 @@
   <div class="foia-bar-row">
     <div class="foia-pills" role="group" aria-label="Filter by investigation">
       <span class="foia-pills-lbl">Topic</span>
-      <button type="button" class="fpill active" data-filter-slug="all" onclick="setFoiaSlug('all', this)">All (15)</button>
+      <button type="button" class="fpill active" data-filter-slug="all" onclick="setFoiaSlug('all', this)">All (16)</button>
     <button type="button" class="fpill" data-filter-slug="elsinore-ghost" onclick="setFoiaSlug('elsinore-ghost', this)">Elsinore Ghost (6)</button>
     <button type="button" class="fpill" data-filter-slug="splitting-hairs-slides" onclick="setFoiaSlug('splitting-hairs-slides', this)">Splitting Hair(s) Slides / DNA (5)</button>
     <button type="button" class="fpill" data-filter-slug="oscillations" onclick="setFoiaSlug('oscillations', this)">Oscillations / Flight 305 Tape (1)</button>
     <button type="button" class="fpill" data-filter-slug="tena-bar-seven-gates-to-pass" onclick="setFoiaSlug('tena-bar-seven-gates-to-pass', this)">Tena Bar (3)</button>
+    <button type="button" class="fpill" data-filter-slug="hijacking-a-plane-eh" onclick="setFoiaSlug('hijacking-a-plane-eh', this)">Hijacking a Plane, Eh? - Is Cooper a Canadian? (1)</button>
     </div>
   </div>
   <div class="foia-bar-row">
     <div class="foia-pills" role="group" aria-label="Filter by status">
       <span class="foia-pills-lbl">Status</span>
-      <button type="button" class="fpill active" data-filter-status="all" onclick="setFoiaStatus('all')">All (15)</button>
+      <button type="button" class="fpill active" data-filter-status="all" onclick="setFoiaStatus('all')">All (16)</button>
       <button type="button" class="fpill" data-filter-status="processing" onclick="setFoiaStatus('processing')">In Processing (12)</button>
-      <button type="button" class="fpill" data-filter-status="intake" onclick="setFoiaStatus('intake')">Awaiting Intake (1)</button>
+      <button type="button" class="fpill" data-filter-status="intake" onclick="setFoiaStatus('intake')">Awaiting Intake (2)</button>
       <button type="button" class="fpill" data-filter-status="closed" onclick="setFoiaStatus('closed')">Closed / Appealable (2)</button>
       <button type="button" class="fpill" data-filter-status="released" onclick="setFoiaStatus('released')">Released (0)</button>
     </div>
@@ -788,6 +789,54 @@
     <div class="fmeta-foot">
       <span><b>Date Submitted:</b> 2026-11-24 · <b>Last Updated:</b> 2026-12-03 · <b>Queue:</b> Deceased Individual Track (Proof of Death)</span>
       <span><a href="../r/tena-bar-seven-gates-to-pass/">Read Tena Bar - Seven Gates to Pass →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
+    </div>
+  </div>
+</article><article class="fcard" id="fbi-canadian-cooper-comic-lead" data-filed="2026-12-08" data-closed="" data-appeal="" data-tone="gold" data-bucket="intake" data-slug="hijacking-a-plane-eh" data-track="Small Track / Post-2008 Investigative Serials" data-status="Submitted (Awaiting Intake)" data-title="2008-2010 Seattle File &amp; 2009 Public Affairs Records on the Franco-Belgian &quot;Dan Cooper&quot; Comic Book Lead">
+  <div class="fhead">
+    <div class="fhead-main">
+      <div class="fbadges">
+        <span class="fbadge teal" style="font-weight:600">CAN-1</span>
+        <span class="fbadge gold">Submitted (Awaiting Intake)</span>
+        
+        <span class="fbadge blue">FBI · Small Track / Post-2008 Investigative Serials</span>
+        <a class="fbadge teal" href="../r/hijacking-a-plane-eh/">Report: Hijacking a Plane, Eh? - Is Cooper a Canadian? ↗</a>
+      </div>
+      <button type="button" class="fhead-btn" aria-expanded="false" aria-controls="fbody-fbi-canadian-cooper-comic-lead" onclick="toggleFoiaCard('fbi-canadian-cooper-comic-lead')">
+        <h2>2008-2010 Seattle File &amp; 2009 Public Affairs Records on the Franco-Belgian &quot;Dan Cooper&quot; Comic Book Lead</h2>
+        <div class="ftarget"><b>Target File:</b> <code>Seattle SE 164A-81 / 164A-SE-81 (post-Serial 9475) · FBIHQ Bufile 164-2111 · Office of Public Affairs</code> · <b>Case #:</b> <span class="foipa-id">Pending Intake</span></div>
+        <p class="fwhy-preview">Across all 123 released FBI Vault parts (44,755 pages), zero records mention the Franco-Belgian &quot;Dan Cooper&quot; comic book series publicized on March 17, 2009 in the official fbi.gov feature quoting Seattle Special Agent Larry Carr. Because Part 52&#x27;s main chronological Seattle file cuts off in April-May 2008 (Serial 9475+, 52 / 288, 294 / 21971, 21996) and Part 77&#x27;s 2010-2011 pages contain only DNA Laboratory reports, any 2008-2009 memo, tip sheet, or Public Affairs correspondence documenting how the comic lead reached FBI Seattle sits just past the public Vault cutoff.</p>
+        <span class="ftoggle"><span class="ftoggle-lbl">Why we filed &amp; exact records requested ↓</span></span>
+      </button>
+    </div>
+    <div class="fclock" data-clock-for="fbi-canadian-cooper-comic-lead">
+      <div>
+        <div class="days-num" data-days-num>—</div>
+        <div class="days-lbl" data-days-lbl>Days Since Submission</div>
+      </div>
+      <div>
+        <div class="days-sub" data-days-sub>Filed 2026-12-08</div>
+        <div class="bar-wrap" title="Progress against 20-business-day statutory FOIA response window"><div class="bar-fill" data-days-bar style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbody" id="fbody-fbi-canadian-cooper-comic-lead">
+    <div class="fbody-grid">
+      <div>
+        <h3>Why This Request Was Filed</h3>
+        <p>Across all 123 released FBI Vault parts (44,755 pages), zero records mention the Franco-Belgian &quot;Dan Cooper&quot; comic book series publicized on March 17, 2009 in the official fbi.gov feature quoting Seattle Special Agent Larry Carr. Because Part 52&#x27;s main chronological Seattle file cuts off in April-May 2008 (Serial 9475+, 52 / 288, 294 / 21971, 21996) and Part 77&#x27;s 2010-2011 pages contain only DNA Laboratory reports, any 2008-2009 memo, tip sheet, or Public Affairs correspondence documenting how the comic lead reached FBI Seattle sits just past the public Vault cutoff.</p>
+        <div class="foutcome gold">
+          <b>Current Status &amp; Latest FBI Response (2026-12-08)</b>
+          Submitted electronically via the FBI eFOIPA portal on December 8, 2026 ($50 fee cap authorized; General / All Others fee category; electronic delivery via eFOIPA). Expressly accepts (b)(6)/(b)(7)(C) privacy redactions for living tipsters and cites the July 12, 2016 administrative closure of NORJAK against Exemption (b)(7)(A). Awaiting RIDS intake acknowledgment and FOIPA number.
+        </div>
+      </div>
+      <div>
+        <h3>Exact Records &amp; Serials Requested</h3>
+        <ol><li>All Electronic Communications (ECs), FD-302s, FD-71 complaint/tip forms, memoranda, and ACS/Sentinel serials in SE 164A-81 / 164A-SE-81 (post-Serial 9475) or Bufile 164-2111 dated Jan. 1, 2008 through Dec. 31, 2010 documenting the receipt, origin, evaluation, translation, or investigative follow-up of the &quot;Dan Cooper&quot; comic book / Albert Weinberg / Le Journal de Tintin / RCAF alias lead.</li><li>All 1A enclosures, comic-cover scans, research attachments, or reference printouts filed with those serials (including any cover image referenced in the March 17, 2009 fbi.gov article showing the comic character parachuting).</li><li>All FBI Seattle and FBIHQ Office of Public Affairs (OPA) emails, drafts, or approval records dated Jan. 1, 2009 through Apr. 30, 2009 specifically preparing or reviewing the &quot;Dan Cooper&quot; comic-book portion of the March 17, 2009 fbi.gov feature article.</li></ol>
+      </div>
+    </div>
+    <div class="fmeta-foot">
+      <span><b>Date Submitted:</b> 2026-12-08 · <b>Last Updated:</b> 2026-12-08 · <b>Queue:</b> Small Track / Post-2008 Investigative Serials</span>
+      <span><a href="../r/hijacking-a-plane-eh/">Read Hijacking a Plane, Eh? - Is Cooper a Canadian? →</a> · <a href="../feedback/?w=foia">Have a tip on these records? →</a></span>
     </div>
   </div>
 </article>

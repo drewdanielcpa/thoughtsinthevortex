@@ -6,9 +6,56 @@
   "feedback_api": "https://tv-feedback.drewdanielcpa-281.workers.dev",
   "items": [
     {
-      "slug": "tena-bar-seven-gates-to-pass",
+      "slug": "hijacking-a-plane-eh",
       "kind": "report",
       "featured": true,
+      "title": "Hijacking a Plane, Eh? - Is Cooper a Canadian?",
+      "subtitle": "From Comic Strips to a Game of Telephone on Currency Distinctions",
+      "date": "December 2026",
+      "summary": "Testing the two marquee clues behind the Canadian D.B. Cooper theory against all 123 released FBI Vault parts. Reading Florence Schaffner's handwritten 3:10 PM cockpit pad directly puts the rare phrase \"negotiable currency\" inside Flight 305 three minutes before Seattle's 3:13 PM teletype logged \"NEGOTBL AMERICAN CURRNCY,\" while Albert Weinberg's RCAF Dan Cooper comic book, Paul Cini's Calgary hijacking twelve days earlier, and four verified American counter-markers frame a realistic cross-border profile.",
+      "points": [
+        [
+          "Negotiable? American?",
+          "Schaffner's handwritten 3:10 PM cockpit pad (110 / 33 / 323), Seattle's 3:13 PM teletype (110 / 91 / 383), Google Books Ngram rarity (~1,500x rarer than \"in cash\"), and Tina Mucklow's \"circulated U. S. currency\" follow-up."
+        ],
+        [
+          "Comic Book Inspiration?",
+          "Albert Weinberg's RCAF Dan Cooper debuted in Nov. 1954 (ruling out WWII), hit the 1966 British \"Jet Jordan\" language wall, and reached North America via Cold War NATO bases, Quebec's 1971 Le Soleil run, or family ties."
+        ],
+        [
+          "North or South of the Border?",
+          "Weighing an unaccented Western/Midwestern voice, 1971 cross-border friction, and Paul Cini's Calgary Air Canada hijacking against four verified American markers (bourbon, Raleighs, J.C. Penney tie, Tacoma/McChord familiarity)."
+        ]
+      ],
+      "files": [
+        [
+          "Read the report (PDF, 18 pages)",
+          "hijacking-a-plane-eh.pdf"
+        ]
+      ],
+      "cover": "hijacking-a-plane-eh.jpg",
+      "series": "NORJAK \u00b7 Flight 305 \u00b7 The Canadian Cooper Investigation",
+      "chips": [
+        [
+          "Negotiable? American?",
+          "Flo's 3:10 PM pad (\"negotiable currency\"), Seattle's 3:13 PM teletype, Ngram rarity, and Tina's \"U. S. currency\"",
+          "blue"
+        ],
+        [
+          "Comic Book Inspiration?",
+          "RCAF hero Dan Cooper (1954), the Jet Jordan wall, NATO Europe, Quebec's 1971 Le Soleil, and plain coincidence",
+          "gold"
+        ],
+        [
+          "North or South of the Border?",
+          "Unaccented voice, Cini's Calgary hijacking, 1971 border friction, and four verified American counter-markers",
+          "red"
+        ]
+      ]
+    },
+    {
+      "slug": "tena-bar-seven-gates-to-pass",
+      "kind": "report",
       "title": "Tena Bar - Seven Gates to Pass",
       "subtitle": "Auditing the Only Physical Evidence Ever Found Outside Flight 305",
       "date": "November 2026",
@@ -679,6 +726,31 @@
           "Targeted Valencia-Lucena retrieval of the unredacted source serials in SE 164-81 / FBIHQ 164-2111 for the November 1971\u2013January 1973 Sea-First ransom-delivery and Recordak microfilm chain (10 / 459\u2013460 / 1692\u20131693; 12 / 3\u20134, 180 / 2615\u20132616, 7316; 14 / 387\u2013388 / 3762\u20133763; 21 / 8\u201311 / 6231\u20136234; 29 / 196 / 10264), releasing any entries or redacted names referencing William Charles Grinnell or Judy Nicholson Grinnell."
         ],
         "outcome": "Submitted electronically via the FBI eFOIPA portal on November 24, 2026 under the Deceased Individual track, with published funeral-home obituary proof of death attached for both William Charles Grinnell (d. December 19, 2025) and Judy Nicholson Grinnell (d. 2004). Acknowledged by FBI RIDS on December 3, 2026 under FOIPA Request No. 1766679-000 (Subject: \"GRINNELL, WILLIAM CHARLES\") and accepted into active processing at FBI Headquarters (General / All Others fee category under 5 U.S.C. \u00a7 552(a)(4)(A)(ii)(III); electronic delivery via eFOIPA)."
+      },
+      {
+        "id": "fbi-canadian-cooper-comic-lead",
+        "ref": "CAN-1",
+        "title": "2008-2010 Seattle File & 2009 Public Affairs Records on the Franco-Belgian \"Dan Cooper\" Comic Book Lead",
+        "agency": "FBI",
+        "target_file": "Seattle SE 164A-81 / 164A-SE-81 (post-Serial 9475) \u00b7 FBIHQ Bufile 164-2111 \u00b7 Office of Public Affairs",
+        "case_no": "Pending Intake",
+        "track": "Small Track / Post-2008 Investigative Serials",
+        "category": "Canadian Cooper & Alias Lead",
+        "related_slug": "hijacking-a-plane-eh",
+        "related_title": "Hijacking a Plane, Eh? - Is Cooper a Canadian?",
+        "filed_date": "2026-12-08",
+        "updated_date": "2026-12-08",
+        "closed_date": "",
+        "appeal_deadline": "",
+        "status": "Submitted (Awaiting Intake)",
+        "status_tone": "gold",
+        "why": "Across all 123 released FBI Vault parts (44,755 pages), zero records mention the Franco-Belgian \"Dan Cooper\" comic book series publicized on March 17, 2009 in the official fbi.gov feature quoting Seattle Special Agent Larry Carr. Because Part 52's main chronological Seattle file cuts off in April-May 2008 (Serial 9475+, 52 / 288, 294 / 21971, 21996) and Part 77's 2010-2011 pages contain only DNA Laboratory reports, any 2008-2009 memo, tip sheet, or Public Affairs correspondence documenting how the comic lead reached FBI Seattle sits just past the public Vault cutoff.",
+        "requested_items": [
+          "All Electronic Communications (ECs), FD-302s, FD-71 complaint/tip forms, memoranda, and ACS/Sentinel serials in SE 164A-81 / 164A-SE-81 (post-Serial 9475) or Bufile 164-2111 dated Jan. 1, 2008 through Dec. 31, 2010 documenting the receipt, origin, evaluation, translation, or investigative follow-up of the \"Dan Cooper\" comic book / Albert Weinberg / Le Journal de Tintin / RCAF alias lead.",
+          "All 1A enclosures, comic-cover scans, research attachments, or reference printouts filed with those serials (including any cover image referenced in the March 17, 2009 fbi.gov article showing the comic character parachuting).",
+          "All FBI Seattle and FBIHQ Office of Public Affairs (OPA) emails, drafts, or approval records dated Jan. 1, 2009 through Apr. 30, 2009 specifically preparing or reviewing the \"Dan Cooper\" comic-book portion of the March 17, 2009 fbi.gov feature article."
+        ],
+        "outcome": "Submitted electronically via the FBI eFOIPA portal on December 8, 2026 ($50 fee cap authorized; General / All Others fee category; electronic delivery via eFOIPA). Expressly accepts (b)(6)/(b)(7)(C) privacy redactions for living tipsters and cites the July 12, 2016 administrative closure of NORJAK against Exemption (b)(7)(A). Awaiting RIDS intake acknowledgment and FOIPA number."
       }
     ]
   }

@@ -372,7 +372,7 @@ main.home-main{padding:0;max-width:none}
 .tile.interactive .tg{color:var(--gold-text)}
 
 /* Published Issues Gallery Strip */
-.cover-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:34px}
+.cover-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:34px}
 .issue-card{background:var(--bg-issue);border:1px solid var(--line);border-radius:9px;padding:9px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
 .issue-card:hover{transform:translateY(-4px);border-color:var(--coral);background:var(--bg-issue-hover);box-shadow:var(--shadow-hover);color:var(--ink)}
 .issue-head{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}

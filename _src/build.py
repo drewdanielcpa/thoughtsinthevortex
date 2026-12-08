@@ -868,7 +868,7 @@ CSS_HASH = hashlib.sha256(CSS.encode('utf-8')).hexdigest()[:8]
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Rokkitt:wght@700;800&display=swap">'
 
-THEME_BOOT_JS = '<script>(function(){try{var q=location.search.match(/[?&]theme=(dark|light)/);var t=(q&&q[1])||localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme")||"light";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");if(localStorage.getItem("tv_motion")==="paused")document.documentElement.setAttribute("data-motion","paused");}catch(e){}})();</script>'
+THEME_BOOT_JS = '<script>(function(){try{var q=location.search.match(/[?&]theme=(dark|light)/);var s=localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme");var t=(q&&q[1])||s||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");if(localStorage.getItem("tv_motion")==="paused")document.documentElement.setAttribute("data-motion","paused");}catch(e){}})();</script>'
 
 THEME_CTRL_JS = r'''<script>
 (function(){
@@ -886,24 +886,37 @@ THEME_CTRL_JS = r'''<script>
     if (tIco) tIco.textContent = isDark ? '☀' : '☾';
     if (tLbl) tLbl.textContent = isDark ? 'Light' : 'Dark';
   }
-  function setSiteTheme(mode){
+  function setSiteTheme(mode, persist){
     var m = (mode === 'dark') ? 'dark' : 'light';
     root.setAttribute('data-theme', m);
     if (m === 'dark') document.body.classList.remove('theme-sepia');
-    try {
-      localStorage.setItem('tv_site_theme', m);
-      localStorage.setItem('tv-timeline-theme', m);
-      if (m === 'dark') localStorage.setItem('tv_art_theme', 'dark');
-      else if (localStorage.getItem('tv_art_theme') === 'dark') localStorage.setItem('tv_art_theme', 'parchment');
-    } catch(e){}
+    if (persist !== false) {
+      try {
+        localStorage.setItem('tv_site_theme', m);
+        localStorage.setItem('tv-timeline-theme', m);
+        if (m === 'dark') localStorage.setItem('tv_art_theme', 'dark');
+        else if (localStorage.getItem('tv_art_theme') === 'dark') localStorage.setItem('tv_art_theme', 'parchment');
+      } catch(e){}
+    }
     syncThemeUI();
     window.dispatchEvent(new CustomEvent('tv-theme-change', { detail: m }));
   }
   window.tvSetSiteTheme = setSiteTheme;
   if (tBtn) {
     tBtn.addEventListener('click', function(){
-      setSiteTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      setSiteTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     });
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onOsChange = function(ev){
+      try {
+        if (localStorage.getItem('tv_site_theme') || localStorage.getItem('tv-timeline-theme')) return;
+      } catch(e){}
+      setSiteTheme(ev.matches ? 'dark' : 'light', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onOsChange);
+    else if (mq.addListener) mq.addListener(onOsChange);
   }
   syncThemeUI();
 
@@ -1444,9 +1457,8 @@ ART_WIDGET_JS = r'''<div id="tv-lightbox" role="dialog" aria-modal="true" aria-l
   }
   var initTh = 'parchment';
   try {
-    var st = localStorage.getItem('tv_site_theme');
     var at = localStorage.getItem('tv_art_theme');
-    if (st === 'dark') initTh = 'dark';
+    if (document.documentElement.getAttribute('data-theme') === 'dark') initTh = 'dark';
     else if (at === 'sepia') initTh = 'sepia';
     else initTh = 'parchment';
   } catch(e){}
@@ -2212,7 +2224,7 @@ if os.path.exists(tlp):
     '<a href="../foia/">FOIA</a>'
     '<a href="../feedback/">Feedback</a>'
     '</nav></div></header>'
-    '<script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();})();</script>'
+    '<script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var oc=function(ev){try{if(localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme"))return;}catch(e){}if(ev.matches)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");st();};if(mq.addEventListener)mq.addEventListener("change",oc);else if(mq.addListener)mq.addListener(oc);}new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();})();</script>'
     '<!--/tv-bar-->'
   )
   t = _re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar, t, count=1)

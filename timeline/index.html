@@ -16,36 +16,37 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://thoughtsinthevortex.com/assets/vortex_logo.jpg">
 <style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
-<script>(function(){try{if(localStorage.getItem('tv-timeline-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script>(function(){try{var q=location.search.match(/[?&]theme=(dark|light)/);var t=(q&&q[1])||localStorage.getItem('tv_site_theme')||localStorage.getItem('tv-timeline-theme')||'light';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('tv_motion')==='paused')document.documentElement.setAttribute('data-motion','paused');}catch(e){}})();</script>
 <title>Flight 305 Timeline Wheel · Thoughts in the Vortex</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Zilla+Slab:wght@600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rokkitt:wght@700;800&family=Poppins:wght@500;600;700&family=Zilla+Slab:wght@600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: Unified Vortex header -> masthead -> who-filters -> dark teal drum (zoomed fan of tally marks + overview strip) -> entry card beside the FBI page it cites. */
 :root{
-  --bg:#fbf7ee; --surface:#fffdf7; --ink:#1d2c2b; --muted:#566664; --rule:#d8d0bb;
-  --frame:#2f4a4c; --frame-ink:#f2ead3;
-  --drum:#203836; --drum-2:#2b4846; --drum-ink:#efe6cb; --drum-muted:#9db5b0;
-  --drum-focus:#f4c676;
+  --bg:#fbf7ee; --surface:#fffdf8; --ink:#142d35; --muted:#58696b; --rule:#dcd3be;
+  --frame:#2b5e63; --frame-ink:#faf5ea; --gold-border:#c4912f; --gold-top:#b68122;
+  --drum:#11222e; --drum-2:#1a3545; --drum-ink:#faf5ea; --drum-muted:#9db5bd;
+  --drum-focus:#e5bc68;
   /* marks on the drum (always dark) */
-  --w-cooper:#ff7a66; --w-cabin:#f2b84b; --w-cockpit:#ece4c8; --w-nwa:#79c3ee; --w-atc:#8fd8b5; --w-auth:#c9a3f2; --w-pax:#b7b09c;
+  --w-cooper:#e66d53; --w-cabin:#e5bc68; --w-cockpit:#ece4c8; --w-nwa:#79c3ee; --w-atc:#8fd8b5; --w-auth:#c9a3f2; --w-pax:#b7b09c;
   /* the same groups on the page surface */
-  --c-cooper:#b8392a; --c-cabin:#8f4f06; --c-cockpit:#4a5b59; --c-nwa:#22699b; --c-atc:#227552; --c-auth:#74479f; --c-pax:#6b6451;
-  --focus:#8f4f06; --focus-strong:#7c3f00;
-  --font-nav:"Poppins", system-ui, -apple-system, sans-serif;
-  --font-display:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
-  --font-label:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --c-cooper:#c94e35; --c-cabin:#8c5e0b; --c-cockpit:#4a5b59; --c-nwa:#22699b; --c-atc:#227552; --c-auth:#74479f; --c-pax:#6b6451;
+  --focus:#b68122; --focus-strong:#8c5e0b;
+  --font-nav:"Inter", system-ui, -apple-system, sans-serif;
+  --font-display:"Rokkitt", "Zilla Slab", Georgia, serif;
+  --font-label:"JetBrains Mono", "Barlow Condensed", monospace;
+  --font-body:"IBM Plex Sans", "Inter", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 }
 :root[data-theme="dark"]{
-  --bg:#121c1b; --surface:#192726; --ink:#ebe3ca; --muted:#9fb1ad; --rule:#2e4240;
-  --frame:#6f9a96; --frame-ink:#121c1b; --drum:#0c1615; --drum-2:#17292a; --drum-ink:#efe6cb; --drum-muted:#8fa7a2;
-  --drum-focus:#f0b546;
-  --c-cooper:#ff8a78; --c-cabin:#f2b84b; --c-cockpit:#d6cfb6; --c-nwa:#7cc4f0; --c-atc:#8fd8b5; --c-auth:#cfaaf5; --c-pax:#bdb6a2;
-  --focus:#f0b546; --focus-strong:#f4c676; color-scheme:dark}
+  --bg:#0a131c; --surface:#11202d; --ink:#faf5ea; --muted:#8fa6b0; --rule:rgba(167,211,206,.18);
+  --frame:#a7d3ce; --frame-ink:#0a131c; --gold-border:rgba(214,166,74,.68); --gold-top:#d6a64a;
+  --drum:#070e16; --drum-2:#10202e; --drum-ink:#faf5ea; --drum-muted:#8fa6b0;
+  --drum-focus:#e5bc68;
+  --c-cooper:#f4a28e; --c-cabin:#e5bc68; --c-cockpit:#d7e5e7; --c-nwa:#7cb7ff; --c-atc:#7ad197; --c-auth:#cfaaf5; --c-pax:#9bb1bc;
+  --focus:#d6a64a; --focus-strong:#e5bc68; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -81,6 +82,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 .kicker{font-family:var(--font-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--frame)}
 h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:2px 0 6px;text-wrap:balance}
 .dek{margin:0;color:var(--muted);max-width:74ch}
+.theme-wrap{display:none}
 .theme-btn{font-family:var(--font-label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:36px;border-radius:999px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .14s,background .14s}
 .theme-btn:hover{border-color:var(--frame)}
 @media (max-width:720px){.mast{grid-template-columns:auto 1fr}.mast .theme-wrap{grid-column:1 / -1;justify-self:start}}
@@ -114,7 +116,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3.4vw,40
 .empty-state .reset-btn{font-family:var(--font-label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;background:var(--frame);color:var(--frame-ink);border:1.5px solid var(--frame);border-radius:6px;padding:8px 16px;min-height:40px;cursor:pointer}
 .empty-state .reset-btn:hover{opacity:.9}
 
-.drum{background:radial-gradient(120% 140% at 50% 120%, var(--drum-2), var(--drum) 60%);border:3px solid var(--frame);border-radius:10px;overflow:hidden;color:var(--drum-ink)}
+.drum{background:radial-gradient(120% 140% at 50% 120%, var(--drum-2), var(--drum) 60%);border:2px solid var(--gold-border);border-top:3.5px solid var(--gold-top);border-radius:10px;overflow:hidden;color:var(--drum-ink)}
 .drum :focus-visible{outline-color:var(--drum-focus)}
 .drumhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px 0;font-family:var(--font-label);letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--drum-muted);flex-wrap:wrap}
 .drumhead b{color:var(--drum-ink);font-weight:600}
@@ -233,7 +235,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,3.4vw,40
 </style>
 
 </head>
-<body><!--tv-bar--><style>.tv-bar{background:#2f4a4c;color:#f2ead3;border-bottom:1px solid rgba(255,255,255,.12);font-family:"Poppins",sans-serif}.tv-bar-in{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.tv-brand{display:inline-flex;align-items:center;gap:9px;color:#f2ead3;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.45px;white-space:nowrap;flex-shrink:0}.tv-brand:hover{color:#fff}.tv-emblem{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(242,234,211,.55);display:block;flex-shrink:0}.tv-nav{display:flex;align-items:center;gap:18px;margin-left:auto}.tv-nav a{color:#dfe8e5;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}.tv-nav a:hover{color:#fff}.tv-nav a[aria-current="page"]{color:#fff;font-weight:600;border-bottom:2px solid #f4c676}@media (max-width:680px){.tv-bar{position:static}.tv-bar-in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:10px 14px 6px}.tv-brand{font-size:14.5px;gap:7px}.tv-nav{display:flex;flex-wrap:nowrap;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;min-height:38px;align-items:center;margin-left:0;padding-bottom:2px;scrollbar-width:none}.tv-nav::-webkit-scrollbar{display:none}.tv-nav a{font-size:13.5px;padding:7px 0;white-space:nowrap}}</style><header class="tv-bar"><div class="tv-bar-in"><a class="tv-brand" href="../"><img class="tv-emblem" src="../assets/favicon-32.png" alt="" width="28" height="28"><span>THOUGHTS IN THE VORTEX</span></a><nav class="tv-nav" aria-label="Primary"><a href="../writeups/">Write-ups</a><a href="../timeline/" aria-current="page">Timeline</a><a href="../subfiles/">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/">FOIA</a><a href="../feedback/">Feedback</a></nav></div></header><!--/tv-bar--><a class="skip-link" href="#main-content">Skip to content</a>
+<body><!--tv-bar--><style>@keyframes tv-vspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}:root[data-motion="paused"] .tv-mini-vortex{animation-play-state:paused!important}.tv-bar{position:sticky;top:0;z-index:60;background:rgba(251,247,238,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#142d35;border-bottom:1px solid #dcd3be;font-family:"Inter",system-ui,sans-serif;transition:background-color .22s,border-color .22s}:root[data-theme="dark"] .tv-bar{background:rgba(10,19,28,.92);color:#faf5ea;border-bottom-color:rgba(167,211,206,.16)}.tv-bar-in{max-width:1360px;margin:0 auto;padding:8px max(18px, env(safe-area-inset-left, 0px));min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.tv-row1{display:contents}.tv-brand{display:inline-flex;align-items:center;gap:11px;color:#142d35;text-decoration:none;font-family:"Rokkitt",Georgia,serif;font-weight:800;font-size:19px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}:root[data-theme="dark"] .tv-brand{color:#faf5ea}.tv-brand:hover{color:#c94e35}:root[data-theme="dark"] .tv-brand:hover{color:#d95c42}.tv-logo-mini{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#d9ece9 0%,#fbf7ee 100%);border:1px solid #c9bea4;box-shadow:0 2px 8px rgba(10,22,30,.18);overflow:hidden;flex-shrink:0}:root[data-theme="dark"] .tv-logo-mini{background:radial-gradient(circle,#17343f 0%,#0a151e 100%);border-color:rgba(167,211,206,.32)}.tv-mini-vortex{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:contain;animation:tv-vspin 38s linear infinite reverse}.tv-mini-brain{position:relative;z-index:2;width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(5,12,18,.55))}.tv-nav{display:flex;align-items:center;gap:16px;margin-left:auto}.tv-nav a{color:#2c464b;text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap;padding:5px 0;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}:root[data-theme="dark"] .tv-nav a{color:#bdd0d8}.tv-nav a:hover{color:#c94e35}:root[data-theme="dark"] .tv-nav a:hover{color:#d95c42}.tv-nav a[aria-current="page"]{color:#142d35;font-weight:600;border-bottom:2px solid #c94e35}:root[data-theme="dark"] .tv-nav a[aria-current="page"]{color:#faf5ea;border-bottom-color:#d95c42}.tv-actions{order:3;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}.tv-pill{display:inline-flex;align-items:center;gap:5px;font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;color:#142d35;background:rgba(24,52,59,.055);border:1px solid #c9bea4;border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}.tv-pill.theme-p{background:rgba(201,78,53,.11);border-color:rgba(201,78,53,.55);color:#a53b25}:root[data-theme="dark"] .tv-pill{color:#faf5ea;background:rgba(255,255,255,.055);border-color:rgba(167,211,206,.28)}:root[data-theme="dark"] .tv-pill.theme-p{background:rgba(217,92,66,.18);border-color:rgba(217,92,66,.72);color:#f7ae9b}.tv-pill.theme-p:hover{background:#c94e35;color:#fff;border-color:#c94e35}@media (prefers-reduced-motion:reduce){.tv-mini-vortex{animation:none!important}}@media (max-width:740px){.tv-bar{position:static}.tv-bar-in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:10px 14px 6px}.tv-row1{display:flex;align-items:center;justify-content:space-between;gap:8px}.tv-brand{font-size:16px;gap:8px}.tv-logo-mini{width:34px;height:34px}.tv-actions{order:0}.tv-pill.motion-p{display:none}.tv-nav{display:flex;flex-wrap:nowrap;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;min-height:38px;align-items:center;margin-left:0;padding-bottom:2px;scrollbar-width:none}.tv-nav::-webkit-scrollbar{display:none}.tv-nav a{font-size:13.5px;padding:7px 0;white-space:nowrap}}</style><header class="tv-bar"><div class="tv-bar-in"><div class="tv-row1"><a class="tv-brand" href="../"><span class="tv-logo-mini" aria-hidden="true"><img class="tv-mini-vortex" src="../assets/vortex_medallion.webp" alt="" width="40" height="40"><img class="tv-mini-brain" src="../assets/brain_emblem.webp" alt="" width="24" height="24"></span><span>Thoughts in the Vortex</span></a><div class="tv-actions"><button type="button" class="tv-pill theme-p" id="tv-bar-theme" aria-label="Switch light or dark theme"><span id="tv-bar-tico">☾</span><span id="tv-bar-tlbl">Dark</span></button><button type="button" class="tv-pill motion-p" id="tv-bar-motion" aria-label="Pause or resume motion"><span id="tv-bar-mico">⏸</span><span id="tv-bar-mlbl">Motion</span></button></div></div><nav class="tv-nav" aria-label="Primary"><a href="../writeups/">Write-ups</a><a href="../timeline/" aria-current="page">Timeline</a><a href="../subfiles/">Subfiles</a><a href="../downloads/">FBI Files</a><a href="../foia/">FOIA</a><a href="../feedback/">Feedback</a></nav></div></header><script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();})();</script><!--/tv-bar--><a class="skip-link" href="#main-content">Skip to content</a>
 <div class="wrap">
   <main id="main-content" class="main-col">
   <div class="mast">
@@ -415,7 +417,7 @@ themeBtn.onclick = ()=>{
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   else document.documentElement.removeAttribute('data-theme');
-  try{ localStorage.setItem('tv-timeline-theme', next); }catch(_){}
+  try{ localStorage.setItem('tv-timeline-theme', next); localStorage.setItem('tv_site_theme', next); }catch(_){}
   syncThemeBtn();
   readColors();
   drawAll();

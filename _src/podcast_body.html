@@ -567,7 +567,7 @@ body.cv-player-open{padding-bottom:84px}
   let followAudio = true;
   const autoDrifts = new Map();   // episodeId -> automatic inverse-Xing seek offset (audioTime - trueTime)
   const syncOffsets = new Map();  // episodeId -> optional manual fine-tune offset on top of autoDrift
-  let programmaticSeekUntil = 0;
+  let pendingSeek = null;         // { epId, targetSeekSec, setAt } while async HTTP 206 seek is in flight
   let speedIdx = 1; // 1x default
   let isScrubbing = false;
   let lastSavedAt = 0;
@@ -781,22 +781,30 @@ body.cv-player-open{padding-bottom:84px}
     return s + ((toc[i] / 256) - (i / 100)) * dur;
   }
   // Find exact browser seekSec whose FFmpeg step-jump lands closest to trueSec
+  // Uses a 1.5s safety margin inside each 1% bucket so Chrome never rounds across
+  // a steep +4 Xing TOC cliff (which can jump +48s on 2.5hr episodes like E72).
   function xingExactSeek(ep, trueSec){
     const dur = Number(ep.dur_s || audioEl.duration || 0);
     const toc = getXingToc(ep);
-    if (!toc || !dur || trueSec <= 2 || trueSec >= dur - 1){
+    if (!toc || !dur || trueSec <= 2 || trueSec >= dur - 2){
       return { seekSec: trueSec, landedTrue: trueSec };
     }
-    let bestSeek = trueSec, bestLanded = trueSec, bestErr = Infinity;
+    const bucketWidth = dur / 100;
+    const padLo = Math.min(0.6, bucketWidth * 0.08);
+    const padHi = Math.min(1.5, bucketWidth * 0.15);
+    let bestSeek = trueSec, bestLanded = trueSec, bestScore = Infinity;
     for (let i = 0; i < 100; i++){
       const bias = ((toc[i] / 256) - (i / 100)) * dur;
-      const loS = (i / 100) * dur;
-      const hiS = ((i + 1) / 100) * dur - 0.02;
+      const loS = (i / 100) * dur + (i === 0 ? 0 : padLo);
+      const hiS = ((i + 1) / 100) * dur - padHi;
+      if (hiS <= loS) continue;
       const cand = Math.max(loS, Math.min(hiS, trueSec - bias));
       const landed = cand + bias;
-      const err = Math.abs(landed - trueSec);
-      if (err < bestErr){
-        bestErr = err;
+      const diff = landed - trueSec;
+      // Slightly prefer landing just BEFORE the target over skipping PAST it inside a TOC hole
+      const score = diff > 1.5 ? diff * 1.35 : Math.abs(diff);
+      if (score < bestScore){
+        bestScore = score;
         bestSeek = cand;
         bestLanded = landed;
       }
@@ -818,10 +826,10 @@ body.cv-player-open{padding-bottom:84px}
     if (targetTrueSec > 0){
       const { seekSec, landedTrue } = xingExactSeek(ep, targetTrueSec);
       autoDrifts.set(ep.id, seekSec - landedTrue);
-      return Math.max(0, seekSec + manualOff);
+      return { seekSec: Math.max(0, seekSec + manualOff), landedTrue };
     }
     autoDrifts.set(ep.id, 0);
-    return 0;
+    return { seekSec: 0, landedTrue: 0 };
   }
 
   function updateSyncBadge(){
@@ -1402,11 +1410,11 @@ body.cv-player-open{padding-bottom:84px}
     if (withCushion && target > 0) target = Math.max(0, target - SEEK_CUSHION_SECONDS);
     if (dur > 2) target = Math.min(dur - 1, target);
 
-    const seekTime = computeCompensatedSeek(ep, target);
-    programmaticSeekUntil = Date.now() + 1200;
-    audioEl.currentTime = seekTime;
-    updateScrubDisplay(target);
-    saveEpisodeProgress(ep, target);
+    const { seekSec, landedTrue } = computeCompensatedSeek(ep, target);
+    pendingSeek = { epId: ep.id, targetSeekSec: seekSec, setAt: Date.now() };
+    audioEl.currentTime = seekSec;
+    updateScrubDisplay(landedTrue);
+    saveEpisodeProgress(ep, landedTrue);
   }
 
   function playEpisode(ep, startSeconds = 0, syncTranscript = false){
@@ -1423,28 +1431,30 @@ body.cv-player-open{padding-bottom:84px}
     updateMediaSession(ep);
 
     const targetTrue = startSeconds > 0 ? Math.max(0, startSeconds - SEEK_CUSHION_SECONDS) : 0;
-    const seekTime = computeCompensatedSeek(ep, targetTrue);
+    const { seekSec, landedTrue } = computeCompensatedSeek(ep, targetTrue);
 
     if (syncTranscript && ep.has_transcript){
       openDrawerTab(ep, "transcript", startSeconds);
     }
 
     if (isSame){
-      programmaticSeekUntil = Date.now() + 1200;
-      audioEl.currentTime = seekTime;
+      pendingSeek = { epId: ep.id, targetSeekSec: seekSec, setAt: Date.now() };
+      audioEl.currentTime = seekSec;
       audioEl.playbackRate = SPEEDS[speedIdx];
       audioEl.play().catch(() => {});
-      updateScrubDisplay(targetTrue);
+      updateScrubDisplay(landedTrue);
       updatePlayIcons();
       return;
     }
 
     audioEl.dataset.epId = ep.id;
     audioEl.src = ep.audio;
-    updateScrubDisplay(targetTrue);
+    pendingSeek = { epId: ep.id, targetSeekSec: seekSec, setAt: Date.now() };
+    updateScrubDisplay(landedTrue);
     const onReady = () => {
-      programmaticSeekUntil = Date.now() + 1200;
-      audioEl.currentTime = seekTime;
+      if (audioEl.dataset.epId !== ep.id) return;
+      pendingSeek = { epId: ep.id, targetSeekSec: seekSec, setAt: Date.now() };
+      audioEl.currentTime = seekSec;
       audioEl.playbackRate = SPEEDS[speedIdx];
       renderPlayerChapterTicks(ep);
       audioEl.play().catch(() => {});
@@ -1466,6 +1476,7 @@ body.cv-player-open{padding-bottom:84px}
     if (currentEpisode){
       saveEpisodeProgress(currentEpisode, getCurrentTrueTime());
     }
+    pendingSeek = null;
     audioEl.pause();
     playerBar.classList.add("hidden");
     document.body.classList.remove("cv-player-open");
@@ -1473,19 +1484,31 @@ body.cv-player-open{padding-bottom:84px}
     updateResumeChip();
   }
 
-  // Fallback: if external/OS seek fires directly on <audio>, recompute Xing forward drift automatically
+  // Once the async HTTP 206 seek actually settles, lock autoDrifts strictly to the
+  // exact audioEl.currentTime the browser landed on (zero race with slow Podbean fetches).
   audioEl.addEventListener("seeked", () => {
-    if (!currentEpisode || Date.now() < programmaticSeekUntil) return;
+    if (!currentEpisode) return;
     const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
     const toc = getXingToc(currentEpisode);
     const cur = audioEl.currentTime || 0;
+    const isOurSeek = pendingSeek && pendingSeek.epId === currentEpisode.id;
+    pendingSeek = null;
     if (toc && dur > 0 && cur > 2){
       const heardTrue = xingMp3LandedTime(toc, dur, cur);
       autoDrifts.set(currentEpisode.id, cur - heardTrue);
-    } else {
+    } else if (cur <= 2){
       autoDrifts.set(currentEpisode.id, 0);
     }
-    updateScrubDisplay();
+    const trueNow = getCurrentTrueTime();
+    updateScrubDisplay(trueNow);
+    if (isOurSeek && currentEpisode.has_transcript){
+      const card = document.getElementById(`ep-${currentEpisode.id}`);
+      const drawer = card && card.querySelector(".cv-drawer.open");
+      if (drawer && drawer.dataset.tab === "transcript"){
+        const body = drawer.querySelector(".cv-drawer-body");
+        if (body) highlightTranscriptAt(body, trueNow, true);
+      }
+    }
   });
 
   audioEl.addEventListener("play", updatePlayIcons);
@@ -1504,6 +1527,8 @@ body.cv-player-open{padding-bottom:84px}
 
   audioEl.addEventListener("timeupdate", () => {
     if (!currentEpisode) return;
+    // Ignore stale pre-seek timeupdate ticks while an async HTTP range seek is in flight
+    if (audioEl.seeking || (pendingSeek && Date.now() - pendingSeek.setAt < 6000)) return;
     const curTrue = getCurrentTrueTime();
     if (!isScrubbing) updateScrubDisplay(curTrue);
 

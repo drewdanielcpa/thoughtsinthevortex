@@ -79,20 +79,28 @@
 .cv-ts:hover{background:var(--gold-fill);color:#fff}
 .cv-spk{font-weight:700;color:var(--text-title);margin-right:5px}
 
-.cv-drawer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-strong);max-height:440px;overflow-y:auto;display:none;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.cv-drawer{margin-top:14px;padding-top:10px;border-top:1px solid var(--line-strong);max-height:460px;overflow-y:auto;display:none;flex-direction:column;gap:6px;scroll-behavior:smooth}
 .cv-drawer.open{display:flex}
-.cv-utt{display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:14px;line-height:1.52;padding:6px 8px;border-radius:6px;border-left:3px solid transparent;transition:background .25s ease,border-color .25s ease}
+.cv-drawer-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 8px;margin-bottom:4px;border-radius:7px;background:var(--paper-alt);border:1px solid var(--line);font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.cv-drawer-bar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-title);font-weight:600}
+.cv-utt{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:start;font-size:14px;line-height:1.54;padding:6px 8px;border-radius:6px;border-left:3px solid transparent;transition:background .25s ease,border-color .25s ease}
 .cv-utt.utt-active{background:var(--gold-bg);border-left-color:var(--gold)}
+.cv-sync-btn{opacity:0;padding:2px 6px;border-radius:5px;border:1px solid var(--line-strong);background:var(--paper);color:var(--muted);font-family:var(--font-mono);font-size:11px;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.cv-utt:hover .cv-sync-btn,.cv-utt.utt-active .cv-sync-btn,.cv-sync-btn:focus-visible{opacity:1}
+.cv-sync-btn:hover{border-color:var(--gold-border);color:var(--gold-text)}
 
 .cv-player{position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--paper);border-top:2px solid var(--gold-border);box-shadow:0 -8px 26px rgba(10,19,28,.18);padding:10px 18px}
 .cv-player.hidden{display:none}
-.cv-player-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cv-player-meta{flex:1;min-width:200px}
+.cv-player-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cv-player-meta{flex:1;min-width:180px}
 .cv-player-kicker{display:block;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--gold-text)}
-#cv-player-title{font-family:var(--font-ui);font-weight:700;font-size:14px;color:var(--text-title)}
-#cv-audio{flex:1.5;min-width:240px;height:38px}
-.cv-pctrl{font-family:var(--font-mono);font-size:12px;padding:6px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--text-title);cursor:pointer;font-weight:600}
+#cv-player-title{font-family:var(--font-ui);font-weight:700;font-size:13.5px;color:var(--text-title)}
+#cv-audio{flex:1.4;min-width:220px;height:36px}
+.cv-pctrl-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cv-pctrl{font-family:var(--font-mono);font-size:11.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--text-title);cursor:pointer;font-weight:600}
 .cv-pctrl:hover{border-color:var(--gold-border)}
+.cv-pctrl-sync{background:var(--gold-badge-bg);border-color:var(--gold-border);color:var(--gold-text)}
+.cv-pctrl-sync.hidden{display:none}
 
 @media (max-width:780px){
   .cv-stats{grid-template-columns:repeat(2,1fr)}
@@ -176,17 +184,22 @@
       <div id="cv-player-title">Select an episode</div>
     </div>
     <audio id="cv-audio" controls preload="metadata"></audio>
-    <button type="button" class="cv-pctrl" id="cv-speed" title="Playback speed">1x</button>
-    <button type="button" class="cv-pctrl" id="cv-share" title="Copy link to current timestamp">Share Time</button>
+    <div class="cv-pctrl-group">
+      <button type="button" class="cv-pctrl" id="cv-back15" title="Back 15 seconds">-15s</button>
+      <button type="button" class="cv-pctrl" id="cv-fwd15" title="Forward 15 seconds">+15s</button>
+      <button type="button" class="cv-pctrl" id="cv-speed" title="Playback speed">1x</button>
+      <button type="button" class="cv-pctrl" id="cv-share" title="Copy link to current timestamp">Share</button>
+      <button type="button" class="cv-pctrl cv-pctrl-sync hidden" id="cv-sync-reset" title="Click to reset VBR transcript sync offset">Sync 0s ×</button>
+    </div>
   </div>
 </div>
 
 <script>
 (function(){
   "use strict";
-  const API_BASE = "https://tv-podcast-search.drewdanielcpa-281.workers.dev";
   const CATALOG_URL = "episodes.json";
   const SEEK_CUSHION_SECONDS = 1;
+  const STOPWORDS = new Set(["a","an","and","are","as","at","be","been","but","by","can","did","do","for","from","get","got","had","has","have","he","her","here","him","his","how","i","if","in","into","is","it","its","just","know","like","me","my","no","not","now","of","oh","ok","okay","on","one","or","out","really","right","said","say","she","so","some","that","the","their","them","then","there","these","they","think","this","to","uh","um","up","us","very","was","we","well","were","what","when","where","which","who","will","with","would","yeah","yes","you","your"]);
 
   let episodes = [];
   let activeTopic = "All";
@@ -194,7 +207,10 @@
   let activeHitsLabel = "";
   let lastHitKey = "";
   const transcriptCache = new Map();
+  const shardCache = new Map();
   let currentEpisode = null;
+  let followAudio = true;
+  const syncOffsets = new Map(); // episodeId -> seconds offset (audioTime - transcriptTime) for VBR browser drift
   const speeds = [1, 1.25, 1.5, 1.75, 2];
   let speedIdx = 0;
 
@@ -212,8 +228,22 @@
   const playerTitle = document.getElementById("cv-player-title");
   const playerKicker = document.getElementById("cv-player-kicker");
   const audioEl = document.getElementById("cv-audio");
+  const back15Btn = document.getElementById("cv-back15");
+  const fwd15Btn = document.getElementById("cv-fwd15");
   const speedBtn = document.getElementById("cv-speed");
   const shareBtn = document.getElementById("cv-share");
+  const syncResetBtn = document.getElementById("cv-sync-reset");
+
+  function updateSyncBadge(){
+    if (!currentEpisode) { syncResetBtn.classList.add("hidden"); return; }
+    const off = Math.round(syncOffsets.get(currentEpisode.id) || 0);
+    if (off === 0){
+      syncResetBtn.classList.add("hidden");
+    } else {
+      syncResetBtn.textContent = `Sync ${off > 0 ? "+" : ""}${off}s ×`;
+      syncResetBtn.classList.remove("hidden");
+    }
+  }
 
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -241,14 +271,34 @@
   async function loadTranscript(ep){
     if (transcriptCache.has(ep.id)) return transcriptCache.get(ep.id);
     try {
-      const res = await fetch(`${API_BASE}/transcript/${encodeURIComponent(ep.id)}`);
+      const res = await fetch(`t/${encodeURIComponent(ep.id)}.json`);
       if (!res.ok) return [];
       const data = await res.json();
-      const utts = data.utterances || [];
+      const palette = data.s || [];
+      const utts = (data.u || []).map(row => ({
+        speaker: row[0],
+        speaker_name: palette[row[0]] || `Speaker ${Number(row[0] || 0) + 1}`,
+        start: row[1],
+        text: row[2]
+      }));
       transcriptCache.set(ep.id, utts);
       return utts;
     } catch {
       return [];
+    }
+  }
+
+  async function loadShard(prefix){
+    if (shardCache.has(prefix)) return shardCache.get(prefix);
+    try {
+      const res = await fetch(`idx/${encodeURIComponent(prefix)}.json`);
+      if (!res.ok){ shardCache.set(prefix, {}); return {}; }
+      const data = await res.json();
+      shardCache.set(prefix, data);
+      return data;
+    } catch {
+      shardCache.set(prefix, {});
+      return {};
     }
   }
 
@@ -258,14 +308,34 @@
       return;
     }
     drawer.innerHTML = "";
+    const bar = document.createElement("div");
+    bar.className = "cv-drawer-bar";
+    bar.innerHTML = `<label><input type="checkbox" class="cv-follow-cb" ${followAudio ? "checked" : ""}> Follow playing audio</label><span>Audio slightly off late in VBR MP3? Click <b>Sync</b> on the line you hear.</span>`;
+    bar.querySelector(".cv-follow-cb").addEventListener("change", (ev) => {
+      followAudio = ev.target.checked;
+      document.querySelectorAll(".cv-follow-cb").forEach(cb => cb.checked = followAudio);
+    });
+    drawer.appendChild(bar);
+
     const frag = document.createDocumentFragment();
     for (const u of utts){
       const r = document.createElement("div");
       r.className = "cv-utt";
       r.dataset.start = String(u.start || 0);
       const spk = u.speaker_name || `Speaker ${Number(u.speaker || 0) + 1}`;
-      r.innerHTML = `<button type="button" class="cv-ts">${fmtTime(u.start)}</button><div><span class="cv-spk">${esc(spk)}:</span><span>${esc(u.text)}</span></div>`;
+      r.innerHTML = `<button type="button" class="cv-ts" title="Jump audio to ${fmtTime(u.start)}">${fmtTime(u.start)}</button><div><span class="cv-spk">${esc(spk)}:</span><span>${esc(u.text)}</span></div><button type="button" class="cv-sync-btn" title="Lock transcript sync to this line while audio plays">Sync</button>`;
       r.querySelector(".cv-ts").addEventListener("click", () => playEpisode(ep, u.start, true));
+      r.querySelector(".cv-sync-btn").addEventListener("click", () => {
+        if (!currentEpisode || currentEpisode.id !== ep.id){
+          playEpisode(ep, u.start, true);
+          return;
+        }
+        const offset = (audioEl.currentTime || 0) - Number(u.start || 0);
+        syncOffsets.set(ep.id, offset);
+        updateSyncBadge();
+        drawer.querySelectorAll(".cv-utt.utt-active").forEach(el => el.classList.remove("utt-active"));
+        r.classList.add("utt-active");
+      });
       frag.appendChild(r);
     }
     drawer.appendChild(frag);
@@ -306,7 +376,9 @@
     playerBar.classList.remove("hidden");
     playerKicker.textContent = `Episode ${ep.ep || "?"} · Streaming direct from Podbean`;
     playerTitle.textContent = ep.title;
-    const target = startSeconds > 0 ? Math.max(0, startSeconds - SEEK_CUSHION_SECONDS) : 0;
+    updateSyncBadge();
+    const off = syncOffsets.get(ep.id) || 0;
+    const target = startSeconds > 0 ? Math.max(0, startSeconds + off - SEEK_CUSHION_SECONDS) : 0;
 
     if (syncTranscript && ep.has_transcript) openTranscriptAt(ep, startSeconds);
 
@@ -333,7 +405,8 @@
     if (!card) return;
     const drawer = card.querySelector(".cv-drawer.open");
     if (!drawer) return;
-    const t = audioEl.currentTime || 0;
+    const off = syncOffsets.get(currentEpisode.id) || 0;
+    const t = (audioEl.currentTime || 0) - off;
     let active = null;
     for (const r of drawer.querySelectorAll(".cv-utt")){
       if (Number(r.dataset.start || 0) <= t + 0.5) active = r;
@@ -342,7 +415,22 @@
     if (active && !active.classList.contains("utt-active")){
       drawer.querySelectorAll(".cv-utt.utt-active").forEach(el => el.classList.remove("utt-active"));
       active.classList.add("utt-active");
+      if (followAudio && !audioEl.paused){
+        drawer.scrollTo({ top: Math.max(0, active.offsetTop - drawer.offsetTop - 60), behavior: "smooth" });
+      }
     }
+  });
+
+  back15Btn.addEventListener("click", () => {
+    if (audioEl.src) audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15);
+  });
+  fwd15Btn.addEventListener("click", () => {
+    if (audioEl.src) audioEl.currentTime = Math.min(audioEl.duration || 99999, (audioEl.currentTime || 0) + 15);
+  });
+  syncResetBtn.addEventListener("click", () => {
+    if (!currentEpisode) return;
+    syncOffsets.delete(currentEpisode.id);
+    updateSyncBadge();
   });
 
   speedBtn.addEventListener("click", () => {
@@ -353,18 +441,44 @@
 
   shareBtn.addEventListener("click", async () => {
     if (!currentEpisode) return;
-    const t = Math.floor(audioEl.currentTime || 0);
+    const off = syncOffsets.get(currentEpisode.id) || 0;
+    const t = Math.max(0, Math.floor((audioEl.currentTime || 0) - off));
     const u = new URL(window.location.href);
     u.searchParams.set("ep", currentEpisode.id);
     if (t > 0) u.searchParams.set("t", String(t)); else u.searchParams.delete("t");
     try {
       await navigator.clipboard.writeText(u.toString());
       shareBtn.textContent = "Copied";
-      setTimeout(() => shareBtn.textContent = "Share Time", 1400);
+      setTimeout(() => shareBtn.textContent = "Share", 1400);
     } catch {
       window.prompt("Copy timestamp link:", u.toString());
     }
   });
+
+  function suspectSearchTerms(name){
+    const clean = String(name || "").trim().toLowerCase();
+    if (!clean) return [];
+    if (clean.includes("lynn doyle cooper")) return ["lynn doyle", "ld cooper", "l.d. cooper", "marla cooper"];
+    const parts = clean.replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/).filter(p => p.length > 2);
+    const surname = parts.length ? parts[parts.length - 1] : clean;
+    if (surname === "cooper") return [clean];
+    return Array.from(new Set([clean, surname]));
+  }
+
+  function makeSnippet(text, rx){
+    const raw = String(text || "");
+    const m = rx.exec(raw);
+    rx.lastIndex = 0;
+    let slice = raw;
+    if (raw.length > 240 && m){
+      const start = Math.max(0, m.index - 85);
+      const end = Math.min(raw.length, m.index + 155);
+      slice = (start > 0 ? "…" : "") + raw.slice(start, end).trim() + (end < raw.length ? "…" : "");
+    } else if (raw.length > 240){
+      slice = raw.slice(0, 235).trim() + "…";
+    }
+    return esc(slice).replace(rx, "<mark>$1</mark>");
+  }
 
   async function runTranscriptSearch(query, suspectOverride = ""){
     const q = (query || "").trim();
@@ -381,25 +495,145 @@
     }
 
     noteEl.textContent = q ? "Searching all 105 transcripts…" : `Finding transcript mentions of ${susp}…`;
-    try {
-      const qs = new URLSearchParams({ limit: "60" });
-      if (q) qs.set("q", q);
-      if (susp) qs.set("suspect", susp);
-      const res = await fetch(`${API_BASE}/search?${qs.toString()}`);
-      if (res.ok){
-        const data = await res.json();
-        for (const g of data.episodes || []){
-          remoteHitsByEpisode.set(g.episode_id, { hits: g.hits || [], total: g.hit_count || (g.hits || []).length });
+
+    // Build candidate term sets: AND across user query words, OR across suspect aliases
+    const phrases = [];
+    const reqTerms = [];
+    const orTerms = [];
+    if (q){
+      const re = /"([^"]+)"|(\S+)/g;
+      let m;
+      while ((m = re.exec(q)) !== null){
+        if (m[1]){
+          const ph = m[1].trim().toLowerCase();
+          if (ph){
+            phrases.push(ph);
+            (ph.match(/[a-z0-9]+/g) || []).forEach(w => { if (w.length >= 2 && !STOPWORDS.has(w)) reqTerms.push(w); });
+          }
+        } else if (m[2]){
+          (m[2].toLowerCase().match(/[a-z0-9]+/g) || []).forEach(w => { if (w.length >= 2 && !STOPWORDS.has(w)) reqTerms.push(w); });
         }
-        noteEl.textContent = data.total_hits
-          ? `${data.total_hits} spoken hit(s) across ${data.episode_matches} episode(s)`
-          : "No spoken transcript hits (showing title/notes matches if any)";
-      } else {
-        noteEl.textContent = "Search service returned an error; showing catalog matches.";
       }
-    } catch {
-      noteEl.textContent = "Search service unreachable; showing catalog matches.";
+    } else if (susp){
+      const aliases = suspectSearchTerms(susp);
+      aliases.forEach(a => {
+        (a.match(/[a-z0-9]+/g) || []).forEach(w => {
+          if (w.length >= 2 && !STOPWORDS.has(w) && w !== "cooper") orTerms.push(w);
+        });
+      });
     }
+
+    const allLookupTerms = Array.from(new Set([...reqTerms, ...orTerms]));
+    if (!allLookupTerms.length){
+      noteEl.textContent = "Showing catalog matches.";
+      renderEpisodes();
+      return;
+    }
+
+    // Fetch needed 2-letter index shards in parallel
+    const prefixes = Array.from(new Set(allLookupTerms.map(t => t.slice(0, 2))));
+    await Promise.all(prefixes.map(loadShard));
+
+    // Collect postings per term: Map<epIdx, Set<uttIdx>>
+    function postingsForTerm(term, allowPrefix){
+      const shard = shardCache.get(term.slice(0, 2)) || {};
+      const out = new Map();
+      const keys = allowPrefix && term.length >= 4
+        ? Object.keys(shard).filter(k => k.startsWith(term))
+        : (shard[term] ? [term] : []);
+      for (const k of keys){
+        const epMap = shard[k];
+        for (const [epIdxStr, uList] of Object.entries(epMap)){
+          const ei = Number(epIdxStr);
+          let set = out.get(ei);
+          if (!set){ set = new Set(); out.set(ei, set); }
+          for (const ui of uList) set.add(ui);
+        }
+      }
+      return out;
+    }
+
+    let candidateMap = new Map(); // epIdx -> Set<uttIdx>
+    if (reqTerms.length){
+      const allowPrefix = phrases.length === 0;
+      const maps = reqTerms.map(t => postingsForTerm(t, allowPrefix));
+      maps.sort((a,b) => a.size - b.size);
+      for (const [ei, uSet] of maps[0].entries()){
+        let inter = new Set(uSet);
+        for (let i = 1; i < maps.length; i++){
+          const other = maps[i].get(ei);
+          if (!other){ inter = new Set(); break; }
+          inter = new Set([...inter].filter(u => other.has(u)));
+          if (!inter.size) break;
+        }
+        if (inter.size) candidateMap.set(ei, inter);
+      }
+    } else if (orTerms.length){
+      for (const t of orTerms){
+        const pm = postingsForTerm(t, true);
+        for (const [ei, uSet] of pm.entries()){
+          let set = candidateMap.get(ei);
+          if (!set){ set = new Set(); candidateMap.set(ei, set); }
+          for (const ui of uSet) set.add(ui);
+        }
+      }
+    }
+
+    // Scope to suspect-tagged episodes when suspect filter is active
+    const candidateEntries = [];
+    for (const [ei, uSet] of candidateMap.entries()){
+      const ep = episodes[ei];
+      if (!ep) continue;
+      if (susp && !(ep.suspects || []).includes(susp)) continue;
+      candidateEntries.push({ ep, uIdxs: Array.from(uSet).sort((a,b) => a - b) });
+    }
+    candidateEntries.sort((a,b) => {
+      if (susp) return getSuspectPct(b.ep, susp) - getSuspectPct(a.ep, susp) || b.uIdxs.length - a.uIdxs.length;
+      return b.uIdxs.length - a.uIdxs.length;
+    });
+
+    const topCandidates = candidateEntries.slice(0, 45);
+    const hlNeedles = phrases.length ? phrases : (q ? reqTerms : suspectSearchTerms(susp));
+    const escapedAlt = hlNeedles
+      .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .sort((a,b) => b.length - a.length)
+      .join("|");
+    const hlRx = new RegExp(`(${escapedAlt})`, "gi");
+
+    let totalHits = 0;
+    await Promise.all(topCandidates.map(async ({ ep, uIdxs }) => {
+      const utts = await loadTranscript(ep);
+      const verified = [];
+      for (const ui of uIdxs){
+        const u = utts[ui];
+        if (!u) continue;
+        const low = (u.text || "").toLowerCase();
+        if (phrases.length && !phrases.every(ph => low.includes(ph))) continue;
+        verified.push(u);
+      }
+      if (!verified.length) return;
+      totalHits += verified.length;
+      // Pick up to 6 well-spaced hits across the episode
+      let picked = verified;
+      if (verified.length > 6){
+        picked = [];
+        for (let i = 0; i < 6; i++){
+          picked.push(verified[Math.floor((i * (verified.length - 1)) / 5)]);
+        }
+      }
+      remoteHitsByEpisode.set(ep.id, {
+        total: verified.length,
+        hits: picked.map(u => ({
+          speaker: u.speaker_name,
+          start: u.start,
+          snippet_html: makeSnippet(u.text, hlRx)
+        }))
+      });
+    }));
+
+    noteEl.textContent = totalHits
+      ? `${totalHits.toLocaleString()} spoken hit(s) across ${remoteHitsByEpisode.size} episode(s)`
+      : "No spoken transcript hits (showing title/notes matches if any)";
     renderEpisodes();
   }
 

@@ -2475,7 +2475,7 @@ open(os.path.join(ROOT, '_search-index.json'), 'w', encoding='utf-8').write(
 
 # Write robots.txt
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
-  f'User-agent: *\nAllow: /\nDisallow: /feedback/admin/\nDisallow: /dropzone/data/\nDisallow: /dropzone/idx/\nSitemap: {BASE_URL}/sitemap.xml\n'
+  f'User-agent: *\nAllow: /\nDisallow: /feedback/admin/\nDisallow: /dropzone/data/\nDisallow: /dropzone/idx/\nDisallow: /podcast/t/\nDisallow: /podcast/idx/\nSitemap: {BASE_URL}/sitemap.xml\n'
 )
 
 # Write sitemap.xml

@@ -3,4 +3,6 @@ Allow: /
 Disallow: /feedback/admin/
 Disallow: /dropzone/data/
 Disallow: /dropzone/idx/
+Disallow: /podcast/t/
+Disallow: /podcast/idx/
 Sitemap: https://thoughtsinthevortex.com/sitemap.xml

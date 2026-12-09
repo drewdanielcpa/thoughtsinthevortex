@@ -1,0 +1,1187 @@
+<style>
+.dz-hero{margin-bottom:20px}
+.dz-hero h1{margin:4px 0 8px}
+.dz-banner{border:1px solid var(--line-strong);border-left:4px solid var(--gold-top);background:var(--bg-tile);border-radius:10px;padding:15px 18px;margin:16px 0 22px;font-size:14.5px;line-height:1.6;color:var(--text-body)}
+.dz-banner strong{color:var(--text-title)}
+.dz-banner p{margin:0 0 8px}
+.dz-banner p:last-child{margin-bottom:0}
+.dz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+.dz-stat{background:var(--bg-tile);border:1px solid var(--line);border-radius:9px;padding:11px 14px}
+.dz-stat b{display:block;font-family:var(--font-display);font-size:24px;line-height:1.1;color:var(--text-title)}
+.dz-stat span{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+.dz-hist-wrap{background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;margin-bottom:18px}
+.dz-hist-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dz-hist-title{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--text-title);text-transform:uppercase;letter-spacing:.05em}
+.dz-hist-note{font-size:12.5px;color:var(--muted)}
+.dz-hist{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;align-items:end;padding-top:4px}
+.dz-bar-btn{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:var(--muted)}
+.dz-bar-track{width:100%;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.dz-bar-cnt{font-family:var(--font-mono);font-size:10px;line-height:1;color:var(--text-body);white-space:nowrap;letter-spacing:-.02em}
+.dz-bar-btn.empty .dz-bar-cnt{color:var(--muted);opacity:.55}
+.dz-bar-btn.active .dz-bar-cnt,.dz-bar-btn:hover .dz-bar-cnt{color:var(--coral);opacity:1;font-weight:700}
+.dz-bar-col{width:100%;height:2px;border-radius:3px 3px 1px 1px;background:var(--tile-top);opacity:.72;transition:height .22s ease,opacity .15s,background-color .15s}
+.dz-bar-btn.filtered .dz-bar-col{background:var(--gold-top);opacity:.9}
+.dz-bar-btn.empty .dz-bar-col{background:var(--line);opacity:.45}
+.dz-bar-btn:hover .dz-bar-col,.dz-bar-btn.active .dz-bar-col{background:var(--coral);opacity:1}
+.dz-bar-btn.active .dz-bar-yr{color:var(--coral);font-weight:700}
+.dz-bar-yr{font-family:var(--font-mono);font-size:10px;line-height:1;color:var(--muted)}
+.dz-yr-short{display:none}
+
+.dz-panel{background:var(--bg-tile);border:1px solid var(--line);border-top:3px solid var(--gold-top);border-radius:11px;padding:18px;margin-bottom:20px}
+.dz-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dz-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.dz-tab{font-family:var(--font-ui);font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid var(--line-strong);background:transparent;color:var(--text-nav);cursor:pointer;transition:all .14s}
+.dz-tab.active{background:var(--text-title);color:var(--bg);border-color:var(--text-title)}
+.dz-jump-inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--font-ui);font-size:12.5px;color:var(--muted)}
+.dz-jump-inline input{width:88px;padding:6px 8px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:12.5px}
+.dz-jump-inline button{padding:6px 11px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-title);font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer}
+.dz-jump-inline button:hover{border-color:var(--coral);color:var(--coral)}
+
+.dz-search-row{display:flex;gap:8px;margin-bottom:12px}
+.dz-search-row input[type="search"]{flex:1;min-width:0;padding:11px 14px;border-radius:9px;border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px}
+.dz-search-row input[type="search"]:focus{outline:none;border-color:var(--coral)}
+.dz-search-btn{padding:11px 20px;border-radius:9px;border:0;background:var(--coral);color:#fff;font-family:var(--font-ui);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dz-search-btn:hover{filter:brightness(1.06)}
+.dz-clear-btn{padding:11px 14px;border-radius:9px;border:1px solid var(--line-strong);background:transparent;color:var(--text-nav);font-family:var(--font-ui);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dz-clear-btn:hover{border-color:var(--coral);color:var(--coral)}
+
+.dz-filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
+.dz-field label{display:block;font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.dz-field input,.dz-field select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:13.5px}
+.dz-check{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:13px;color:var(--text-body);padding-bottom:8px;cursor:pointer;white-space:nowrap}
+
+.dz-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dz-chips-lbl{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-right:4px}
+.dz-chip{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-nav);cursor:pointer;transition:all .14s}
+.dz-chip:hover{border-color:var(--coral);color:var(--coral)}
+.dz-syntax{margin-top:10px;font-size:12.5px;color:var(--muted);font-family:var(--font-ui)}
+.dz-syntax code{font-family:var(--font-mono);font-size:11.5px;padding:1px 5px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
+
+.dz-status-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;font-family:var(--font-ui);font-size:13.5px;color:var(--muted)}
+.dz-status-bar strong{color:var(--text-title)}
+.dz-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dz-pager button{padding:6px 12px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg-tile);color:var(--text-title);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer}
+.dz-pager button:disabled{opacity:.42;cursor:not-allowed}
+.dz-pager button:not(:disabled):hover{border-color:var(--coral);color:var(--coral)}
+.dz-pager span{font-family:var(--font-mono);font-size:12.5px;padding:0 4px}
+
+.dz-list{display:flex;flex-direction:column;gap:14px}
+.dz-post{background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;padding:16px 18px;transition:border-color .15s}
+.dz-post.highlight-target{border:2px solid var(--coral);box-shadow:0 0 0 3px rgba(201,78,53,.14)}
+.dz-post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.dz-post-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dz-author-btn{appearance:none;border:0;background:none;padding:0;font-family:var(--font-ui);font-size:14.5px;font-weight:700;color:var(--text-title);cursor:pointer}
+.dz-author-btn:hover{color:var(--coral);text-decoration:underline}
+.dz-meta-pill{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.dz-edited{font-family:var(--font-mono);font-size:11px;color:var(--muted);font-style:italic}
+.dz-likes{font-family:var(--font-mono);font-size:11.5px;color:var(--gold-text)}
+.dz-post-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dz-act-btn{font-family:var(--font-ui);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-nav);cursor:pointer}
+.dz-act-btn:hover{border-color:var(--coral);color:var(--coral)}
+
+.dz-quotes{margin:0 0 10px;display:flex;flex-direction:column;gap:8px}
+.dz-quote{border:1px solid var(--line);border-left:3px solid var(--tile-top);border-radius:7px;background:var(--bg);padding:8px 12px;font-size:13.5px;color:var(--muted)}
+.dz-quote summary{cursor:pointer;font-family:var(--font-ui);font-size:12px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:6px}
+.dz-quote summary::-webkit-details-marker{display:none}
+.dz-quote summary::before{content:"▸";font-size:11px;display:inline-block;transition:transform .14s}
+.dz-quote[open] summary::before{transform:rotate(90deg)}
+.dz-quote-body{margin-top:8px;white-space:pre-wrap;word-break:break-word;line-height:1.55;color:var(--text-body)}
+
+.dz-body{font-size:15.5px;line-height:1.66;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.dz-body mark,.dz-quote-body mark{background:rgba(218,165,32,.32);color:inherit;padding:0 2px;border-radius:3px}
+:root[data-theme="dark"] .dz-body mark,:root[data-theme="dark"] .dz-quote-body mark{background:rgba(240,180,50,.32)}
+.dz-redacted{display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:1px 6px;border-radius:4px;background:var(--text-title);color:var(--bg);vertical-align:baseline}
+.dz-att-row{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.dz-att-tag{padding:2px 7px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+
+.dz-empty{text-align:center;padding:38px 20px;background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.dz-empty strong{display:block;color:var(--text-title);font-size:16px;margin-bottom:6px}
+.dz-loading{padding:28px;text-align:center;font-family:var(--font-ui);font-size:14px;color:var(--muted)}
+
+.dz-ctx-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:9px;background:var(--bg-tile);border:1.5px solid var(--coral);margin-bottom:14px;font-family:var(--font-ui);font-size:13.5px}
+.dz-ctx-bar button{padding:5px 11px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-title);font-weight:600;cursor:pointer;font-size:12.5px}
+.dz-ctx-bar button:hover{border-color:var(--coral);color:var(--coral)}
+
+.dz-foot-note{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg-tile);font-size:13.5px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:860px){
+  .dz-stats{grid-template-columns:repeat(2,1fr)}
+  .dz-filters{grid-template-columns:1fr 1fr}
+  .dz-hist{gap:2px}
+  .dz-yr-full{display:none}
+  .dz-yr-short{display:inline}
+  .dz-bar-cnt{font-size:8.5px}
+}
+@media (max-width:560px){
+  .dz-search-row{flex-direction:column}
+  .dz-filters{grid-template-columns:1fr}
+  .dz-hist{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:12px}
+  .dz-bar-track{height:64px}
+  .dz-bar-cnt{font-size:8.5px}
+  .dz-post{padding:13px 14px}
+}
+</style>
+
+<div class="crumb"><a href="../">Home</a> › Dropzone Archive</div>
+
+<div class="dz-hero">
+  <h1>The Dropzone Archive</h1>
+  <p class="lede">Search and browse 17 years of the original Dropzone.com / Skydiveforum.com D.B. Cooper mega-thread (February 2008 – February 2025), preserved offline after the forum closed.</p>
+</div>
+
+<div class="dz-banner">
+  <p><strong>Historical Community Archive — Separate from FBI Files.</strong> Everything in this section comes from public posts in the long-running Dropzone D.B. Cooper thread (<code>topic/56036</code>), not from the FBI Vault. Treat claims, theories, and memories here as unverified community discussion rather than primary-source evidence.</p>
+  <p><strong>Privacy redactions:</strong> Personal contact details and identifiers (emails, local phone numbers, residential street addresses, and Social Security / 9-digit rigger numbers) have been redacted inline while preserving the surrounding sentences. Former posters who would like their posts removed or anonymized can reach out via the <a href="../feedback/?w=dropzone">Feedback page</a>.</p>
+</div>
+
+<div class="dz-stats" aria-label="Archive statistics">
+  <div class="dz-stat"><b id="st-posts">64,378</b><span>Archived Posts</span></div>
+  <div class="dz-stat"><b id="st-pages">2,576</b><span>Original Pages</span></div>
+  <div class="dz-stat"><b id="st-authors">356</b><span>Contributors</span></div>
+  <div class="dz-stat"><b id="st-redactions">628</b><span>Inline Redactions</span></div>
+</div>
+
+<div class="dz-hist-wrap">
+  <div class="dz-hist-head">
+    <span class="dz-hist-title" id="dz-hist-title">Posts by Year (2008–2025)</span>
+    <span class="dz-hist-note" id="dz-hist-note">Click a year to filter · 2016–2018 reflects the original moderator thread lock</span>
+  </div>
+  <div class="dz-hist" id="dz-hist" role="group" aria-label="Filter by year"></div>
+</div>
+
+<section class="dz-panel" aria-label="Search Dropzone archive">
+  <div class="dz-mode-row">
+    <div class="dz-tabs" role="tablist">
+      <button type="button" class="dz-tab active" id="tab-search" role="tab" aria-selected="true">Search Archive</button>
+      <button type="button" class="dz-tab" id="tab-browse" role="tab" aria-selected="false">Browse by Page</button>
+    </div>
+    <div class="dz-jump-inline">
+      <label for="dz-jump-page">Page</label>
+      <input type="number" id="dz-jump-page" min="1" max="2576" placeholder="1–2576">
+      <button type="button" id="dz-jump-page-btn">Go</button>
+      <label for="dz-jump-post" style="margin-left:6px">Post #</label>
+      <input type="number" id="dz-jump-post" min="1" max="64379" placeholder="1–64379">
+      <button type="button" id="dz-jump-post-btn">Go</button>
+    </div>
+  </div>
+
+  <form id="dz-form">
+    <div class="dz-search-row">
+      <input type="search" id="dz-q" placeholder='Search keywords or exact phrases (e.g. "Tena Bar", Cossey, "Larry Carr", parachut*)…' autocomplete="off" aria-label="Search Dropzone posts">
+      <button type="submit" class="dz-search-btn" id="dz-go">Search</button>
+      <button type="button" class="dz-clear-btn" id="dz-clear">Reset</button>
+    </div>
+
+    <div class="dz-filters">
+      <div class="dz-field">
+        <label for="dz-author">Author handle</label>
+        <input type="text" id="dz-author" list="dz-author-list" placeholder="Any author (e.g. georger, Ckret, 377)" autocomplete="off">
+        <datalist id="dz-author-list"></datalist>
+      </div>
+      <div class="dz-field">
+        <label for="dz-yfrom">From year</label>
+        <select id="dz-yfrom"><option value="">2008 (start)</option></select>
+      </div>
+      <div class="dz-field">
+        <label for="dz-yto">To year</label>
+        <select id="dz-yto"><option value="">2025 (end)</option></select>
+      </div>
+      <div class="dz-field">
+        <label for="dz-sort">Sort order</label>
+        <select id="dz-sort">
+          <option value="oldest">Oldest first</option>
+          <option value="newest">Newest first</option>
+          <option value="rel">Best match</option>
+        </select>
+      </div>
+      <label class="dz-check">
+        <input type="checkbox" id="dz-att">
+        <span>With attachments</span>
+      </label>
+    </div>
+  </form>
+
+  <div class="dz-chips" aria-label="Example searches">
+    <span class="dz-chips-lbl">Try:</span>
+    <button type="button" class="dz-chip" data-q='"Tena Bar"'>"Tena Bar"</button>
+    <button type="button" class="dz-chip" data-q='"Larry Carr"'>"Larry Carr"</button>
+    <button type="button" class="dz-chip" data-author="Ckret">Ckret posts</button>
+    <button type="button" class="dz-chip" data-q='"packing card"'>"packing card"</button>
+    <button type="button" class="dz-chip" data-q="NB-6">NB-6</button>
+    <button type="button" class="dz-chip" data-q="Elsinore">Elsinore</button>
+    <button type="button" class="dz-chip" data-q='"tie clip"'>"tie clip"</button>
+    <button type="button" class="dz-chip" data-q="Cossey">Cossey</button>
+  </div>
+
+  <div class="dz-syntax">
+    Tips: Use <code>"exact phrase"</code> for quotes, <code>word*</code> for prefixes (e.g. <code>parachut*</code>), and <code>-word</code> to exclude a term. Search runs locally in your browser with zero tracking.
+  </div>
+</section>
+
+<div id="dz-ctx-slot"></div>
+
+<div class="dz-status-bar" id="dz-status-bar">
+  <div id="dz-status">Loading archive index…</div>
+  <div class="dz-pager" id="dz-pager-top"></div>
+</div>
+
+<div class="dz-list" id="dz-results">
+  <div class="dz-loading">Loading archive metadata (53 KB)…</div>
+</div>
+
+<div class="dz-status-bar" style="margin-top:16px">
+  <div></div>
+  <div class="dz-pager" id="dz-pager-bot"></div>
+</div>
+
+<div class="dz-foot-note">
+  <strong>Archive provenance &amp; notes:</strong> Preserved from a complete 2,576-page SingleFile archive of <code>skydiveforum.com/forums/topic/56036-db-cooper/</code> shared by Ryan Burns in December 2026. Original page numbers, post numbers, usernames, and UTC timestamps are preserved. Embedded avatars, site chrome, and reaction GIFs were stripped to keep search fast; posts that originally included images or files show their archived filenames.
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PER_PAGE = 25;
+  var META = null;
+  var PN = null, PG = null, AU = null, DY = null, YR = null, ATT_SET = null;
+  var ALL_YEAR_COUNTS = {};
+  var AUTHOR_BY_NAME = {};
+  var STOPWORDS = new Set();
+  var BUCKET_SET = new Set();
+  var IDX_CACHE = new Map();
+  var CHUNK_CACHE = new Map();
+  var EPOCH_MS = Date.UTC(2008, 0, 1);
+  var DAY_MS = 86400000;
+
+  var STATE = {
+    mode: 'search', // 'search' | 'browse' | 'context'
+    q: '',
+    author: '',
+    yfrom: '',
+    yto: '',
+    sort: 'oldest',
+    att: false,
+    rpage: 1,
+    bpage: 1,
+    targetPost: null,
+    returnState: null,
+    matchedIdxs: [],
+    exactPhrases: [],
+    highlightTerms: [],
+    phraseVerifiedCache: new Map(), // key -> verified array
+    busy: false
+  };
+
+  var elQ = document.getElementById('dz-q');
+  var elAuthor = document.getElementById('dz-author');
+  var elAuthorList = document.getElementById('dz-author-list');
+  var elYFrom = document.getElementById('dz-yfrom');
+  var elYTo = document.getElementById('dz-yto');
+  var elSort = document.getElementById('dz-sort');
+  var elAtt = document.getElementById('dz-att');
+  var elResults = document.getElementById('dz-results');
+  var elStatus = document.getElementById('dz-status');
+  var elPagerTop = document.getElementById('dz-pager-top');
+  var elPagerBot = document.getElementById('dz-pager-bot');
+  var elCtxSlot = document.getElementById('dz-ctx-slot');
+  var elHist = document.getElementById('dz-hist');
+  var elHistTitle = document.getElementById('dz-hist-title');
+  var elHistNote = document.getElementById('dz-hist-note');
+  var elTabSearch = document.getElementById('tab-search');
+  var elTabBrowse = document.getElementById('tab-browse');
+  var elJumpPage = document.getElementById('dz-jump-page');
+  var elJumpPost = document.getElementById('dz-jump-post');
+
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function escRe(s){
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function deltaDecode(arr){
+    var out = new Int32Array(arr.length);
+    var acc = 0;
+    for(var i = 0; i < arr.length; i++){
+      acc += arr[i];
+      out[i] = acc;
+    }
+    return out;
+  }
+
+  async function fetchDzJson(url){
+    var resp = await fetch(url);
+    if(!resp.ok) throw new Error('HTTP ' + resp.status + ' for ' + url);
+    var buf = await resp.arrayBuffer();
+    var bytes = new Uint8Array(buf);
+    // Check gzip magic header 1f 8b so we never double-decompress on any CDN
+    if(bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b){
+      if(typeof DecompressionStream === 'undefined'){
+        throw new Error('Your browser does not support built-in gzip decompression (DecompressionStream). Please update your browser.');
+      }
+      var ds = new DecompressionStream('gzip');
+      var stream = new Blob([bytes]).stream().pipeThrough(ds);
+      var text = await new Response(stream).text();
+      return JSON.parse(text);
+    }
+    return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+  }
+
+  function bucketForTerm(term){
+    if(term.length >= 2 && term >= 'aa' && term[0] >= 'a' && term[0] <= 'z' && term[1] >= 'a' && term[1] <= 'z'){
+      return term.slice(0, 2);
+    }
+    if(term.length >= 1 && term[0] >= '0' && term[0] <= '9'){
+      return 'd' + term[0];
+    }
+    return '_misc';
+  }
+
+  async function loadBucket(bkey){
+    if(!BUCKET_SET.has(bkey)) return {};
+    if(IDX_CACHE.has(bkey)) return IDX_CACHE.get(bkey);
+    var p = fetchDzJson('./idx/' + bkey + '.dz').then(function(data){
+      IDX_CACHE.set(bkey, data);
+      return data;
+    }).catch(function(err){
+      IDX_CACHE.delete(bkey);
+      throw err;
+    });
+    IDX_CACHE.set(bkey, p);
+    return p;
+  }
+
+  async function loadChunk(cid){
+    if(CHUNK_CACHE.has(cid)) return CHUNK_CACHE.get(cid);
+    var pad = String(cid).padStart(3, '0');
+    var p = fetchDzJson('./data/p' + pad + '.dz').then(function(data){
+      CHUNK_CACHE.set(cid, data);
+      return data;
+    }).catch(function(err){
+      CHUNK_CACHE.delete(cid);
+      throw err;
+    });
+    CHUNK_CACHE.set(cid, p);
+    return p;
+  }
+
+  async function fetchPostsByIndices(indices){
+    var needed = new Set();
+    var cs = META.chunk_size;
+    for(var i = 0; i < indices.length; i++){
+      needed.add(Math.floor(indices[i] / cs));
+    }
+    var cids = Array.from(needed);
+    await Promise.all(cids.map(loadChunk));
+    var out = [];
+    for(var j = 0; j < indices.length; j++){
+      var idx = indices[j];
+      var cid = Math.floor(idx / cs);
+      var off = idx % cs;
+      var chunk = CHUNK_CACHE.get(cid);
+      if(chunk && chunk[off]) out.push({ idx: idx, row: chunk[off] });
+    }
+    return out;
+  }
+
+  function decodePostings(deltas){
+    if(!deltas || !deltas.length) return [];
+    var out = new Array(deltas.length);
+    var acc = 0;
+    for(var i = 0; i < deltas.length; i++){
+      acc += deltas[i];
+      out[i] = acc;
+    }
+    return out;
+  }
+
+  function intersectSorted(a, b){
+    var out = [];
+    var i = 0, j = 0;
+    while(i < a.length && j < b.length){
+      if(a[i] === b[j]){ out.push(a[i]); i++; j++; }
+      else if(a[i] < b[j]) i++;
+      else j++;
+    }
+    return out;
+  }
+
+  function unionSorted(lists){
+    if(!lists.length) return [];
+    if(lists.length === 1) return lists[0];
+    var s = new Set();
+    for(var i = 0; i < lists.length; i++){
+      var lst = lists[i];
+      for(var j = 0; j < lst.length; j++) s.add(lst[j]);
+    }
+    var out = Array.from(s);
+    out.sort(function(x, y){ return x - y; });
+    return out;
+  }
+
+  function subtractSorted(a, b){
+    if(!b.length) return a;
+    var bs = new Set(b);
+    return a.filter(function(x){ return !bs.has(x); });
+  }
+
+  function parseQuery(raw){
+    var phrases = [];
+    var positives = []; // { term, prefix }
+    var negatives = [];
+    var highlight = [];
+
+    var rest = raw.replace(/"([^"]+)"/g, function(_, ph){
+      var clean = ph.trim();
+      if(clean){
+        phrases.push(clean.toLowerCase());
+        highlight.push(clean);
+        var toks = clean.toLowerCase().match(/[a-z0-9]{2,}/g) || [];
+        toks.forEach(function(t){
+          if(!STOPWORDS.has(t)) positives.push({ term: t, prefix: false });
+        });
+      }
+      return ' ';
+    });
+
+    var parts = rest.trim().split(/\s+/).filter(Boolean);
+    for(var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      var neg = false;
+      if(p.startsWith('-') && p.length > 2){ neg = true; p = p.slice(1); }
+      var pref = p.endsWith('*') && p.length > 2;
+      if(pref) p = p.slice(0, -1);
+      var toks = p.toLowerCase().match(/[a-z0-9]{2,}/g) || [];
+      for(var j = 0; j < toks.length; j++){
+        var t = toks[j];
+        if(STOPWORDS.has(t) && !pref) continue;
+        if(neg) negatives.push({ term: t, prefix: pref });
+        else {
+          positives.push({ term: t, prefix: pref });
+          highlight.push(t);
+        }
+      }
+    }
+    return { phrases: phrases, positives: positives, negatives: negatives, highlight: highlight };
+  }
+
+  async function resolveTermSpec(spec){
+    var bkey = bucketForTerm(spec.term);
+    var bdata = await loadBucket(bkey);
+    if(!spec.prefix){
+      return bdata[spec.term] ? decodePostings(bdata[spec.term]) : [];
+    }
+    var lists = [];
+    var keys = Object.keys(bdata);
+    for(var i = 0; i < keys.length; i++){
+      if(keys[i].startsWith(spec.term)){
+        lists.push(decodePostings(bdata[keys[i]]));
+      }
+    }
+    return unionSorted(lists);
+  }
+
+  function yearToDayMin(y){
+    return Math.floor((Date.UTC(Number(y), 0, 1) - EPOCH_MS) / DAY_MS);
+  }
+  function yearToDayMax(y){
+    return Math.floor((Date.UTC(Number(y), 11, 31) - EPOCH_MS) / DAY_MS);
+  }
+
+  function applyNonYearFilters(indices){
+    var aid = -1;
+    var aClean = STATE.author.trim().toLowerCase();
+    if(aClean){
+      var bare = aClean.replace(/\s*\([\d,]+\)\s*$/, '').trim();
+      if(AUTHOR_BY_NAME[bare] !== undefined) aid = AUTHOR_BY_NAME[bare];
+      else return [];
+    }
+    var needAtt = STATE.att;
+    if(aid === -1 && !needAtt) return indices;
+
+    var out = [];
+    for(var i = 0; i < indices.length; i++){
+      var idx = indices[i];
+      if(aid !== -1 && AU[idx] !== aid) continue;
+      if(needAtt && !ATT_SET.has(idx)) continue;
+      out.push(idx);
+    }
+    return out;
+  }
+
+  function applyYearFilter(indices){
+    if(!STATE.yfrom && !STATE.yto) return indices;
+    var yMin = STATE.yfrom ? Number(STATE.yfrom) : 0;
+    var yMax = STATE.yto ? Number(STATE.yto) : 9999;
+    var out = [];
+    for(var i = 0; i < indices.length; i++){
+      var yr = YR[indices[i]];
+      if(yr >= yMin && yr <= yMax) out.push(indices[i]);
+    }
+    return out;
+  }
+
+  function fmtCompactCount(n){
+    if(!n) return '0';
+    if(n >= 10000) return (n / 1000).toFixed(0) + 'k';
+    if(n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+
+  function updateHistogramFromIndices(indices, isFiltered){
+    var byYear = {};
+    if(!isFiltered){
+      byYear = ALL_YEAR_COUNTS;
+    } else {
+      for(var i = 0; i < indices.length; i++){
+        var y = String(YR[indices[i]]);
+        byYear[y] = (byYear[y] || 0) + 1;
+      }
+    }
+    var maxC = 1;
+    for(var yr = 2008; yr <= 2025; yr++){
+      var c = byYear[String(yr)] || 0;
+      if(c > maxC) maxC = c;
+    }
+
+    if(isFiltered){
+      var labelParts = [];
+      if(STATE.q) labelParts.push(STATE.q);
+      if(STATE.author) labelParts.push('by ' + STATE.author);
+      if(STATE.att) labelParts.push('with attachments');
+      elHistTitle.textContent = 'Posts by Year — ' + labelParts.join(' · ') + ' (' + indices.length.toLocaleString() + ' total)';
+      elHistNote.textContent = 'Bars reflect your current search · Click any year to narrow further';
+    } else {
+      elHistTitle.textContent = 'Posts by Year (2008–2025)';
+      elHistNote.textContent = 'Click a year to filter · 2016–2018 reflects the original moderator thread lock';
+    }
+
+    elHist.querySelectorAll('.dz-bar-btn').forEach(function(btn){
+      var ys = btn.getAttribute('data-yr');
+      var cnt = byYear[ys] || 0;
+      var maxPx = window.innerWidth <= 560 ? 44 : 64;
+      var barPx = cnt ? Math.max(4, Math.round((cnt / maxC) * maxPx)) : 2;
+      btn.classList.toggle('empty', cnt === 0);
+      btn.classList.toggle('filtered', isFiltered && cnt > 0);
+      var col = btn.querySelector('.dz-bar-col');
+      var cntEl = btn.querySelector('.dz-bar-cnt');
+      if(col) col.style.height = barPx + 'px';
+      if(cntEl) cntEl.textContent = cnt ? cnt.toLocaleString() : (ys >= '2016' && ys <= '2018' ? '—' : '0');
+      if(ys >= '2016' && ys <= '2018' && cnt === 0){
+        btn.title = ys + ': 0 posts (thread locked)';
+      } else {
+        btn.title = ys + ': ' + cnt.toLocaleString() + (isFiltered ? ' matching posts' : ' posts');
+      }
+    });
+    updateHistHighlight();
+  }
+
+  function formatDate(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso.slice(0, 10);
+    return d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' });
+  }
+
+  function renderRichText(text, terms){
+    var html = escHtml(text || '');
+    // Highlight redaction markers distinctly
+    html = html.replace(/\[REDACTED (SSN|EMAIL|PHONE|ADDRESS)\]/g, function(m){
+      return '<span class="dz-redacted">' + m + '</span>';
+    });
+    if(terms && terms.length){
+      var uniq = Array.from(new Set(terms.filter(function(t){ return t && t.length >= 2; })))
+        .sort(function(a, b){ return b.length - a.length; })
+        .slice(0, 12);
+      if(uniq.length){
+        var pat = new RegExp('(' + uniq.map(escRe).join('|') + ')', 'gi');
+        // Replace only outside HTML tags
+        html = html.replace(/(<[^>]+>)|([^<]+)/g, function(full, tag, txt){
+          if(tag) return tag;
+          return txt.replace(pat, '<mark>$1</mark>');
+        });
+      }
+    }
+    return html;
+  }
+
+  function renderPostCard(item, highlightTerms, isTarget){
+    var r = item.row;
+    // [pn, pg, aid, posted_at, is_edited, likes, body, quotes, atts]
+    var pn = r[0], pg = r[1], aid = r[2], iso = r[3], edited = r[4], likes = r[5], body = r[6], quotes = r[7], atts = r[8];
+    var author = META.authors[aid] ? META.authors[aid][0] : 'Unknown';
+
+    var qHtml = '';
+    if(quotes && quotes.length){
+      var autoOpen = (!body || body.length < 20);
+      qHtml = '<div class="dz-quotes">' + quotes.map(function(q){
+        var cit = q[1] || (q[0] ? (q[0] + ' wrote:') : 'Quoted post');
+        var qtxt = renderRichText(q[2], autoOpen ? highlightTerms : []);
+        return '<details class="dz-quote"' + (autoOpen ? ' open' : '') + '>' +
+          '<summary>' + escHtml(cit) + '</summary>' +
+          '<div class="dz-quote-body">' + qtxt + '</div></details>';
+      }).join('') + '</div>';
+    }
+
+    var bodyHtml = body
+      ? '<div class="dz-body">' + renderRichText(body, highlightTerms) + '</div>'
+      : '<div class="dz-body" style="color:var(--muted);font-style:italic">(Reply written inside quote box above)</div>';
+
+    var attHtml = '';
+    if(atts && atts.length){
+      attHtml = '<div class="dz-att-row"><span>Original attachments:</span>' +
+        atts.map(function(n){ return '<span class="dz-att-tag">' + escHtml(n) + '</span>'; }).join('') +
+        '</div>';
+    }
+
+    return '<article class="dz-post' + (isTarget ? ' highlight-target' : '') + '" id="post-' + pn + '">' +
+      '<div class="dz-post-head">' +
+        '<div class="dz-post-who">' +
+          '<button type="button" class="dz-author-btn" data-filter-author="' + escHtml(author) + '" title="Filter posts by ' + escHtml(author) + '">' + escHtml(author) + '</button>' +
+          '<span class="dz-meta-pill">#' + pn.toLocaleString() + ' · Page ' + pg.toLocaleString() + ' · ' + formatDate(iso) + '</span>' +
+          (edited ? '<span class="dz-edited">(edited)</span>' : '') +
+          (likes > 0 ? '<span class="dz-likes">★ ' + likes + '</span>' : '') +
+        '</div>' +
+        '<div class="dz-post-actions">' +
+          '<button type="button" class="dz-act-btn" data-context-post="' + pn + '" data-context-page="' + pg + '">Read in thread</button>' +
+          '<button type="button" class="dz-act-btn" data-copy-post="' + pn + '">Copy link</button>' +
+        '</div>' +
+      '</div>' +
+      qHtml + bodyHtml + attHtml +
+    '</article>';
+  }
+
+  function renderPager(cur, totalPages, onGo){
+    if(totalPages <= 1){
+      elPagerTop.innerHTML = '';
+      elPagerBot.innerHTML = '';
+      return;
+    }
+    var html =
+      '<button type="button" data-pg="1"' + (cur <= 1 ? ' disabled' : '') + '>« First</button>' +
+      '<button type="button" data-pg="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>‹ Prev</button>' +
+      '<span>Page ' + cur.toLocaleString() + ' of ' + totalPages.toLocaleString() + '</span>' +
+      '<button type="button" data-pg="' + (cur + 1) + '"' + (cur >= totalPages ? ' disabled' : '') + '>Next ›</button>' +
+      '<button type="button" data-pg="' + totalPages + '"' + (cur >= totalPages ? ' disabled' : '') + '>Last »</button>';
+    elPagerTop.innerHTML = html;
+    elPagerBot.innerHTML = html;
+    [elPagerTop, elPagerBot].forEach(function(box){
+      box.querySelectorAll('button[data-pg]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          onGo(Number(btn.getAttribute('data-pg')));
+          window.scrollTo({ top: document.querySelector('.dz-status-bar').offsetTop - 80, behavior: 'smooth' });
+        });
+      });
+    });
+  }
+
+  function syncUrl(){
+    var u = new URLSearchParams();
+    if(STATE.mode === 'browse' || STATE.mode === 'context'){
+      u.set('page', String(STATE.bpage));
+      if(STATE.targetPost) u.set('post', String(STATE.targetPost));
+    } else {
+      if(STATE.q) u.set('q', STATE.q);
+      if(STATE.author) u.set('author', STATE.author);
+      if(STATE.yfrom) u.set('from', STATE.yfrom);
+      if(STATE.yto) u.set('to', STATE.yto);
+      if(STATE.sort !== 'oldest') u.set('sort', STATE.sort);
+      if(STATE.att) u.set('att', '1');
+      if(STATE.rpage > 1) u.set('p', String(STATE.rpage));
+    }
+    var qs = u.toString();
+    history.replaceState(null, '', qs ? ('?' + qs) : location.pathname);
+  }
+
+  function updateHistHighlight(){
+    var activeSingle = (STATE.yfrom && STATE.yfrom === STATE.yto) ? STATE.yfrom : '';
+    elHist.querySelectorAll('.dz-bar-btn').forEach(function(b){
+      var y = b.getAttribute('data-yr');
+      var inRange = (STATE.yfrom || STATE.yto) &&
+        (!STATE.yfrom || y >= STATE.yfrom) &&
+        (!STATE.yto || y <= STATE.yto);
+      b.classList.toggle('active', y === activeSingle || !!inRange);
+    });
+  }
+
+  function setActiveTab(mode){
+    elTabSearch.classList.toggle('active', mode === 'search');
+    elTabSearch.setAttribute('aria-selected', String(mode === 'search'));
+    elTabBrowse.classList.toggle('active', mode !== 'search');
+    elTabBrowse.setAttribute('aria-selected', String(mode !== 'search'));
+  }
+
+  async function verifyExactPhrases(candidates, phrases){
+    if(!phrases.length || !candidates.length) return candidates;
+    // Group candidate indices by chunk to minimize fetches
+    var cs = META.chunk_size;
+    var byChunk = new Map();
+    for(var i = 0; i < candidates.length; i++){
+      var idx = candidates[i];
+      var cid = Math.floor(idx / cs);
+      if(!byChunk.has(cid)) byChunk.set(cid, []);
+      byChunk.get(cid).push(idx);
+    }
+    var cids = Array.from(byChunk.keys());
+    var verified = [];
+    var BATCH = 10;
+    for(var b = 0; b < cids.length; b += BATCH){
+      var slice = cids.slice(b, b + BATCH);
+      elStatus.innerHTML = 'Checking exact phrase across ' + candidates.length.toLocaleString() + ' candidate posts (' + Math.min(b + BATCH, cids.length) + '/' + cids.length + ' chunks)…';
+      await Promise.all(slice.map(loadChunk));
+      for(var s = 0; s < slice.length; s++){
+        var cid = slice[s];
+        var chunk = CHUNK_CACHE.get(cid);
+        var idxs = byChunk.get(cid);
+        for(var k = 0; k < idxs.length; k++){
+          var idx = idxs[k];
+          var row = chunk[idx % cs];
+          if(!row) continue;
+          var body = row[6] || '';
+          var hay = body;
+          if(body.length < 20 && row[7]){
+            hay = body + ' ' + row[7].map(function(q){ return q[2] || ''; }).join(' ');
+          }
+          var low = hay.toLowerCase();
+          var ok = true;
+          for(var p = 0; p < phrases.length; p++){
+            if(low.indexOf(phrases[p]) === -1){ ok = false; break; }
+          }
+          if(ok) verified.push(idx);
+        }
+      }
+    }
+    return verified;
+  }
+
+  async function runSearch(resetPage){
+    if(!META) return;
+    STATE.mode = 'search';
+    STATE.targetPost = null;
+    STATE.returnState = null;
+    elCtxSlot.innerHTML = '';
+    setActiveTab('search');
+
+    STATE.q = elQ.value.trim();
+    STATE.author = elAuthor.value.trim().replace(/\s*\([\d,]+\)\s*$/, '').trim();
+    STATE.yfrom = elYFrom.value;
+    STATE.yto = elYTo.value;
+    STATE.sort = elSort.value;
+    STATE.att = elAtt.checked;
+    if(resetPage) STATE.rpage = 1;
+    updateHistHighlight();
+    syncUrl();
+
+    var hasQuery = STATE.q.length > 0;
+    var hasNonYear = !!(STATE.author || STATE.att);
+    var hasFilters = !!(hasNonYear || STATE.yfrom || STATE.yto);
+
+    if(!hasQuery && !hasFilters){
+      // Default landing view: restore full archive histogram and show Page 1
+      updateHistogramFromIndices([], false);
+      await renderBrowsePage(1, null, false);
+      return;
+    }
+
+    elStatus.textContent = 'Searching 64,378 posts…';
+    elResults.innerHTML = '<div class="dz-loading">Searching archive…</div>';
+
+    try {
+    var parsed = parseQuery(STATE.q);
+    STATE.exactPhrases = parsed.phrases;
+    STATE.highlightTerms = parsed.highlight;
+
+    var preYearCandidates;
+
+    if(hasQuery){
+      if(!parsed.positives.length && !parsed.phrases.length){
+        updateHistogramFromIndices([], false);
+        elStatus.textContent = 'Enter a keyword longer than 1 character (common glue words like "the" or "and" are skipped unless part of a phrase).';
+        elResults.innerHTML = '<div class="dz-empty"><strong>Try a more specific search term</strong>Search a suspect name, location, piece of evidence, or forum handle.</div>';
+        renderPager(1, 1, function(){});
+        return;
+      }
+
+      // Fetch positive term posting lists in parallel
+      var posLists = await Promise.all(parsed.positives.map(resolveTermSpec));
+      // Sort shortest first for fast intersection
+      posLists.sort(function(a, b){ return a.length - b.length; });
+      preYearCandidates = posLists.length ? posLists[0].slice() : [];
+      for(var i = 1; i < posLists.length && preYearCandidates.length; i++){
+        preYearCandidates = intersectSorted(preYearCandidates, posLists[i]);
+      }
+
+      // Apply negative exclusions
+      if(parsed.negatives.length && preYearCandidates.length){
+        var negLists = await Promise.all(parsed.negatives.map(resolveTermSpec));
+        var negUnion = unionSorted(negLists);
+        preYearCandidates = subtractSorted(preYearCandidates, negUnion);
+      }
+
+      // Apply author + attachment filters BEFORE exact phrase verification
+      preYearCandidates = applyNonYearFilters(preYearCandidates);
+
+      // Exact phrase check if quoted phrases present
+      if(parsed.phrases.length && preYearCandidates.length){
+        var cacheKey = parsed.phrases.join('\x00') + '|' + preYearCandidates.length + '|' + preYearCandidates[0] + '|' + preYearCandidates[preYearCandidates.length - 1];
+        if(STATE.phraseVerifiedCache.has(cacheKey)){
+          preYearCandidates = STATE.phraseVerifiedCache.get(cacheKey);
+        } else {
+          preYearCandidates = await verifyExactPhrases(preYearCandidates, parsed.phrases);
+          STATE.phraseVerifiedCache.set(cacheKey, preYearCandidates);
+        }
+      }
+
+      // Update adaptive histogram from pre-year matches so all matching years stay visible
+      updateHistogramFromIndices(preYearCandidates, true);
+    } else if(hasNonYear) {
+      // Author or attachment filter without keywords
+      var all = new Array(META.total_posts);
+      for(var k = 0; k < META.total_posts; k++) all[k] = k;
+      preYearCandidates = applyNonYearFilters(all);
+      updateHistogramFromIndices(preYearCandidates, true);
+    } else {
+      // Year-only filter (keep full archive bars visible with active year highlighted)
+      var allY = new Array(META.total_posts);
+      for(var m = 0; m < META.total_posts; m++) allY[m] = m;
+      preYearCandidates = allY;
+      updateHistogramFromIndices([], false);
+    }
+
+    var candidates = applyYearFilter(preYearCandidates);
+    if(STATE.sort === 'newest'){
+      candidates.sort(function(a, b){ return b - a; });
+    } else if(STATE.sort === 'oldest'){
+      candidates.sort(function(a, b){ return a - b; });
+    }
+
+    STATE.matchedIdxs = candidates;
+    await renderSearchPage(STATE.rpage);
+    } catch (err) {
+      console.error(err);
+      elStatus.textContent = 'Search request failed.';
+      elResults.innerHTML = '<div class="dz-empty"><strong>Could not fetch archive data</strong>' + escHtml(err.message || String(err)) + '</div>';
+      renderPager(1, 1, function(){});
+    }
+  }
+
+  async function renderSearchPage(pageNum){
+    var total = STATE.matchedIdxs.length;
+    var totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+    STATE.rpage = Math.max(1, Math.min(pageNum, totalPages));
+    syncUrl();
+
+    if(!total){
+      elStatus.innerHTML = '<strong>0</strong> matching posts.';
+      elResults.innerHTML = '<div class="dz-empty"><strong>No matching posts found</strong>Try broadening your date range, removing an author filter, or checking spelling.</div>';
+      renderPager(1, 1, function(){});
+      return;
+    }
+
+    var start = (STATE.rpage - 1) * PER_PAGE;
+    var slice = STATE.matchedIdxs.slice(start, start + PER_PAGE);
+    elResults.innerHTML = '<div class="dz-loading">Loading posts…</div>';
+    var items = await fetchPostsByIndices(slice);
+
+    var descParts = [];
+    if(STATE.q) descParts.push('for <strong>' + escHtml(STATE.q) + '</strong>');
+    if(STATE.author) descParts.push('by <strong>' + escHtml(STATE.author) + '</strong>');
+    if(STATE.yfrom || STATE.yto) descParts.push('in <strong>' + (STATE.yfrom || '2008') + '–' + (STATE.yto || '2025') + '</strong>');
+    if(STATE.att) descParts.push('with attachments');
+
+    elStatus.innerHTML = 'Showing <strong>' + (start + 1).toLocaleString() + '–' + Math.min(start + slice.length, total).toLocaleString() + '</strong> of <strong>' + total.toLocaleString() + '</strong> matching posts ' + descParts.join(' ');
+    elResults.innerHTML = items.map(function(it){
+      return renderPostCard(it, STATE.highlightTerms, false);
+    }).join('');
+    wirePostActions();
+    renderPager(STATE.rpage, totalPages, function(p){ renderSearchPage(p); });
+  }
+
+  async function renderBrowsePage(pageNum, targetPost, isContext){
+    if(!META) return;
+    var p = Math.max(1, Math.min(Number(pageNum) || 1, META.total_pages));
+    STATE.mode = isContext ? 'context' : 'browse';
+    STATE.bpage = p;
+    STATE.targetPost = targetPost || null;
+    setActiveTab(STATE.mode);
+    syncUrl();
+
+    if(isContext && STATE.returnState){
+      elCtxSlot.innerHTML =
+        '<div class="dz-ctx-bar">' +
+          '<span>Viewing <strong>Original Page ' + p.toLocaleString() + '</strong>' + (targetPost ? ' (highlighted Post #' + targetPost.toLocaleString() + ')' : '') + ' in full chronological context.</span>' +
+          '<button type="button" id="dz-back-search">← Back to search results</button>' +
+        '</div>';
+      document.getElementById('dz-back-search').addEventListener('click', function(){
+        var rs = STATE.returnState;
+        STATE.returnState = null;
+        STATE.mode = 'search';
+        STATE.targetPost = null;
+        elCtxSlot.innerHTML = '';
+        setActiveTab('search');
+        if(rs){
+          STATE.matchedIdxs = rs.matchedIdxs;
+          STATE.rpage = rs.rpage;
+          STATE.highlightTerms = rs.highlightTerms;
+          renderSearchPage(STATE.rpage);
+        } else {
+          runSearch(false);
+        }
+      });
+    } else {
+      elCtxSlot.innerHTML = '';
+    }
+
+    // Collect indices belonging to original page p
+    var idxs = [];
+    for(var i = 0; i < PG.length; i++){
+      if(PG[i] === p) idxs.push(i);
+      else if(PG[i] > p) break;
+    }
+
+    elResults.innerHTML = '<div class="dz-loading">Loading Original Page ' + p.toLocaleString() + '…</div>';
+    var items = await fetchPostsByIndices(idxs);
+    var firstDate = items.length ? formatDate(items[0].row[3]) : '';
+    var lastDate = items.length ? formatDate(items[items.length - 1].row[3]) : '';
+    var rangeStr = firstDate === lastDate ? firstDate : (firstDate + ' – ' + lastDate);
+
+    elStatus.innerHTML = '<strong>Original Dropzone Page ' + p.toLocaleString() + ' of ' + META.total_pages.toLocaleString() + '</strong> · ' + items.length + ' posts · ' + rangeStr;
+    elResults.innerHTML = items.map(function(it){
+      return renderPostCard(it, isContext ? STATE.highlightTerms : [], targetPost && it.row[0] === targetPost);
+    }).join('');
+    wirePostActions();
+    renderPager(p, META.total_pages, function(nextP){
+      renderBrowsePage(nextP, null, isContext);
+    });
+
+    if(targetPost){
+      var targetEl = document.getElementById('post-' + targetPost);
+      if(targetEl){
+        setTimeout(function(){ targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      }
+    }
+  }
+
+  function wirePostActions(){
+    elResults.querySelectorAll('[data-filter-author]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        elAuthor.value = btn.getAttribute('data-filter-author');
+        runSearch(true);
+        window.scrollTo({ top: document.querySelector('.dz-panel').offsetTop - 70, behavior: 'smooth' });
+      });
+    });
+    elResults.querySelectorAll('[data-context-post]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pn = Number(btn.getAttribute('data-context-post'));
+        var pg = Number(btn.getAttribute('data-context-page'));
+        if(STATE.mode === 'search' && STATE.matchedIdxs.length){
+          STATE.returnState = {
+            matchedIdxs: STATE.matchedIdxs,
+            rpage: STATE.rpage,
+            highlightTerms: STATE.highlightTerms
+          };
+        }
+        renderBrowsePage(pg, pn, true);
+      });
+    });
+    elResults.querySelectorAll('[data-copy-post]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pn = btn.getAttribute('data-copy-post');
+        var url = location.origin + location.pathname + '?post=' + pn;
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(function(){
+            var orig = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function(){ btn.textContent = orig; }, 1400);
+          });
+        }
+      });
+    });
+  }
+
+  function jumpToPost(postNum){
+    var target = Number(postNum);
+    if(!target || !PN) return;
+    // Binary search nearest post_number in PN
+    var lo = 0, hi = PN.length - 1, best = 0;
+    while(lo <= hi){
+      var mid = (lo + hi) >> 1;
+      if(PN[mid] === target){ best = mid; break; }
+      if(PN[mid] < target){ best = mid; lo = mid + 1; }
+      else { hi = mid - 1; }
+    }
+    var pg = PG[best] || 1;
+    renderBrowsePage(pg, PN[best], false);
+  }
+
+  function buildHistogram(){
+    ALL_YEAR_COUNTS = {};
+    META.years.forEach(function(pair){
+      ALL_YEAR_COUNTS[pair[0]] = pair[1];
+    });
+    var html = '';
+    for(var y = 2008; y <= 2025; y++){
+      var ys = String(y);
+      html += '<button type="button" class="dz-bar-btn" data-yr="' + ys + '">' +
+        '<span class="dz-bar-track">' +
+          '<span class="dz-bar-cnt"></span>' +
+          '<span class="dz-bar-col"></span>' +
+        '</span>' +
+        '<span class="dz-bar-yr"><span class="dz-yr-full">' + ys + '</span><span class="dz-yr-short">\'' + ys.slice(2) + '</span></span>' +
+      '</button>';
+    }
+    elHist.innerHTML = html;
+    elHist.querySelectorAll('.dz-bar-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var yr = btn.getAttribute('data-yr');
+        if(elYFrom.value === yr && elYTo.value === yr){
+          elYFrom.value = '';
+          elYTo.value = '';
+        } else {
+          elYFrom.value = yr;
+          elYTo.value = yr;
+        }
+        runSearch(true);
+      });
+    });
+    updateHistogramFromIndices([], false);
+  }
+
+  function initControls(){
+    // Populate year dropdowns
+    for(var y = 2008; y <= 2025; y++){
+      var o1 = document.createElement('option'); o1.value = String(y); o1.textContent = String(y);
+      var o2 = document.createElement('option'); o2.value = String(y); o2.textContent = String(y);
+      elYFrom.appendChild(o1);
+      elYTo.appendChild(o2);
+    }
+
+    // Populate author datalist
+    var frag = document.createDocumentFragment();
+    META.authors.forEach(function(pair, i){
+      AUTHOR_BY_NAME[pair[0].toLowerCase()] = i;
+      var opt = document.createElement('option');
+      opt.value = pair[0];
+      opt.label = pair[0] + ' (' + pair[1].toLocaleString() + ' posts)';
+      frag.appendChild(opt);
+    });
+    elAuthorList.appendChild(frag);
+
+    document.getElementById('st-posts').textContent = META.total_posts.toLocaleString();
+    document.getElementById('st-pages').textContent = META.total_pages.toLocaleString();
+    document.getElementById('st-authors').textContent = META.authors.length.toLocaleString();
+    var rTot = (META.redactions.ssn || 0) + (META.redactions.email || 0) + (META.redactions.phone || 0) + (META.redactions.address || 0);
+    document.getElementById('st-redactions').textContent = rTot.toLocaleString();
+
+    buildHistogram();
+
+    document.getElementById('dz-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      runSearch(true);
+    });
+    [elYFrom, elYTo, elSort, elAtt].forEach(function(el){
+      el.addEventListener('change', function(){ runSearch(true); });
+    });
+    elAuthor.addEventListener('change', function(){ runSearch(true); });
+
+    document.getElementById('dz-clear').addEventListener('click', function(){
+      elQ.value = '';
+      elAuthor.value = '';
+      elYFrom.value = '';
+      elYTo.value = '';
+      elSort.value = 'oldest';
+      elAtt.checked = false;
+      runSearch(true);
+    });
+
+    elTabSearch.addEventListener('click', function(){
+      STATE.mode = 'search';
+      setActiveTab('search');
+      if(STATE.q || STATE.author || STATE.yfrom || STATE.yto || STATE.att) runSearch(false);
+      else elQ.focus();
+    });
+    elTabBrowse.addEventListener('click', function(){
+      renderBrowsePage(STATE.bpage || 1, null, false);
+    });
+
+    document.getElementById('dz-jump-page-btn').addEventListener('click', function(){
+      var p = Number(elJumpPage.value);
+      if(p >= 1) renderBrowsePage(p, null, false);
+    });
+    elJumpPage.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); var p = Number(elJumpPage.value); if(p >= 1) renderBrowsePage(p, null, false); }
+    });
+
+    document.getElementById('dz-jump-post-btn').addEventListener('click', function(){
+      var pn = Number(elJumpPost.value);
+      if(pn >= 1) jumpToPost(pn);
+    });
+    elJumpPost.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); var pn = Number(elJumpPost.value); if(pn >= 1) jumpToPost(pn); }
+    });
+
+    document.querySelectorAll('.dz-chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        elQ.value = chip.getAttribute('data-q') || '';
+        elAuthor.value = chip.getAttribute('data-author') || '';
+        elYFrom.value = '';
+        elYTo.value = '';
+        elAtt.checked = false;
+        runSearch(true);
+      });
+    });
+  }
+
+  async function boot(){
+    try {
+      META = await fetchDzJson('./meta.dz');
+      PN = deltaDecode(META.pn);
+      PG = deltaDecode(META.pg);
+      AU = META.au;
+      DY = deltaDecode(META.dy);
+      YR = new Uint16Array(DY.length);
+      for(var i = 0; i < DY.length; i++){
+        YR[i] = new Date(EPOCH_MS + DY[i] * DAY_MS).getUTCFullYear();
+      }
+      ATT_SET = new Set(deltaDecode(META.at));
+      STOPWORDS = new Set(META.stopwords || []);
+      BUCKET_SET = new Set(META.buckets || []);
+
+      initControls();
+
+      // Restore deep link from URL query string
+      var params = new URLSearchParams(location.search);
+      if(params.get('post')){
+        jumpToPost(Number(params.get('post')));
+      } else if(params.get('page')){
+        renderBrowsePage(Number(params.get('page')), null, false);
+      } else if(params.get('q') || params.get('author') || params.get('from') || params.get('to') || params.get('att')){
+        elQ.value = params.get('q') || '';
+        elAuthor.value = params.get('author') || '';
+        elYFrom.value = params.get('from') || '';
+        elYTo.value = params.get('to') || '';
+        elSort.value = params.get('sort') || 'oldest';
+        elAtt.checked = params.get('att') === '1';
+        STATE.rpage = Number(params.get('p')) || 1;
+        runSearch(false);
+      } else {
+        // Initial state: show Original Page 1 so visitors immediately see real history
+        renderBrowsePage(1, null, false);
+      }
+    } catch (err) {
+      console.error(err);
+      elStatus.textContent = 'Could not load Dropzone archive.';
+      elResults.innerHTML = '<div class="dz-empty"><strong>Archive failed to load</strong>' + escHtml(err.message || String(err)) + '</div>';
+    }
+  }
+
+  boot();
+})();
+</script>

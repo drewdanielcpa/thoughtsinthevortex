@@ -355,10 +355,9 @@ main.home-main{padding:0;max-width:none}
 .ev-chip b{display:block;font-family:var(--font-mono);font-size:11px;color:var(--text-title);margin-bottom:3px}
 .ev-chip span{display:block;font-family:var(--font-ui);font-size:12px;line-height:1.38;color:var(--muted)}
 
-/* 5-Tile Archive Hub + Gold Interactive Convention */
+/* 6-Tile Archive Hub + Gold Interactive Convention */
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:42px}
 .tiles .tile{grid-column:span 2}
-.tiles .tile:nth-child(n+4){grid-column:span 3}
 .tile{position:relative;display:flex;flex-direction:column;gap:9px;background:var(--bg-tile);color:var(--ink);text-decoration:none;border-radius:10px;padding:21px 20px 18px;border:1px solid var(--line);border-top:3px solid var(--tile-top);box-shadow:0 4px 14px rgba(10,22,30,.05);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 .tile:hover{transform:translateY(-3px);border-color:var(--line-strong);border-top-color:var(--coral);box-shadow:var(--shadow-hover);color:var(--ink)}
 .tile.interactive{border:1.5px solid var(--gold-border);border-top:3px solid var(--gold-top);box-shadow:0 4px 16px rgba(196,145,47,.08)}
@@ -784,8 +783,7 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
   .spotlight-cover{max-width:210px}
   .evidence-chips{grid-template-columns:1fr}
   .tiles{grid-template-columns:repeat(2,1fr)}
-  .tiles .tile,.tiles .tile:nth-child(n+4){grid-column:auto}
-  .tiles .tile:last-child{grid-column:1/-1}
+  .tiles .tile{grid-column:auto}
   .cover-strip{grid-template-columns:repeat(3,1fr)}
   .foia-stats{grid-template-columns:repeat(2,1fr)}
   .fhead{grid-template-columns:1fr}
@@ -1123,6 +1121,7 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
     ('subfiles', 'Subfiles', f'{up}subfiles/'),
     ('downloads', 'FBI Files', f'{up}downloads/'),
     ('foia', 'FOIA', f'{up}foia/'),
+    ('dropzone', 'Dropzone', f'{up}dropzone/'),
     ('feedback', 'Feedback', f'{up}feedback/'),
   ]
   nav_html = ''.join(
@@ -1188,6 +1187,7 @@ search_index = [
   {'t': 'Subfiles Explorer (1–1,062)', 'type': 'Explore', 'u': 'subfiles/', 'm': 'All 1,062 NORJAK suspect and investigative subfiles with 40 portraits and 5,368 FBI pages', 's': 'subfiles suspects portraits redaction finder cohorts 1062 work copy'},
   {'t': 'FBI Files (OCR Text & Database)', 'type': 'Explore', 'u': 'downloads/', 'm': 'All 123 FBI Vault parts, 44,755 pages searchable OCR text and SQLite downloads', 's': 'downloads ocr sqlite zip fbi vault 123 parts 44755 pages'},
   {'t': 'FOIA Tracker', 'type': 'Explore', 'u': 'foia/', 'm': f'{nfoia} primary-source FBI FOIA requests with live daily counters', 's': S.get('foia', {}).get('intro', '')},
+  {'t': 'Dropzone Archive (2008–2025)', 'type': 'Explore', 'u': 'dropzone/', 'm': 'Search 64,378 archived community posts from the original Dropzone.com D.B. Cooper thread (separate from FBI files)', 's': 'dropzone skydiveforum forum archive 64378 posts georger skyjack71 ckret 377 snowmman community history'},
   {'t': 'Feedback & Suggestions', 'type': 'Explore', 'u': 'feedback/', 'm': 'Submit anonymous corrections, leads, or future topic ideas', 's': 'feedback anonymous suggestions tips'},
 ]
 
@@ -1198,6 +1198,7 @@ sitemap_urls = [
   f'{BASE_URL}/subfiles/',
   f'{BASE_URL}/downloads/',
   f'{BASE_URL}/foia/',
+  f'{BASE_URL}/dropzone/',
   f'{BASE_URL}/feedback/',
 ]
 
@@ -1318,6 +1319,7 @@ body = f'''<section class="masthead-banner" aria-label="Thoughts in the Vortex">
       <a class="tile interactive" href="subfiles/"><span class="tile-idx"><span>03 · Folders 1–1,062</span><span class="interactive-pill">Interactive</span></span><span class="tk">Subfiles Explorer</span><span class="td">Every NORJAK suspect and investigative subfile, named and searchable, with 40 suspect portraits and 5,368 linked FBI pages.</span><span class="tg">Explore subfiles →</span></a>
       <a class="tile" href="downloads/"><span class="tile-idx"><span>04 · {TOTAL_VAULT_PARTS} Vault Parts · {TOTAL_VAULT_PAGES:,} Pages</span></span><span class="tk">Searchable FBI Files</span><span class="td">All {TOTAL_VAULT_PAGES:,} pages of the FBI's Cooper file as downloadable, searchable OCR text with direct links to every scan on vault.fbi.gov.</span><span class="tg">Download &amp; search →</span></a>
       <a class="tile" href="foia/"><span class="tile-idx"><span>05 · {nfoia} Active Filings</span></span><span class="tk">FOIA Tracker</span><span class="td">{nfoia} FOIA requests hunting missing serials, DNA bench notes, radio tapes, and unredacted files, with live daily wait counters.</span><span class="tg">Track requests →</span></a>
+      <a class="tile interactive" href="dropzone/"><span class="tile-idx"><span>06 · 2008–2025</span><span class="interactive-pill">Interactive</span></span><span class="tk">Dropzone Archive</span><span class="td">Search 64,378 preserved posts from the original Dropzone.com D.B. Cooper thread. Separate from primary FBI records, with personal details redacted inline.</span><span class="tg">Search forum history →</span></a>
     </nav>
 
     <div class="section-rule"><span>Published Investigations · Issues 01–{n_rep:02d}</span></div>
@@ -2222,6 +2224,7 @@ if os.path.exists(tlp):
     '<a href="../subfiles/">Subfiles</a>'
     '<a href="../downloads/">FBI Files</a>'
     '<a href="../foia/">FOIA</a>'
+    '<a href="../dropzone/">Dropzone</a>'
     '<a href="../feedback/">Feedback</a>'
     '</nav></div></header>'
     '<script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var oc=function(ev){try{if(localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme"))return;}catch(e){}if(ev.matches)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");st();};if(mq.addEventListener)mq.addEventListener("change",oc);else if(mq.addListener)mq.addListener(oc);}new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();})();</script>'
@@ -2375,6 +2378,7 @@ opts += (
   '<option value="subfiles">Subfiles Explorer (1–1,062)</option>'
   '<option value="downloads">FBI Files (OCR text and database)</option>'
   '<option value="foia">FOIA Tracker</option>'
+  '<option value="dropzone">Dropzone Archive (Community Forum)</option>'
   '<option value="site">The site in general</option>'
   '</optgroup>'
 )
@@ -2393,6 +2397,23 @@ if os.path.exists(fa_path):
   os.makedirs(os.path.join(ROOT, 'feedback', 'admin'), exist_ok=True)
   open(os.path.join(ROOT, 'feedback', 'admin', 'index.html'), 'w', encoding='utf-8').write(
     page('Feedback inbox · Thoughts in the Vortex', 'Private', fa, 2, 'assets/vortex_logo.jpg', active='feedback', canonical=None).replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">')
+  )
+
+# Build /dropzone/index.html (Community Forum Archive — separate from FBI files)
+dz_path = os.path.join(ROOT, '_src', 'dropzone_body.html')
+if os.path.exists(dz_path):
+  dz_body = open(dz_path, encoding='utf-8').read()
+  os.makedirs(os.path.join(ROOT, 'dropzone'), exist_ok=True)
+  open(os.path.join(ROOT, 'dropzone', 'index.html'), 'w', encoding='utf-8').write(
+    page(
+      'The Dropzone Archive (2008–2025) · Thoughts in the Vortex',
+      'Searchable archive of 64,378 posts from the original Dropzone.com / Skydiveforum.com D.B. Cooper forum thread (2008–2025). Separate from primary FBI files.',
+      dz_body,
+      1,
+      'assets/vortex_logo.jpg',
+      active='dropzone',
+      canonical='dropzone/',
+    )
   )
 
 # Build 404.html with root-relative paths
@@ -2415,6 +2436,7 @@ for old_ref, new_ref in [
   ('href="writeups/', 'href="/writeups/'),
   ('href="downloads/', 'href="/downloads/'),
   ('href="foia/', 'href="/foia/'),
+  ('href="dropzone/', 'href="/dropzone/'),
   ('href="feedback/', 'href="/feedback/'),
   ('href="./"', 'href="/"'),
   ('data-root=""', 'data-root="/"'),
@@ -2429,7 +2451,7 @@ open(os.path.join(ROOT, '_search-index.json'), 'w', encoding='utf-8').write(
 
 # Write robots.txt
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
-  f'User-agent: *\nAllow: /\nDisallow: /feedback/admin/\nSitemap: {BASE_URL}/sitemap.xml\n'
+  f'User-agent: *\nAllow: /\nDisallow: /feedback/admin/\nDisallow: /dropzone/data/\nDisallow: /dropzone/idx/\nSitemap: {BASE_URL}/sitemap.xml\n'
 )
 
 # Write sitemap.xml

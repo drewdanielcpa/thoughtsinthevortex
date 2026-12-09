@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /feedback/admin/
+Disallow: /dropzone/data/
+Disallow: /dropzone/idx/
 Sitemap: https://thoughtsinthevortex.com/sitemap.xml

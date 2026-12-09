@@ -233,24 +233,40 @@
     }
   }
 
-  function xingForwardFrac(toc, q){
-    const qc = Math.max(0, Math.min(100, q));
-    const i = Math.min(99, Math.floor(qc));
-    return (toc[i] + (qc - i) * (toc[i + 1] - toc[i])) / 256;
+  // Exact FFmpeg mp3dec.c (AVSEEK_FLAG_BACKWARD) Xing TOC landing model:
+  // Browser snaps to bucket i = floor(S/dur*100), jumps to byte toc[i]/256,
+  // stamps that frame as i/100*dur, and decodes forward by (S - i/100*dur).
+  function xingMp3LandedTime(toc, dur, seekSec){
+    const s = Math.max(0, Math.min(dur, seekSec));
+    const i = Math.max(0, Math.min(99, Math.floor((s / dur) * 100)));
+    return s + ((toc[i] / 256) - (i / 100)) * dur;
   }
 
-  // Invert Podbean's skewed Xing seek table so browser jumps land on the exact true spoken second
-  function xingInverseSeekTime(ep, trueSec){
+  // Find exact browser seekSec whose FFmpeg step-jump lands closest to trueSec
+  // Returns { seekSec, landedTrue } so transcript sync stays locked to landedTrue
+  function xingExactSeek(ep, trueSec){
     const dur = Number(ep.dur_s || audioEl.duration || 0);
     const toc = getXingToc(ep);
-    if (!toc || !dur || trueSec <= 2 || trueSec >= dur - 1) return trueSec;
-    const target256 = (trueSec / dur) * 256;
-    let i = 0;
-    while (i < 99 && toc[i + 1] <= target256) i++;
-    const lo = toc[i], hi = toc[i + 1];
-    const frac = hi > lo ? (target256 - lo) / (hi - lo) : 0;
-    const q = i + Math.max(0, Math.min(1, frac));
-    return (q / 100) * dur;
+    if (!toc || !dur || trueSec <= 2 || trueSec >= dur - 1){
+      return { seekSec: trueSec, landedTrue: trueSec };
+    }
+    let bestSeek = trueSec;
+    let bestLanded = trueSec;
+    let bestErr = Infinity;
+    for (let i = 0; i < 100; i++){
+      const bias = ((toc[i] / 256) - (i / 100)) * dur;
+      const loS = (i / 100) * dur;
+      const hiS = ((i + 1) / 100) * dur - 0.02;
+      const cand = Math.max(loS, Math.min(hiS, trueSec - bias));
+      const landed = cand + bias;
+      const err = Math.abs(landed - trueSec);
+      if (err < bestErr){
+        bestErr = err;
+        bestSeek = cand;
+        bestLanded = landed;
+      }
+    }
+    return { seekSec: bestSeek, landedTrue: bestLanded };
   }
 
   function getTotalOffset(epId){
@@ -425,9 +441,9 @@
     const manualOff = syncOffsets.get(ep.id) || 0;
     let seekTime = 0;
     if (targetTrue > 0){
-      const comp = xingInverseSeekTime(ep, targetTrue);
-      autoDrifts.set(ep.id, comp - targetTrue);
-      seekTime = Math.max(0, comp + manualOff);
+      const { seekSec, landedTrue } = xingExactSeek(ep, targetTrue);
+      autoDrifts.set(ep.id, seekSec - landedTrue);
+      seekTime = Math.max(0, seekSec + manualOff);
     } else {
       autoDrifts.set(ep.id, 0);
       seekTime = 0;
@@ -461,7 +477,7 @@
     const toc = getXingToc(currentEpisode);
     const cur = audioEl.currentTime || 0;
     if (toc && dur > 0 && cur > 2){
-      const heardTrue = xingForwardFrac(toc, (cur / dur) * 100) * dur;
+      const heardTrue = xingMp3LandedTime(toc, dur, cur);
       autoDrifts.set(currentEpisode.id, cur - heardTrue);
     } else {
       autoDrifts.set(currentEpisode.id, 0);

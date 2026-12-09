@@ -900,6 +900,8 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
 '''
 
 CSS_HASH = hashlib.sha256(CSS.encode('utf-8')).hexdigest()[:8]
+_gp_path = os.path.join(ROOT, 'assets', 'global-player.js')
+GP_HASH = hashlib.sha256(open(_gp_path, 'rb').read()).hexdigest()[:8] if os.path.exists(_gp_path) else '1'
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Rokkitt:wght@700;800&display=swap">'
 
@@ -1217,6 +1219,8 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
   )
   search_html = SEARCH_MODAL_HTML.replace('__ROOT__', up)
 
+  gp_tag = '' if active == 'podcast' else f'<script src="{up}assets/global-player.js?v={GP_HASH}" defer></script>'
+
   return f'''<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(clean_desc)}">
 {canon_tag}
@@ -1228,7 +1232,7 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
 <header class="top"><div class="wrap top-in"><div class="top-row1"><a class="brand" href="{up or './'}"><span class="brand-logo-mini" aria-hidden="true"><img class="brand-mini-vortex" src="{up}assets/vortex_medallion.webp" alt="" width="40" height="40"><img class="brand-mini-brain" src="{up}assets/brain_emblem.webp" alt="" width="24" height="24"></span><span>Thoughts in the Vortex</span></a><div class="header-actions"><button type="button" class="nav-pill theme-btn" id="tv-theme-toggle" aria-pressed="false" aria-label="Switch light or dark theme"><span id="tv-theme-ico" aria-hidden="true">☾</span><span id="tv-theme-lbl">Dark</span></button><button type="button" class="nav-pill motion-btn" id="tv-motion-toggle" aria-pressed="false" aria-label="Pause or resume logo animation"><span id="tv-motion-ico" aria-hidden="true">⏸</span><span id="tv-motion-lbl">Motion</span></button><button type="button" class="nav-pill" id="tv-search-open" aria-label="Search site">{SEARCH_SVG}<span>Search</span><kbd>/</kbd></button></div></div><div class="top-nav-wrap"><nav class="top-nav" aria-label="Primary">{nav_html}</nav><button type="button" class="nav-more-cue" aria-label="Scroll navigation to more sections" hidden>More ›</button></div></div></header>
 <main id="main-content" class="{wrap_cls}">{body}</main>
 <footer><div class="wrap"><nav class="foot-nav" aria-label="Footer navigation"><a href="{up or './'}">Home</a><a href="{up}writeups/">Write-ups</a><a href="{up}timeline/">Timeline</a><a href="{up}subfiles/">Subfiles</a><a href="{up}downloads/">FBI Files</a><a href="{up}foia/">FOIA</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}dropzone/">Dropzone Archive</a><a href="{up}podcast/">Cooper Vortex Podcast</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}feedback/">Feedback</a></nav><div class="foot-copy">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20" target="_blank" rel="noopener">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></div></footer>
-{search_html}{THEME_CTRL_JS}
+{search_html}{THEME_CTRL_JS}{gp_tag}
 </body></html>'''
 
 
@@ -2431,6 +2435,7 @@ if os.path.exists(tlp):
     '</nav><button type="button" class="tv-more-cue" aria-label="Scroll navigation to more sections" hidden>More ›</button></div></div></header>'
     + tl_search_html +
     '<script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var oc=function(ev){try{if(localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme"))return;}catch(e){}if(ev.matches)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");st();};if(mq.addEventListener)mq.addEventListener("change",oc);else if(mq.addListener)mq.addListener(oc);}new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();var nw=document.querySelector(".tv-nav-wrap"),nv=nw&&nw.querySelector(".tv-nav"),mc=nw&&nw.querySelector(".tv-more-cue");if(nw&&nv){function sn(){var ov=nv.scrollWidth>nv.clientWidth+6,ae=!ov||(nv.scrollLeft+nv.clientWidth>=nv.scrollWidth-8);nw.classList.toggle("has-overflow",ov);nw.classList.toggle("at-end",ae);if(mc)mc.hidden=(!ov||ae);}function ra(){var c=nv.querySelector("a[aria-current=\'page\']");if(c&&nv.scrollWidth>nv.clientWidth+6){nv.scrollLeft=Math.max(0,c.offsetLeft-Math.round((nv.clientWidth-c.offsetWidth)/2));}sn();}if(mc)mc.addEventListener("click",function(){nv.scrollBy({left:Math.max(160,Math.round(nv.clientWidth*0.65)),behavior:"smooth"});});nv.addEventListener("scroll",sn,{passive:true});window.addEventListener("resize",sn,{passive:true});ra();if(window.requestAnimationFrame)requestAnimationFrame(ra);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ra);}})();</script>'
+    f'<script src="../assets/global-player.js?v={GP_HASH}" defer></script>'
     '<!--/tv-bar-->'
   )
   t = _re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar, t, count=1)
@@ -2628,12 +2633,13 @@ if os.path.exists(pc_path):
   open(os.path.join(ROOT, 'podcast', 'index.html'), 'w', encoding='utf-8').write(
     page(
       'The Cooper Vortex Podcast Archive · Thoughts in the Vortex',
-      'Searchable episode catalog and full speaker-labeled transcripts for all 105 episodes of Darren Schaefer\'s The Cooper Vortex podcast, with suspect coverage percentages and direct Podbean audio playback.',
+      'Official searchable episode catalog and speaker-labeled transcripts for all 105 episodes of Darren Schaefer\'s The Cooper Vortex podcast, with suspect coverage percentages and direct Podbean audio playback.',
       pc_body,
       1,
-      'assets/vortex_logo.jpg',
+      'assets/cooper_vortex_logo.jpg',
       active='podcast',
       canonical='podcast/',
+      wrap_cls='home-main',
     )
   )
 

@@ -217,11 +217,54 @@
   let lastHitKey = "";
   const transcriptCache = new Map();
   const shardCache = new Map();
+  const decodedTocs = new Map();
   let currentEpisode = null;
   let followAudio = true;
-  const syncOffsets = new Map(); // episodeId -> seconds offset (audioTime - transcriptTime) for VBR browser drift
+  const autoDrifts = new Map();   // episodeId -> automatic inverse-Xing seek offset (audioTime - trueTime)
+  const syncOffsets = new Map();  // episodeId -> optional manual fine-tune offset on top of autoDrift
+  let programmaticSeekUntil = 0;
   const speeds = [1, 1.25, 1.5, 1.75, 2];
   let speedIdx = 0;
+
+  function getXingToc(ep){
+    if (!ep || !ep.x) return null;
+    if (decodedTocs.has(ep.id)) return decodedTocs.get(ep.id);
+    try {
+      const bin = atob(ep.x);
+      if (bin.length !== 100) return null;
+      const arr = new Array(101);
+      for (let i = 0; i < 100; i++) arr[i] = bin.charCodeAt(i);
+      arr[100] = 256;
+      decodedTocs.set(ep.id, arr);
+      return arr;
+    } catch {
+      return null;
+    }
+  }
+
+  function xingForwardFrac(toc, q){
+    const qc = Math.max(0, Math.min(100, q));
+    const i = Math.min(99, Math.floor(qc));
+    return (toc[i] + (qc - i) * (toc[i + 1] - toc[i])) / 256;
+  }
+
+  // Invert Podbean's skewed Xing seek table so browser jumps land on the exact true spoken second
+  function xingInverseSeekTime(ep, trueSec){
+    const dur = Number(ep.dur_s || audioEl.duration || 0);
+    const toc = getXingToc(ep);
+    if (!toc || !dur || trueSec <= 2 || trueSec >= dur - 1) return trueSec;
+    const target256 = (trueSec / dur) * 256;
+    let i = 0;
+    while (i < 99 && toc[i + 1] <= target256) i++;
+    const lo = toc[i], hi = toc[i + 1];
+    const frac = hi > lo ? (target256 - lo) / (hi - lo) : 0;
+    const q = i + Math.max(0, Math.min(1, frac));
+    return (q / 100) * dur;
+  }
+
+  function getTotalOffset(epId){
+    return (autoDrifts.get(epId) || 0) + (syncOffsets.get(epId) || 0);
+  }
 
   const qInput = document.getElementById("cv-q");
   const searchBtn = document.getElementById("cv-search-btn");
@@ -339,8 +382,8 @@
           playEpisode(ep, u.start, true);
           return;
         }
-        const offset = (audioEl.currentTime || 0) - Number(u.start || 0);
-        syncOffsets.set(ep.id, offset);
+        const manualOff = (audioEl.currentTime || 0) - (autoDrifts.get(ep.id) || 0) - Number(u.start || 0);
+        syncOffsets.set(ep.id, manualOff);
         updateSyncBadge();
         drawer.querySelectorAll(".cv-utt.utt-active").forEach(el => el.classList.remove("utt-active"));
         r.classList.add("utt-active");
@@ -386,20 +429,32 @@
     playerKicker.textContent = `Episode ${ep.ep || "?"} · Streaming direct from Podbean`;
     playerTitle.textContent = ep.title;
     updateSyncBadge();
-    const off = syncOffsets.get(ep.id) || 0;
-    const target = startSeconds > 0 ? Math.max(0, startSeconds + off - SEEK_CUSHION_SECONDS) : 0;
+
+    const targetTrue = startSeconds > 0 ? Math.max(0, startSeconds - SEEK_CUSHION_SECONDS) : 0;
+    const manualOff = syncOffsets.get(ep.id) || 0;
+    let seekTime = 0;
+    if (targetTrue > 0){
+      const comp = xingInverseSeekTime(ep, targetTrue);
+      autoDrifts.set(ep.id, comp - targetTrue);
+      seekTime = Math.max(0, comp + manualOff);
+    } else {
+      autoDrifts.set(ep.id, 0);
+      seekTime = 0;
+    }
 
     if (syncTranscript && ep.has_transcript) openTranscriptAt(ep, startSeconds);
 
     if (audioEl.dataset.epId === ep.id && audioEl.src){
-      audioEl.currentTime = target;
+      programmaticSeekUntil = Date.now() + 1200;
+      audioEl.currentTime = seekTime;
       audioEl.play().catch(() => {});
       return;
     }
     audioEl.dataset.epId = ep.id;
     audioEl.src = ep.audio;
     const onReady = () => {
-      audioEl.currentTime = target;
+      programmaticSeekUntil = Date.now() + 1200;
+      audioEl.currentTime = seekTime;
       audioEl.playbackRate = speeds[speedIdx];
       audioEl.play().catch(() => {});
       audioEl.removeEventListener("loadedmetadata", onReady);
@@ -408,14 +463,27 @@
     audioEl.load();
   }
 
+  // If the user drags the native audio scrubber manually, recompute Xing seek drift automatically
+  audioEl.addEventListener("seeked", () => {
+    if (!currentEpisode || Date.now() < programmaticSeekUntil) return;
+    const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
+    const toc = getXingToc(currentEpisode);
+    const cur = audioEl.currentTime || 0;
+    if (toc && dur > 0 && cur > 2){
+      const heardTrue = xingForwardFrac(toc, (cur / dur) * 100) * dur;
+      autoDrifts.set(currentEpisode.id, cur - heardTrue);
+    } else {
+      autoDrifts.set(currentEpisode.id, 0);
+    }
+  });
+
   audioEl.addEventListener("timeupdate", () => {
     if (!currentEpisode) return;
     const card = document.getElementById(`ep-${currentEpisode.id}`);
     if (!card) return;
     const drawer = card.querySelector(".cv-drawer.open");
     if (!drawer) return;
-    const off = syncOffsets.get(currentEpisode.id) || 0;
-    const t = (audioEl.currentTime || 0) - off;
+    const t = (audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id);
     let active = null;
     for (const r of drawer.querySelectorAll(".cv-utt")){
       if (Number(r.dataset.start || 0) <= t + 0.5) active = r;
@@ -431,10 +499,15 @@
   });
 
   back15Btn.addEventListener("click", () => {
-    if (audioEl.src) audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15);
+    if (!currentEpisode || !audioEl.src) return;
+    const curTrue = Math.max(0, (audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id) - 15);
+    playEpisode(currentEpisode, curTrue, false);
   });
   fwd15Btn.addEventListener("click", () => {
-    if (audioEl.src) audioEl.currentTime = Math.min(audioEl.duration || 99999, (audioEl.currentTime || 0) + 15);
+    if (!currentEpisode || !audioEl.src) return;
+    const dur = Number(currentEpisode.dur_s || audioEl.duration || 99999);
+    const curTrue = Math.min(dur - 2, (audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id) + 15);
+    playEpisode(currentEpisode, curTrue, false);
   });
   syncResetBtn.addEventListener("click", () => {
     if (!currentEpisode) return;
@@ -450,8 +523,7 @@
 
   shareBtn.addEventListener("click", async () => {
     if (!currentEpisode) return;
-    const off = syncOffsets.get(currentEpisode.id) || 0;
-    const t = Math.max(0, Math.floor((audioEl.currentTime || 0) - off));
+    const t = Math.max(0, Math.floor((audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id)));
     const u = new URL(window.location.href);
     u.searchParams.set("ep", currentEpisode.id);
     if (t > 0) u.searchParams.set("t", String(t)); else u.searchParams.delete("t");

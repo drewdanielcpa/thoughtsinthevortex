@@ -1193,8 +1193,9 @@ SEARCH_MODAL_HTML = r'''<div id="tv-search-modal" role="dialog" aria-modal="true
 def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_type='website', json_ld=None, wrap_cls='wrap'):
   up = '../' * depth
   clean_desc = trunc_words(desc, 190)
-  img_path = og_img or 'assets/vortex_logo.jpg'
+  img_path = og_img or 'assets/og-share.jpg'
   img_url = f'{BASE_URL}/{img_path}'
+  og_img_extra = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Thoughts in the Vortex — D.B. Cooper FBI Vault research">' if img_path == 'assets/og-share.jpg' else ''
   canon_tag = ''
   og_url_tag = ''
   if canonical is not None:
@@ -1224,7 +1225,7 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
   return f'''<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(clean_desc)}">
 {canon_tag}
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(clean_desc)}"><meta property="og:type" content="{E(og_type)}">{og_url_tag}<meta property="og:image" content="{E(img_url)}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(clean_desc)}"><meta property="og:type" content="{E(og_type)}">{og_url_tag}<meta property="og:image" content="{E(img_url)}">{og_img_extra}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(clean_desc)}"><meta name="twitter:image" content="{E(img_url)}">
 <link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="icon" href="{up}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="{E(S["site_title"])}" href="{up}feed.xml">
 {THEME_BOOT_JS}{FONTS}<link rel="stylesheet" href="{up}assets/site.css?v={CSS_HASH}">{ld_tag}</head><body>
@@ -1494,10 +1495,10 @@ os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
 os.makedirs(os.path.join(ROOT, 'writeups'), exist_ok=True)
 open(os.path.join(ROOT, 'assets', 'site.css'), 'w', encoding='utf-8').write(CSS)
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(
-  page(S['site_title'] + ' · D.B. Cooper research', S['tagline'], body, 0, 'assets/vortex_logo.jpg', active='', canonical='', json_ld=home_ld, wrap_cls='home-main')
+  page(S['site_title'] + ' · D.B. Cooper research', S['tagline'], body, 0, 'assets/og-share.jpg', active='', canonical='', json_ld=home_ld, wrap_cls='home-main')
 )
 open(os.path.join(ROOT, 'writeups', 'index.html'), 'w', encoding='utf-8').write(
-  page('Write-ups · Thoughts in the Vortex', S['intro'], wbody, 1, 'assets/vortex_logo.jpg', active='writeups', canonical='writeups/')
+  page('Write-ups · Thoughts in the Vortex', S['intro'], wbody, 1, 'assets/og-share.jpg', active='writeups', canonical='writeups/')
 )
 
 ART_WIDGET_JS = r'''<div id="tv-lightbox" role="dialog" aria-modal="true" aria-label="Document image viewer">
@@ -1771,7 +1772,7 @@ for idx_it, it in enumerate(items):
     '@type': 'Article',
     'headline': it['title'],
     'description': trunc_words(it['summary'], 190),
-    'image': f'{BASE_URL}/assets/covers/{it["cover"]}' if it.get('cover') else f'{BASE_URL}/assets/vortex_logo.jpg',
+    'image': f'{BASE_URL}/assets/covers/{it["cover"]}' if it.get('cover') else f'{BASE_URL}/assets/og-share.jpg',
     'author': {'@type': 'Person', 'name': 'Drew Daniel'},
     'publisher': {'@type': 'Organization', 'name': S['site_title']},
     'url': f'{BASE_URL}/r/{it["slug"]}/',
@@ -1859,7 +1860,7 @@ for idx_it, it in enumerate(items):
       '@type': 'Article',
       'headline': it['title'],
       'description': trunc_words(it['summary'], 190),
-      'image': f'{BASE_URL}/assets/covers/{it["cover"]}' if it.get('cover') else f'{BASE_URL}/assets/vortex_logo.jpg',
+      'image': f'{BASE_URL}/assets/covers/{it["cover"]}' if it.get('cover') else f'{BASE_URL}/assets/og-share.jpg',
       'author': {'@type': 'Person', 'name': 'Drew Daniel'},
       'publisher': {'@type': 'Organization', 'name': S['site_title']},
       'url': f'{BASE_URL}/r/{it["slug"]}/read/',
@@ -2289,7 +2290,7 @@ if 'foia' in S:
 
   os.makedirs(os.path.join(ROOT, 'foia'), exist_ok=True)
   open(os.path.join(ROOT, 'foia', 'index.html'), 'w', encoding='utf-8').write(
-    page('FOIA Tracker · Thoughts in the Vortex', foia_cfg.get('intro', ''), foia_body, 1, 'assets/vortex_logo.jpg', active='foia', canonical='foia/')
+    page('FOIA Tracker · Thoughts in the Vortex', foia_cfg.get('intro', ''), foia_body, 1, 'assets/og-share.jpg', active='foia', canonical='foia/')
   )
 
 # Build /read/index.html with auto-generated ARTICLE_MAP and SLUG_BACK_MAP
@@ -2312,7 +2313,7 @@ if os.path.exists(rb_path):
   rb = rb.replace('{{SLUG_BACK_MAP_JSON}}', json.dumps(slug_back_map, ensure_ascii=False))
   os.makedirs(os.path.join(ROOT, 'read'), exist_ok=True)
   open(os.path.join(ROOT, 'read', 'index.html'), 'w', encoding='utf-8').write(
-    page('Reader · Thoughts in the Vortex', 'Read Thoughts in the Vortex reports in your browser.', rb, 1, 'assets/vortex_logo.jpg', active='writeups', canonical='read/')
+    page('Reader · Thoughts in the Vortex', 'Read Thoughts in the Vortex reports in your browser.', rb, 1, 'assets/og-share.jpg', active='writeups', canonical='read/')
   )
 
 # Inject unified B2 Dual-Theme sticky header bar + Global Search Modal into timeline/index.html if present
@@ -2571,7 +2572,7 @@ if PARTS_ALL:
 
   os.makedirs(os.path.join(ROOT, 'downloads'), exist_ok=True)
   open(os.path.join(ROOT, 'downloads', 'index.html'), 'w', encoding='utf-8').write(
-    page('The FBI files, searchable · Thoughts in the Vortex', 'OCR text of all 44,755 pages of the FBI Vault D.B. Cooper file, labeled by Part, PDF page and Bates number.', dl, 1, 'assets/vortex_logo.jpg', active='downloads', canonical='downloads/')
+    page('The FBI files, searchable · Thoughts in the Vortex', 'OCR text of all 44,755 pages of the FBI Vault D.B. Cooper file, labeled by Part, PDF page and Bates number.', dl, 1, 'assets/og-share.jpg', active='downloads', canonical='downloads/')
   )
 
 # Build /feedback/index.html and /feedback/admin/index.html
@@ -2597,7 +2598,7 @@ if os.path.exists(fb_path):
   fb = open(fb_path, encoding='utf-8').read().replace('{{API}}', E(API)).replace('{{OPTIONS}}', opts)
   os.makedirs(os.path.join(ROOT, 'feedback'), exist_ok=True)
   open(os.path.join(ROOT, 'feedback', 'index.html'), 'w', encoding='utf-8').write(
-    page('Feedback & suggestions · Thoughts in the Vortex', 'Leave anonymous feedback on a Thoughts in the Vortex write-up, or suggest a topic for a future one.', fb, 1, 'assets/vortex_logo.jpg', active='feedback', canonical='feedback/')
+    page('Feedback & suggestions · Thoughts in the Vortex', 'Leave anonymous feedback on a Thoughts in the Vortex write-up, or suggest a topic for a future one.', fb, 1, 'assets/og-share.jpg', active='feedback', canonical='feedback/')
   )
 
 fa_path = os.path.join(ROOT, '_src', 'feedback_admin_body.html')
@@ -2605,7 +2606,7 @@ if os.path.exists(fa_path):
   fa = open(fa_path, encoding='utf-8').read().replace('{{API}}', E(API))
   os.makedirs(os.path.join(ROOT, 'feedback', 'admin'), exist_ok=True)
   open(os.path.join(ROOT, 'feedback', 'admin', 'index.html'), 'w', encoding='utf-8').write(
-    page('Feedback inbox · Thoughts in the Vortex', 'Private', fa, 2, 'assets/vortex_logo.jpg', active='feedback', canonical=None).replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">')
+    page('Feedback inbox · Thoughts in the Vortex', 'Private', fa, 2, 'assets/og-share.jpg', active='feedback', canonical=None).replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">')
   )
 
 # Build /dropzone/index.html (Community Forum Archive — separate from FBI files)
@@ -2619,7 +2620,7 @@ if os.path.exists(dz_path):
       'Searchable archive of 64,378 posts from the original Dropzone.com / Skydiveforum.com D.B. Cooper forum thread (2008–2025). Separate from primary FBI files.',
       dz_body,
       1,
-      'assets/vortex_logo.jpg',
+      'assets/og-share.jpg',
       active='dropzone',
       canonical='dropzone/',
     )
@@ -2649,7 +2650,7 @@ page_404 = page(
   'Page not found',
   '<h1 style="margin-top:40px">Lost in the vortex</h1><p>That page isn\'t here. <a href="/">Back to the home page</a>.</p>',
   0,
-  'assets/vortex_logo.jpg',
+  'assets/og-share.jpg',
   active='',
   canonical=None,
 )

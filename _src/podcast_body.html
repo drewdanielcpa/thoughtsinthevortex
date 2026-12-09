@@ -1,195 +1,509 @@
 <style>
-.cv-hero{display:grid;grid-template-columns:108px 1fr;gap:20px;align-items:center;margin:10px 0 18px}
-.cv-art{width:108px;height:108px;border-radius:12px;object-fit:cover;border:2px solid var(--gold-border);box-shadow:var(--shadow-card);background:var(--paper-alt)}
-.cv-eyebrow{display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--gold-text);background:var(--gold-badge-bg);border:1px solid var(--gold-border);padding:2px 9px;border-radius:999px;margin-bottom:6px}
-.cv-hero h1{margin:0 0 6px}
-.cv-hero .lede{margin:0 0 10px}
-.cv-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cv-links a{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--text-accent);text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg-tile)}
-.cv-links a:hover{border-color:var(--gold-border);color:var(--text-title)}
+main.wrap{max-width:1240px}
+body.cv-player-open{padding-bottom:84px}
+@media (max-width:740px){body.cv-player-open{padding-bottom:106px}}
 
-.cv-banner{border:1px solid var(--line-strong);border-left:4px solid var(--gold-top);background:var(--bg-tile);border-radius:10px;padding:13px 16px;margin:0 0 18px;font-size:14px;line-height:1.58;color:var(--text-body)}
-.cv-banner strong{color:var(--text-title)}
+.cv-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.cv-crumb-q{color:var(--gold-text);font-weight:600}
 
-.cv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
-.cv-stat{background:var(--bg-tile);border:1px solid var(--line);border-radius:9px;padding:11px 14px}
-.cv-stat b{display:block;font-family:var(--font-display);font-size:24px;line-height:1.1;color:var(--text-title)}
-.cv-stat span{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+/* Compact Above-the-Fold Hero */
+.cv-hero{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;margin:4px 0 12px}
+.cv-art{width:76px;height:76px;border-radius:11px;object-fit:cover;border:2px solid var(--gold-border);box-shadow:var(--shadow-card);background:var(--paper-alt);display:block}
+.cv-hero-main{min-width:0}
+.cv-hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.cv-eyebrow{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--gold-text);background:var(--gold-badge-bg);border:1px solid var(--gold-border);padding:2px 9px;border-radius:999px;line-height:1.4}
+.cv-provenance{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.cv-hero h1{margin:0 0 4px;font-size:clamp(26px,3.2vw,34px);line-height:1.08}
+.cv-hero-lede{margin:0;font-family:var(--font-serif);font-size:14.5px;line-height:1.5;color:var(--text-body);max-width:68ch}
+.cv-partner-toggle{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg-chip);color:var(--text-accent);font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;vertical-align:baseline}
+.cv-partner-toggle:hover{border-color:var(--gold-border);color:var(--text-title)}
+.cv-partner-detail{display:none;margin:8px 0 0;padding:10px 14px;border-radius:8px;border:1px solid var(--line-strong);border-left:3px solid var(--gold-top);background:var(--bg-tile);font-family:var(--font-ui);font-size:13px;line-height:1.55;color:var(--text-body);max-width:78ch}
+.cv-partner-detail.open{display:block}
+.cv-partner-detail strong{color:var(--text-title)}
+.cv-links{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.cv-links a{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--text-title);text-decoration:none;padding:6px 11px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg-tile);white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
+.cv-links a:hover{border-color:var(--gold-border);background:var(--bg-hover);color:var(--text-title)}
+.cv-links a.cv-link-primary{color:var(--text-accent);border-color:var(--teal2);background:var(--bg-chip)}
+.cv-links a.cv-link-primary:hover{border-color:var(--coral);color:var(--coral)}
+.cv-ext-icon{font-size:11px;opacity:.75}
 
-.cv-panel{background:var(--bg-tile);border:1px solid var(--gold-border);border-top:3px solid var(--gold-top);border-radius:11px;padding:18px;margin-bottom:20px;box-shadow:var(--shadow-card)}
-.cv-search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
-.cv-search-row input[type="search"]{flex:1;min-width:220px;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--bg-input);color:var(--text-title);font-family:var(--font-ui);font-size:15px}
-.cv-search-row input[type="search"]:focus{outline:none;border-color:var(--gold)}
-.cv-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--text-title);font-family:var(--font-ui);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+/* Single-Row Inline Telemetry Ledger */
+.cv-ledger{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper-alt);border:1px solid var(--line-strong);border-radius:9px;padding:8px 14px;margin:0 0 12px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.cv-ledger-items{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cv-ledger-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.cv-ledger-item::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-top);flex-shrink:0}
+.cv-ledger-item strong{color:var(--text-title);font-weight:700}
+.cv-ledger-stream{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.cv-ledger-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* Search & Discovery Workbench */
+.cv-panel{background:var(--bg-tile);border:1px solid var(--gold-border);border-top:3px solid var(--gold-top);border-radius:11px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow-card)}
+.cv-controls-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cv-search-box{position:relative;flex:1 1 260px;min-width:200px;display:flex;align-items:center}
+.cv-search-icon{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+.cv-search-box input[type="search"]{width:100%;padding:9px 30px 9px 34px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--bg-input);color:var(--text-title);font-family:var(--font-ui);font-size:14px;transition:border-color .14s}
+.cv-search-box input[type="search"]:focus{border-color:var(--coral)}
+.cv-search-box input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.cv-input-clear{position:absolute;right:7px;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.cv-input-clear.visible{display:inline-flex}
+.cv-input-clear:hover{background:var(--bg-hover);color:var(--text-title)}
+
+.cv-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--text-title);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .14s,border-color .14s,color .14s}
 .cv-btn:hover{background:var(--bg-hover);border-color:var(--gold-border)}
 .cv-btn-primary{background:var(--coral);border-color:var(--coral);color:#fff}
 .cv-btn-primary:hover{background:var(--coral-hi);border-color:var(--coral-hi);color:#fff}
-.cv-btn-gold{background:var(--gold-fill);border-color:var(--gold-fill);color:#fff}
-.cv-btn-gold:hover,.cv-btn-gold:focus-visible{background:var(--gold);border-color:var(--gold);color:#fff}
+.cv-btn-ghost{background:transparent;border-color:transparent;color:var(--text-accent);padding:6px 8px}
+.cv-btn-ghost:hover{background:var(--bg-hover);border-color:var(--line-strong);color:var(--text-title)}
+.cv-btn-sm{padding:5px 10px;font-size:12.5px;border-radius:7px}
+.cv-btn-active{background:var(--gold-badge-bg);border-color:var(--gold-border);color:var(--gold-text)}
 
-.cv-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.cv-field label{display:block;font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
-.cv-field select{width:100%;padding:8px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg-input);color:var(--text-title);font-family:var(--font-ui);font-size:13.5px}
+.cv-select-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.cv-select-group select{padding:8px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg-input);color:var(--text-title);font-family:var(--font-ui);font-size:13px;font-weight:500;max-width:190px;cursor:pointer}
+.cv-select-group select:focus{border-color:var(--coral)}
+.cv-select-group select.cv-sort-active{border-color:var(--gold-border);background:var(--gold-badge-bg);color:var(--gold-text);font-weight:600}
 
-.cv-topics{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.cv-pill{padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--text-body);font-family:var(--font-ui);font-size:12.5px;font-weight:500;cursor:pointer}
+.cv-view-toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper-alt);padding:2px;gap:2px}
+.cv-view-btn{padding:5px 10px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer}
+.cv-view-btn:hover{color:var(--text-title)}
+.cv-view-btn[aria-pressed="true"]{background:var(--paper);color:var(--text-title);box-shadow:0 1px 3px rgba(10,19,28,.12)}
+
+.cv-mobile-filter-btn{display:none}
+
+/* Topic Pills */
+.cv-topics{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.cv-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--text-body);font-family:var(--font-ui);font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
 .cv-pill:hover{border-color:var(--gold-border);color:var(--text-title)}
-.cv-pill.active{background:var(--gold-fill);border-color:var(--gold-fill);color:#fff;font-weight:600}
+.cv-pill-cnt{font-family:var(--font-mono);font-size:11px;opacity:.75}
+.cv-pill.active{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:600}
+.cv-pill.active .cv-pill-cnt{opacity:.95}
+.cv-pill-more{border-style:dashed;color:var(--text-accent);font-weight:600}
 
-.cv-status{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-ui);font-size:13px;color:var(--muted)}
-.cv-status-note{color:var(--gold-text);font-weight:600}
+/* Status & Continue Listening Subbar */
+.cv-subbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px;min-height:32px}
+.cv-subbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-ui);font-size:13px;color:var(--muted)}
+.cv-status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--gold-badge-bg);border:1px solid var(--gold-border);color:var(--gold-text);font-family:var(--font-mono);font-size:12px;font-weight:600}
+.cv-status-badge:empty{display:none}
+.cv-status-hint{font-family:var(--font-ui);font-size:12.5px;color:var(--muted)}
+.cv-subbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
 
-.cv-list{display:flex;flex-direction:column;gap:14px;padding-bottom:96px}
-.cv-card{background:var(--bg-card);border:1px solid var(--line-strong);border-left:4px solid var(--teal2);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow-card);scroll-margin-top:80px}
-.cv-card.has-hits{border-left-color:var(--gold)}
+.cv-resume-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 8px 4px 6px;border-radius:999px;border:1px solid var(--gold-border);background:var(--bg-tile);color:var(--text-title);font-family:var(--font-ui);font-size:12.5px;box-shadow:0 2px 8px rgba(10,19,28,.06)}
+.cv-resume-chip.hidden{display:none}
+.cv-resume-play{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.cv-resume-dot{width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.cv-resume-play strong{font-weight:700;color:var(--text-title)}
+.cv-resume-time{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.cv-resume-bar{width:46px;height:4px;border-radius:99px;background:var(--line-strong);overflow:hidden;flex-shrink:0}
+.cv-resume-bar i{display:block;height:100%;background:var(--gold-top);border-radius:99px}
+.cv-resume-dismiss{background:none;border:0;padding:2px 5px;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;border-radius:50%}
+.cv-resume-dismiss:hover{background:var(--bg-hover);color:var(--text-title)}
+
+.cv-writeup-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;border:1px solid var(--teal2);background:var(--bg-chip);color:var(--text-accent);font-family:var(--font-ui);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
+.cv-writeup-pill:hover{border-color:var(--coral);color:var(--coral);background:var(--bg-hover)}
+.cv-writeup-tag{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+
+/* Episode Cards */
+.cv-list{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.cv-card{background:var(--bg-card);border:1px solid var(--line-strong);border-left:4px solid var(--teal2);border-radius:11px;padding:15px 18px;box-shadow:var(--shadow-card);scroll-margin-top:84px;transition:border-color .18s,box-shadow .18s}
+.cv-card.has-hits{border-left-color:var(--gold-top)}
+.cv-card.is-playing{border-color:var(--coral);border-left:4px solid var(--coral);box-shadow:0 10px 28px rgba(201,78,53,.14)}
+
 .cv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.cv-num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--gold-text);background:var(--gold-badge-bg);border:1px solid var(--gold-border);padding:2px 8px;border-radius:5px;white-space:nowrap}
-.cv-title{margin:0 0 4px;font-family:var(--font-display);font-size:22px;line-height:1.18;color:var(--text-title)}
-.cv-meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.cv-head-left{min-width:0;flex:1}
+.cv-head-badges{display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.cv-num{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--gold-text);background:var(--gold-badge-bg);border:1px solid var(--gold-border);padding:2px 9px;border-radius:6px;white-space:nowrap}
+.cv-hit-badge{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--gold-text);background:var(--gold-bg);border:1px solid var(--gold-border);padding:2px 9px;border-radius:6px;white-space:nowrap}
+.cv-now-badge{display:none;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--coral);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.cv-card.is-playing .cv-now-badge{display:inline-flex}
+.cv-eq-bars{display:inline-flex;align-items:flex-end;gap:1.5px;height:10px}
+.cv-eq-bars i{display:block;width:2px;background:#fff;border-radius:1px;height:60%}
+.cv-eq-bars i:nth-child(2){height:100%}
+.cv-eq-bars i:nth-child(3){height:40%}
 
-.cv-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
-.cv-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-ui);font-size:12px;padding:2px 8px;border-radius:5px;border:1px solid var(--line-strong);background:var(--bg-chip);color:var(--text-body)}
-.cv-pct{font-family:var(--font-mono);font-size:11px;font-weight:700;padding:0 5px;border-radius:999px;background:var(--paper-alt);color:var(--text-title)}
-.cv-chip-guest{border-color:var(--teal2);color:var(--text-accent);font-weight:600;cursor:pointer}
-.cv-chip-guest:hover{border-color:var(--gold-border)}
-.cv-chip-suspect{border-color:var(--coral);background:var(--stamp-bg);color:var(--stamp-text);font-weight:600}
-.cv-chip-suspect.deep-dive{border-width:1.5px;box-shadow:inset 0 0 0 1px rgba(201,78,53,.18)}
-.cv-chip-suspect .cv-pct{background:rgba(201,78,53,.18);color:var(--stamp-text)}
-.cv-chip-suspect a{color:inherit;text-decoration:none;border-left:1px solid rgba(201,78,53,.35);padding-left:5px}
+.cv-title{margin:0 0 3px;font-family:var(--font-display);font-size:21px;line-height:1.18;color:var(--text-title)}
+.cv-byline{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.cv-guest-btn{background:none;border:0;padding:0;font-family:var(--font-ui);font-size:12.5px;font-weight:700;color:var(--text-accent);cursor:pointer;text-decoration:none}
+.cv-guest-btn:hover{color:var(--coral);text-decoration:underline}
+
+/* Card Progress Strip (for active / partially listened episodes) */
+.cv-card-prog{display:none;align-items:center;gap:10px;margin:8px 0 4px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.cv-card-prog.visible{display:flex}
+.cv-card-prog-track{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden;min-width:60px}
+.cv-card-prog-fill{height:100%;background:var(--coral);border-radius:99px;width:0;transition:width .25s linear}
+.cv-card-prog-ch{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48%;color:var(--text-body)}
+
+/* Chips & Primary Write-up Row */
+.cv-meta-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin:9px 0 8px}
+.cv-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1 1 260px;min-width:0}
+.cv-chip-sep{width:1px;height:16px;background:var(--line-strong);margin:0 2px;flex-shrink:0}
+.cv-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-ui);font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg-chip);color:var(--muted)}
+.cv-pct{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-title);opacity:.85}
+.cv-chip-suspect{border-color:var(--stamp-border);background:var(--stamp-bg);color:var(--stamp-text);font-weight:600}
+.cv-chip-suspect.deep-dive{border-color:var(--coral);box-shadow:inset 0 0 0 1px rgba(201,78,53,.15)}
+.cv-chip-suspect .cv-pct{color:var(--stamp-text);opacity:1}
+.cv-chip-suspect a{color:var(--stamp-text);text-decoration:none;border-left:1px solid var(--stamp-border);padding-left:6px;font-family:var(--font-mono);font-size:11px;font-weight:600}
 .cv-chip-suspect a:hover{text-decoration:underline}
 .cv-chip-sbtn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
 .cv-chip-sbtn:hover{text-decoration:underline}
 .cv-chip-tbtn{cursor:pointer}
 .cv-chip-tbtn:hover{border-color:var(--gold-border);color:var(--text-title)}
+.cv-chip-extra{display:none}
+.cv-chips.expanded .cv-chip-extra{display:inline-flex}
+.cv-chip-more{cursor:pointer;border-style:dashed;border-color:var(--line-strong);background:var(--paper);color:var(--text-accent);font-weight:600}
+.cv-chip-more:hover{border-color:var(--gold-border);color:var(--text-title)}
 
-.cv-summary{margin:6px 0 12px;font-family:var(--font-serif);font-size:15px;line-height:1.58;color:var(--text-body)}
-.cv-moments{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.cv-mbtn{font-family:var(--font-ui);font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--text-body);cursor:pointer;text-align:left}
-.cv-mbtn b{font-family:var(--font-mono);color:var(--gold-text);margin-right:4px}
-.cv-mbtn:hover{border-color:var(--gold-border);color:var(--text-title)}
+.cv-summary{margin:4px 0 10px;font-family:var(--font-serif);font-size:14.5px;line-height:1.58;color:var(--text-body);max-width:78ch}
 
-.cv-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Chapter Moments Row */
+.cv-moments{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 11px}
+.cv-mbtn{display:inline-flex;align-items:baseline;gap:5px;font-family:var(--font-ui);font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--paper-alt);color:var(--text-body);cursor:pointer;text-align:left;max-width:100%}
+.cv-mbtn b{font-family:var(--font-mono);font-size:11.5px;color:var(--gold-text);flex-shrink:0}
+.cv-mbtn:hover{border-color:var(--gold-border);color:var(--text-title);background:var(--bg-hover)}
+.cv-mbtn-extra{display:none}
+.cv-moments.expanded .cv-mbtn-extra{display:inline-flex}
+.cv-moments-more{font-family:var(--font-ui);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px dashed var(--line-strong);background:var(--paper);color:var(--text-accent);cursor:pointer}
+.cv-moments-more:hover{border-color:var(--gold-border);color:var(--text-title)}
+.cv-moments-mob-only{display:none}
 
-.cv-hits{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-strong);display:flex;flex-direction:column;gap:7px}
+/* Card Action Row */
+.cv-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.cv-actions-left{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.cv-podbean-link{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--text-accent);text-decoration:none;white-space:nowrap;padding:4px 6px;border-radius:6px}
+.cv-podbean-link:hover{color:var(--coral);background:var(--bg-hover)}
+
+/* Compact View Mode */
+.cv-list.is-compact .cv-card{padding:11px 15px}
+.cv-list.is-compact .cv-title{font-size:18px}
+.cv-list.is-compact .cv-summary,
+.cv-list.is-compact .cv-moments{display:none}
+.cv-list.is-compact .cv-meta-row{margin:6px 0 8px}
+
+/* Search Hits Panel Inside Cards */
+.cv-hits{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-strong);display:flex;flex-direction:column;gap:6px}
+.cv-hit-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .cv-hit-hd{font-family:var(--font-mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold-text)}
-.cv-hit{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:baseline;padding:8px 10px;border-radius:7px;background:var(--paper-alt);border:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.5}
+.cv-hit-sub{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cv-hit{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;padding:8px 10px;border-radius:8px;background:var(--paper-alt);border:1px solid var(--line);cursor:pointer;font-family:var(--font-serif);font-size:14px;line-height:1.52;color:var(--text-body);transition:border-color .14s,background .14s}
 .cv-hit:hover{border-color:var(--gold-border);background:var(--bg-hover)}
-.cv-hit mark{background:var(--gold-bg);color:var(--text-title);font-weight:600;padding:0 2px;border-radius:2px}
-.cv-ts{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--gold-text);background:var(--paper);border:1px solid var(--gold-border);padding:2px 6px;border-radius:5px;text-align:center;cursor:pointer}
-.cv-ts:hover{background:var(--gold-fill);color:#fff}
-.cv-spk{font-weight:700;color:var(--text-title);margin-right:5px}
+.cv-hit mark{background:var(--gold-bg);color:var(--text-title);font-weight:600;padding:0 3px;border-radius:3px;border-bottom:1px solid var(--gold-border)}
+.cv-hit-jump{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;padding-left:6px}
+.cv-hit:hover .cv-hit-jump{color:var(--gold-text)}
+.cv-ts{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--gold-text);background:var(--paper);border:1px solid var(--gold-border);padding:2px 7px;border-radius:5px;text-align:center;cursor:pointer;white-space:nowrap}
+.cv-ts:hover{background:var(--gold-fill);color:#fff;border-color:var(--gold-fill)}
+.cv-spk{font-family:var(--font-ui);font-weight:700;font-size:13.5px;color:var(--text-title);margin-right:5px}
+.cv-hits-more{align-self:flex-start;margin-top:2px;font-family:var(--font-ui);font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:7px;border:1px solid var(--gold-border);background:var(--gold-badge-bg);color:var(--gold-text);cursor:pointer}
+.cv-hits-more:hover{background:var(--gold-fill);color:#fff}
 
-.cv-drawer{margin-top:14px;padding-top:10px;border-top:1px solid var(--line-strong);max-height:460px;overflow-y:auto;display:none;flex-direction:column;gap:6px;scroll-behavior:smooth}
-.cv-drawer.open{display:flex}
-.cv-drawer-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 8px;margin-bottom:4px;border-radius:7px;background:var(--paper-alt);border:1px solid var(--line);font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
-.cv-drawer-bar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-title);font-weight:600}
-.cv-utt{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:start;font-size:14px;line-height:1.54;padding:6px 8px;border-radius:6px;border-left:3px solid transparent;transition:background .25s ease,border-color .25s ease}
-.cv-utt.utt-active{background:var(--gold-bg);border-left-color:var(--gold)}
-.cv-sync-btn{opacity:0;padding:2px 6px;border-radius:5px;border:1px solid var(--line-strong);background:var(--paper);color:var(--muted);font-family:var(--font-mono);font-size:11px;cursor:pointer;white-space:nowrap;transition:opacity .15s}
-.cv-utt:hover .cv-sync-btn,.cv-utt.utt-active .cv-sync-btn,.cv-sync-btn:focus-visible{opacity:1}
-.cv-sync-btn:hover{border-color:var(--gold-border);color:var(--gold-text)}
+/* Tabbed Episode Drawer (Transcript | Show Notes | Chapters) */
+.cv-drawer{display:none;margin-top:13px;border:1px solid var(--line-strong);border-radius:10px;background:var(--paper);overflow:hidden}
+.cv-drawer.open{display:block}
+.cv-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--paper-alt);border-bottom:1px solid var(--line-strong)}
+.cv-drawer-tabs{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cv-tab{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer}
+.cv-tab:hover{color:var(--text-title)}
+.cv-tab[aria-selected="true"]{color:var(--text-title);border-bottom-color:var(--coral);background:var(--paper)}
+.cv-tab-cnt{font-family:var(--font-mono);font-size:11px;padding:1px 6px;border-radius:999px;background:var(--bg-chip);color:var(--muted)}
+.cv-drawer-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cv-drawer-tools.hidden{display:none}
+.cv-find-wrap{position:relative;display:inline-flex;align-items:center}
+.cv-find-input{width:175px;padding:5px 28px 5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg-input);color:var(--text-title);font-family:var(--font-ui);font-size:12.5px}
+.cv-find-input:focus{border-color:var(--coral)}
+.cv-find-count{position:absolute;right:7px;font-family:var(--font-mono);font-size:10.5px;color:var(--gold-text);pointer-events:none}
+.cv-tool-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--paper);color:var(--text-body);font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cv-tool-btn:hover{border-color:var(--gold-border);color:var(--text-title)}
+.cv-tool-btn[aria-pressed="true"]{background:var(--stamp-bg);border-color:var(--coral);color:var(--stamp-text)}
+.cv-tool-sync{background:var(--gold-badge-bg);border-color:var(--gold-border);color:var(--gold-text);font-family:var(--font-mono);font-size:11.5px}
+.cv-tool-sync.hidden{display:none}
 
-.cv-player{position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--paper);border-top:2px solid var(--gold-border);box-shadow:0 -8px 26px rgba(10,19,28,.18);padding:10px 18px}
+.cv-drawer-body{position:relative;max-height:470px;overflow-y:auto;padding:10px 12px;scroll-behavior:smooth}
+.cv-drawer-sync-tip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;margin-bottom:8px;border-radius:7px;background:var(--bg-chip);border:1px solid var(--line);font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.cv-drawer-sync-tip strong{color:var(--text-title)}
+
+/* Grouped Speaker Paragraphs in Transcript */
+.cv-turn{display:grid;grid-template-columns:68px 1fr;gap:10px;align-items:start;padding:9px 10px;margin-bottom:5px;border-radius:8px;border:1px solid transparent;border-left:3px solid transparent;transition:background .2s ease,border-color .2s ease}
+.cv-turn:hover{background:var(--bg-hover)}
+.cv-turn.utt-active{background:var(--gold-bg);border-color:var(--gold-border);border-left-color:var(--coral)}
+.cv-turn.utt-active .cv-turn-ts{background:var(--coral);border-color:var(--coral);color:#fff}
+.cv-turn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.cv-turn-spk{font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--text-title)}
+.cv-turn-meta{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-left:6px;font-weight:400}
+.cv-turn-actions{display:inline-flex;align-items:center;gap:5px;opacity:0;transition:opacity .14s}
+.cv-turn:hover .cv-turn-actions,
+.cv-turn.utt-active .cv-turn-actions,
+.cv-turn:focus-within .cv-turn-actions{opacity:1}
+.cv-turn-act{padding:2px 7px;border-radius:5px;border:1px solid var(--line-strong);background:var(--paper);color:var(--muted);font-family:var(--font-mono);font-size:10.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cv-turn-act:hover{border-color:var(--gold-border);color:var(--gold-text)}
+.cv-turn-text{font-family:var(--font-serif);font-size:14.5px;line-height:1.62;color:var(--text-body);max-width:74ch}
+.cv-seg{border-radius:3px;transition:background .18s}
+.cv-seg.seg-active{background:rgba(201,78,53,.14);color:var(--text-title)}
+.cv-seg mark{background:var(--gold-bg);color:var(--text-title);font-weight:600;padding:0 2px;border-radius:2px;outline:1px solid var(--gold-border)}
+.cv-inline-ts{display:inline-block;margin:0 4px 0 3px;padding:0 4px;border-radius:4px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--gold-text);font-family:var(--font-mono);font-size:10.5px;font-weight:600;cursor:pointer;vertical-align:1px}
+.cv-inline-ts:hover{background:var(--gold-fill);color:#fff;border-color:var(--gold-fill)}
+
+/* Show Notes & Chapters Panes */
+.cv-notes-body{font-family:var(--font-serif);font-size:14.5px;line-height:1.65;color:var(--text-body);max-width:74ch;padding:4px 2px}
+.cv-notes-body p{margin:0 0 10px}
+.cv-notes-body a{color:var(--text-accent);word-break:break-word}
+.cv-notes-divider{margin:14px 0 10px;padding-top:10px;border-top:1px dashed var(--line-strong);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cv-chapters-list{display:flex;flex-direction:column;gap:6px}
+.cv-ch-row{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--paper-alt);color:var(--text-body);font-family:var(--font-ui);font-size:13.5px;cursor:pointer}
+.cv-ch-row:hover{border-color:var(--gold-border);background:var(--bg-hover);color:var(--text-title)}
+.cv-ch-num{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-right:6px}
+
+/* Pagination Bar */
+.cv-pager{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 0 28px}
+.cv-pager-info{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+/* Custom B2-Themed Bottom Audio Player */
+.cv-player{position:fixed;bottom:0;left:0;right:0;z-index:95;background:var(--paper);border-top:2px solid var(--gold-border);box-shadow:0 -8px 28px rgba(10,19,28,.2);padding:8px 16px}
 .cv-player.hidden{display:none}
-.cv-player-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cv-player-meta{flex:1;min-width:180px}
-.cv-player-kicker{display:block;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--gold-text)}
-#cv-player-title{font-family:var(--font-ui);font-weight:700;font-size:13.5px;color:var(--text-title)}
-#cv-audio{flex:1.4;min-width:220px;height:36px}
-.cv-pctrl-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
-.cv-pctrl{font-family:var(--font-mono);font-size:11.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--text-title);cursor:pointer;font-weight:600}
-.cv-pctrl:hover{border-color:var(--gold-border)}
+.cv-player-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(180px,260px) auto minmax(220px,1fr) auto;gap:14px;align-items:center}
+
+.cv-p-id{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.cv-p-id:hover .cv-p-title{color:var(--coral)}
+.cv-p-art{width:40px;height:40px;border-radius:7px;object-fit:cover;border:1.5px solid var(--gold-border);flex-shrink:0}
+.cv-p-meta{min-width:0;flex:1}
+.cv-p-kicker{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-p-kdot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.cv-p-title{font-family:var(--font-ui);font-weight:700;font-size:13px;color:var(--text-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+
+.cv-p-transport{display:inline-flex;align-items:center;gap:7px}
+.cv-p-skip{height:30px;padding:0 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--text-title);font-family:var(--font-mono);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cv-p-skip:hover{border-color:var(--gold-border);background:var(--bg-hover)}
+.cv-p-play{width:38px;height:38px;border-radius:50%;border:0;background:var(--coral);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(201,78,53,.32);flex-shrink:0}
+.cv-p-play:hover{background:var(--coral-hi)}
+.cv-p-play svg{width:16px;height:16px;fill:currentColor}
+
+.cv-p-scrub-col{min-width:0;display:flex;flex-direction:column;gap:4px}
+.cv-p-ch-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--font-ui);font-size:11.5px;color:var(--muted)}
+.cv-p-ch-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-body);font-weight:500}
+.cv-p-ch-cnt{font-family:var(--font-mono);font-size:10.5px;white-space:nowrap;flex-shrink:0}
+.cv-p-track-row{display:flex;align-items:center;gap:9px}
+.cv-p-time{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--text-title);white-space:nowrap;min-width:42px}
+.cv-p-time-dur{color:var(--muted);text-align:right}
+.cv-p-scrub{position:relative;flex:1;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.cv-p-rail{position:relative;width:100%;height:5px;border-radius:99px;background:var(--line-strong)}
+.cv-p-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--coral);pointer-events:none}
+.cv-p-ticks{position:absolute;inset:0;pointer-events:none}
+.cv-p-tick{position:absolute;top:-3px;width:2px;height:11px;border-radius:1px;background:var(--gold-top);transform:translateX(-50%);opacity:.9}
+.cv-p-thumb{position:absolute;top:50%;left:0;width:13px;height:13px;border-radius:50%;background:var(--coral);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none}
+
+.cv-p-utils{display:inline-flex;align-items:center;gap:6px}
+.cv-pctrl{font-family:var(--font-mono);font-size:11.5px;padding:6px 9px;border-radius:7px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--text-title);cursor:pointer;font-weight:600;white-space:nowrap}
+.cv-pctrl:hover{border-color:var(--gold-border);background:var(--bg-hover)}
 .cv-pctrl-sync{background:var(--gold-badge-bg);border-color:var(--gold-border);color:var(--gold-text)}
 .cv-pctrl-sync.hidden{display:none}
+.cv-p-close{width:30px;height:30px;border-radius:7px;border:1px solid var(--line-strong);background:var(--paper-alt);color:var(--muted);font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.cv-p-close:hover{border-color:var(--coral);color:var(--coral)}
+.cv-p-close-mob{display:none}
+.cv-p-time-sep{display:none}
 
-@media (max-width:780px){
-  .cv-stats{grid-template-columns:repeat(2,1fr)}
-  .cv-filters{grid-template-columns:1fr}
+@media (max-width:960px){
+  .cv-hero{grid-template-columns:72px 1fr;gap:12px}
+  .cv-links{grid-column:1/-1;justify-content:flex-start}
+  .cv-player-in{grid-template-columns:minmax(140px,200px) auto minmax(160px,1fr) auto;gap:10px}
 }
+
+@media (max-width:740px){
+  .cv-ledger{display:none}
+  .cv-select-group{display:none;width:100%;padding-top:8px;border-top:1px solid var(--line)}
+  .cv-select-group.open{display:grid;grid-template-columns:1fr;gap:7px}
+  .cv-select-group select{max-width:none;width:100%}
+  .cv-view-toggle{display:none}
+  .cv-mobile-filter-btn{display:inline-flex}
+  .cv-topics{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cv-topics::-webkit-scrollbar{display:none}
+  .cv-pill-more{display:none}
+
+  /* Slim 2-Row Mobile Player (~86px) */
+  .cv-player{padding:7px 12px 9px}
+  .cv-player-in{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+  .cv-p-id{flex:1 1 150px;min-width:0;gap:8px;order:1}
+  .cv-p-art{width:34px;height:34px}
+  .cv-p-transport{order:2;gap:5px;flex-shrink:0}
+  .cv-p-skip{height:28px;padding:0 7px;font-size:11px}
+  .cv-p-play{width:34px;height:34px}
+  .cv-p-close-mob{display:inline-flex;order:3;width:28px;height:28px;flex-shrink:0}
+  .cv-p-scrub-col{order:4;flex:1 1 calc(100% - 180px);min-width:160px}
+  .cv-p-ch-row{display:none}
+  .cv-p-track-row{gap:7px}
+  .cv-p-time{font-size:11px;min-width:auto}
+  .cv-p-utils{order:5;flex:0 0 auto;gap:5px}
+  .cv-p-close-desk{display:none}
+  .cv-p-share-txt{display:none}
+  .cv-pctrl{padding:4px 7px;font-size:11px}
+}
+
 @media (max-width:600px){
-  .cv-hero{grid-template-columns:72px 1fr;gap:14px}
-  .cv-art{width:72px;height:72px}
-  .cv-hit,.cv-utt{grid-template-columns:62px 1fr;gap:8px}
-  .cv-card{padding:14px}
+  .cv-hero{grid-template-columns:60px 1fr;gap:8px 12px;align-items:center;margin:2px 0 10px}
+  .cv-art{width:60px;height:60px;border-radius:9px}
+  .cv-hero-main{display:contents}
+  .cv-hero-headblock{min-width:0}
+  .cv-provenance{display:none}
+  .cv-eyebrow{font-size:10px;padding:1px 7px;margin-bottom:3px}
+  .cv-hero h1{font-size:23px;margin:0}
+  .cv-hero-lede{grid-column:1/-1;font-size:13.5px;line-height:1.45}
+  .cv-partner-detail{grid-column:1/-1}
+  .cv-links{grid-column:1/-1;gap:6px}
+  .cv-links a{padding:5px 9px;font-size:12px}
+  .cv-panel{padding:10px}
+  .cv-card{padding:13px}
+  .cv-title{font-size:19px}
+  .cv-hit{grid-template-columns:62px 1fr;gap:8px}
+  .cv-hit-jump{display:none}
+  .cv-turn{grid-template-columns:1fr;gap:5px}
+  .cv-turn-actions{opacity:1}
+  .cv-find-input{width:130px}
+  .cv-mbtn:nth-child(n+2):not(.cv-mbtn-extra){display:none}
+  .cv-moments.expanded .cv-mbtn{display:inline-flex}
+  .cv-moments-mob-only{display:inline-flex}
+}
+
+@media (max-width:540px){
+  .cv-head{flex-direction:column;gap:6px}
+  .cv-head-badges{order:-1;justify-content:flex-start}
+  .cv-writeup-pill{white-space:normal;max-width:100%}
 }
 </style>
 
-<div class="crumb"><a href="../">Home</a> › The Cooper Vortex Podcast Archive</div>
+<div class="crumb cv-crumb">
+  <a href="../">Home</a> › <span>The Cooper Vortex Podcast Archive</span>
+  <span id="cv-crumb-q" class="cv-crumb-q"></span>
+</div>
 
 <section class="cv-hero">
-  <img class="cv-art" id="cv-artwork" src="https://pbcdn1.podbean.com/imglogo/image-logo/3673162/The_Cooper_Vortex.jpg" alt="The Cooper Vortex podcast artwork" width="108" height="108">
-  <div>
-    <span class="cv-eyebrow">Official Partner Archive · Hosted by Darren Schaefer</span>
-    <h1>The Cooper Vortex Archive</h1>
-    <p class="lede">Searchable catalog and speaker-labeled transcripts for every episode of Darren Schaefer's <strong>The Cooper Vortex</strong> podcast, with suspect coverage percentages, FBI Subfile links, and click-to-jump audio playback.</p>
-    <div class="cv-links">
-      <a href="https://thecoopervortex.podbean.com/" target="_blank" rel="noopener">Listen on Podbean</a>
-      <a href="https://feed.podbean.com/thecoopervortex/feed.xml" target="_blank" rel="noopener">Podbean RSS Feed</a>
-      <a href="../subfiles/">FBI Subfiles Explorer</a>
+  <img class="cv-art" id="cv-artwork" src="https://pbcdn1.podbean.com/imglogo/image-logo/3673162/The_Cooper_Vortex.jpg" alt="The Cooper Vortex podcast artwork" width="76" height="76">
+  <div class="cv-hero-main">
+    <div class="cv-hero-headblock">
+      <div class="cv-hero-top">
+        <span class="cv-eyebrow">Official Partner Archive · Hosted by Darren Schaefer</span>
+        <span class="cv-provenance">Separate from Primary FBI Vault Records</span>
+      </div>
+      <h1>The Cooper Vortex Archive</h1>
     </div>
+    <p class="cv-hero-lede" id="cv-hero-lede">Searchable catalog and speaker-labeled transcripts for every episode. Audio streams directly from Podbean so Darren keeps <strong>100% of listener stats</strong>.<button type="button" class="cv-partner-toggle" id="cv-partner-btn" aria-expanded="false" aria-controls="cv-partner-detail">Partner Info ▾</button></p>
+    <div class="cv-partner-detail" id="cv-partner-detail">
+      <strong>Partner Archive — Direct Podbean Streaming.</strong> Created with host Darren Schaefer's permission. Every audio play streams directly from Podbean's servers so Darren keeps 100% of his listener stats. Podcast interviews represent guests' personal research and theories and are kept separate from primary FBI Vault records.
+    </div>
+  </div>
+  <div class="cv-links">
+    <a id="cv-link-podbean" href="https://thecoopervortex.podbean.com/" target="_blank" rel="noopener">Listen on Podbean <span class="cv-ext-icon" aria-hidden="true">↗</span></a>
+    <a id="cv-link-rss" href="https://feed.podbean.com/thecoopervortex/feed.xml" target="_blank" rel="noopener">RSS Feed <span class="cv-ext-icon" aria-hidden="true">↗</span></a>
+    <a class="cv-link-primary" href="../subfiles/">FBI Subfiles <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<div class="cv-banner">
-  <strong>Partner Archive — Direct Podbean Streaming.</strong> Created with host Darren Schaefer's permission. Every audio play streams directly from Podbean's servers so Darren keeps 100% of his listener stats. Podcast interviews represent guests' personal research and theories and are kept separate from primary FBI Vault records.
-</div>
-
-<div class="cv-stats" aria-label="Podcast archive statistics">
-  <div class="cv-stat"><b id="cv-st-eps">—</b><span>Episodes (E1–E105)</span></div>
-  <div class="cv-stat"><b id="cv-st-hrs">—</b><span>Hours of Audio</span></div>
-  <div class="cv-stat"><b id="cv-st-tr">—</b><span>Transcribed</span></div>
-  <div class="cv-stat"><b id="cv-st-words">—</b><span>Indexed Words</span></div>
+<div class="cv-ledger" aria-label="Podcast archive statistics">
+  <div class="cv-ledger-items">
+    <span class="cv-ledger-item"><strong id="cv-st-eps">—</strong> <span id="cv-st-range">Episodes</span></span>
+    <span class="cv-ledger-item"><strong id="cv-st-hrs">—</strong> hrs Audio</span>
+    <span class="cv-ledger-item"><strong id="cv-st-tr">—</strong> Transcribed</span>
+    <span class="cv-ledger-item"><strong id="cv-st-words">—</strong> Indexed Words</span>
+    <span class="cv-ledger-item"><strong id="cv-st-subs">—</strong> FBI Subfile Links</span>
+  </div>
+  <span class="cv-ledger-stream"><span class="cv-ledger-dot" aria-hidden="true"></span>Direct Podbean Streaming</span>
 </div>
 
 <section class="cv-panel" aria-label="Search and filters">
-  <div class="cv-search-row">
-    <input type="search" id="cv-q" placeholder='Search spoken transcripts, guests, or suspects (use quotes for exact phrases like "Tena Bar")…' autocomplete="off" aria-label="Search podcast transcripts and episodes">
-    <button type="button" class="cv-btn cv-btn-gold" id="cv-search-btn">Search Archive</button>
+  <div class="cv-controls-row">
+    <div class="cv-search-box">
+      <svg class="cv-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18" stroke-linecap="round"/></svg>
+      <input type="search" id="cv-q" placeholder='Search spoken words, guests, or suspects (use quotes like "Tena Bar")…' autocomplete="off" aria-label="Search podcast transcripts and episodes">
+      <button type="button" class="cv-input-clear" id="cv-input-clear" aria-label="Clear search text" title="Clear search">×</button>
+    </div>
+    <button type="button" class="cv-btn cv-btn-primary" id="cv-search-btn">Search Archive</button>
     <button type="button" class="cv-btn" id="cv-clear-btn">Reset</button>
-  </div>
+    <button type="button" class="cv-btn cv-mobile-filter-btn" id="cv-mob-filters" aria-expanded="false" aria-controls="cv-select-group">Filters ▾</button>
 
-  <div class="cv-filters">
-    <div class="cv-field">
-      <label for="cv-guest">Guest</label>
-      <select id="cv-guest"><option value="">All Guests</option></select>
-    </div>
-    <div class="cv-field">
-      <label for="cv-suspect">Suspect Discussed (Auto-Pulls Mentions)</label>
-      <select id="cv-suspect"><option value="">All Suspects</option></select>
-    </div>
-    <div class="cv-field">
-      <label for="cv-sort">Sort Order</label>
-      <select id="cv-sort">
-        <option value="newest">Newest First (E105 → E1)</option>
-        <option value="oldest">Oldest First (E1 → E105)</option>
-        <option value="longest">Longest Episodes First</option>
+    <div class="cv-select-group" id="cv-select-group">
+      <select id="cv-guest" aria-label="Filter by guest"><option value="">All Guests</option></select>
+      <select id="cv-suspect" aria-label="Filter by suspect discussed"><option value="">All Suspects</option></select>
+      <select id="cv-sort" aria-label="Sort episodes">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="longest">Longest First</option>
+        <option value="relevance">Most Relevant (Hits)</option>
       </select>
+    </div>
+
+    <div class="cv-view-toggle" role="group" aria-label="Card display density">
+      <button type="button" class="cv-view-btn" id="cv-view-detailed" aria-pressed="true">Detailed</button>
+      <button type="button" class="cv-view-btn" id="cv-view-compact" aria-pressed="false">Compact</button>
     </div>
   </div>
 
   <div id="cv-topics" class="cv-topics" role="group" aria-label="Filter by topic"></div>
-
-  <div class="cv-status">
-    <span id="cv-count">Loading catalog…</span>
-    <span id="cv-status-note" class="cv-status-note"></span>
-  </div>
 </section>
 
+<div class="cv-subbar">
+  <div class="cv-subbar-left">
+    <span id="cv-status-badge" class="cv-status-badge"></span>
+    <span id="cv-count">Loading catalog…</span>
+    <span id="cv-status-hint" class="cv-status-hint"></span>
+  </div>
+  <div class="cv-subbar-right">
+    <span id="cv-query-writeup"></span>
+    <div id="cv-resume-chip" class="cv-resume-chip hidden">
+      <button type="button" class="cv-resume-play" id="cv-resume-btn">
+        <span class="cv-resume-dot" aria-hidden="true">▶</span>
+        <span id="cv-resume-label">Continue Listening</span>
+        <span class="cv-resume-time" id="cv-resume-time"></span>
+        <span class="cv-resume-bar" aria-hidden="true"><i id="cv-resume-fill"></i></span>
+      </button>
+      <button type="button" class="cv-resume-dismiss" id="cv-resume-dismiss" aria-label="Dismiss resume prompt" title="Dismiss">×</button>
+    </div>
+  </div>
+</div>
+
 <section id="cv-list" class="cv-list" aria-live="polite"></section>
+<div id="cv-pager" class="cv-pager"></div>
+
+<audio id="cv-audio" preload="metadata" style="display:none"></audio>
 
 <div id="cv-player" class="cv-player hidden" role="region" aria-label="Podcast audio player">
   <div class="cv-player-in">
-    <div class="cv-player-meta">
-      <span class="cv-player-kicker" id="cv-player-kicker">Streaming direct from Podbean</span>
-      <div id="cv-player-title">Select an episode</div>
+    <button type="button" class="cv-p-id" id="cv-player-jump" title="Scroll to current episode card">
+      <img class="cv-p-art" id="cv-player-art" src="https://pbcdn1.podbean.com/imglogo/image-logo/3673162/The_Cooper_Vortex.jpg" alt="" width="40" height="40">
+      <div class="cv-p-meta">
+        <span class="cv-p-kicker"><span class="cv-p-kdot" aria-hidden="true"></span><span id="cv-player-kicker">Direct Podbean Stream</span></span>
+        <div class="cv-p-title" id="cv-player-title">Select an episode</div>
+      </div>
+    </button>
+
+    <div class="cv-p-transport">
+      <button type="button" class="cv-p-skip" id="cv-back15" title="Back 15 seconds (Left Arrow)" aria-label="Rewind 15 seconds">-15s</button>
+      <button type="button" class="cv-p-play" id="cv-play-toggle" title="Play or pause (Space)" aria-label="Play">
+        <svg id="cv-play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5L13.5 8 4 13.5z"/></svg>
+      </button>
+      <button type="button" class="cv-p-skip" id="cv-fwd30" title="Forward 30 seconds (Right Arrow)" aria-label="Forward 30 seconds">+30s</button>
     </div>
-    <audio id="cv-audio" controls preload="metadata"></audio>
-    <div class="cv-pctrl-group">
-      <button type="button" class="cv-pctrl" id="cv-back15" title="Back 15 seconds">-15s</button>
-      <button type="button" class="cv-pctrl" id="cv-fwd15" title="Forward 15 seconds">+15s</button>
-      <button type="button" class="cv-pctrl" id="cv-speed" title="Playback speed">1x</button>
-      <button type="button" class="cv-pctrl" id="cv-share" title="Copy link to current timestamp">Share</button>
-      <button type="button" class="cv-pctrl cv-pctrl-sync hidden" id="cv-sync-reset" title="Click to reset VBR transcript sync offset">Sync 0s ×</button>
+
+    <button type="button" class="cv-p-close cv-p-close-mob" id="cv-close-mob" title="Close player" aria-label="Close audio player">×</button>
+
+    <div class="cv-p-scrub-col">
+      <div class="cv-p-ch-row">
+        <span class="cv-p-ch-label" id="cv-player-ch">Direct Podbean Stream</span>
+        <span class="cv-p-ch-cnt" id="cv-player-ch-cnt"></span>
+      </div>
+      <div class="cv-p-track-row">
+        <span class="cv-p-time" id="cv-time-cur">0:00</span>
+        <div class="cv-p-scrub" id="cv-scrub" role="slider" tabindex="0" aria-label="Audio playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+          <div class="cv-p-rail">
+            <div class="cv-p-fill" id="cv-scrub-fill"></div>
+            <div class="cv-p-ticks" id="cv-scrub-ticks"></div>
+            <div class="cv-p-thumb" id="cv-scrub-thumb"></div>
+          </div>
+        </div>
+        <span class="cv-p-time cv-p-time-dur" id="cv-time-dur">0:00</span>
+      </div>
+    </div>
+
+    <div class="cv-p-utils">
+      <button type="button" class="cv-pctrl cv-pctrl-sync hidden" id="cv-sync-reset" title="Reset manual VBR transcript sync offset">Sync 0s ×</button>
+      <button type="button" class="cv-pctrl" id="cv-speed" title="Change playback speed">1x</button>
+      <button type="button" class="cv-pctrl" id="cv-share" title="Copy shareable link to current timestamp">
+        <span aria-hidden="true">🔗</span><span class="cv-p-share-txt"> Share Time</span>
+      </button>
+      <button type="button" class="cv-p-close cv-p-close-desk" id="cv-close-desk" title="Close player" aria-label="Close audio player">×</button>
     </div>
   </div>
 </div>
@@ -198,25 +512,253 @@
 (function(){
   "use strict";
   const CATALOG_URL = "episodes.json";
-  const SEEK_CUSHION_SECONDS = 1;
+  const SEEK_CUSHION_SECONDS = 0.4;
+  const PAGE_SIZE = 25;
+  const PROGRESS_KEY = "tv_cv_progress_v1";
+  const VIEW_KEY = "tv_cv_view_v1";
   const STOPWORDS = new Set(["a","an","and","are","as","at","be","been","but","by","can","did","do","for","from","get","got","had","has","have","he","her","here","him","his","how","i","if","in","into","is","it","its","just","know","like","me","my","no","not","now","of","oh","ok","okay","on","one","or","out","really","right","said","say","she","so","some","that","the","their","them","then","there","these","they","think","this","to","uh","um","up","us","very","was","we","well","were","what","when","where","which","who","will","with","would","yeah","yes","you","your"]);
+  const SPEEDS = [0.8, 1, 1.25, 1.5, 2];
 
+  // Verified Primary FBI Write-ups from _src/site.json
+  const PRIMARY_WRITEUPS = {
+    tena: { slug: "tena-bar-seven-gates-to-pass", url: "../r/tena-bar-seven-gates-to-pass/", short: "Tena Bar", title: "Tena Bar — Seven Gates to Pass" },
+    chute: { slug: "two-cards-one-chute", url: "../r/two-cards-one-chute/", short: "Two Cards, One Chute", title: "Two Cards, One Chute" },
+    osc: { slug: "oscillations", url: "../r/oscillations/", short: "Drop Zone & Jump", title: "We're Getting Some Oscillations in My Sanity" },
+    dna1: { slug: "splitting-hairs-slides", url: "../r/splitting-hairs-slides/", short: "DNA Deep Dive, Pt 1", title: "Splitting Hair(s) Slides" },
+    dna2: { slug: "500-down-556-to-go", url: "../r/500-down-556-to-go/", short: "500 Down, 556 to Go", title: "500 Down, 556 to Go" },
+    elsinore: { slug: "elsinore-ghost", url: "../r/elsinore-ghost/", short: "Elsinore Ghost", title: "Elsinore Ghost" },
+    canada: { slug: "hijacking-a-plane-eh", url: "../r/hijacking-a-plane-eh/", short: "Hijacking a Plane, Eh?", title: "Hijacking a Plane, Eh? - Is Cooper a Canadian?" }
+  };
+
+  let catalogMeta = {};
   let episodes = [];
+  let minEpNum = 1;
+  let maxEpNum = 1;
   let activeTopic = "All";
-  let remoteHitsByEpisode = new Map();
-  let activeHitsLabel = "";
-  let lastHitKey = "";
+  let showAllTopics = false;
+  let viewMode = "detailed";
+  try {
+    const savedView = localStorage.getItem(VIEW_KEY);
+    if (savedView === "compact" || savedView === "detailed") viewMode = savedView;
+  } catch {}
+  let visibleLimit = PAGE_SIZE;
+  let userPickedSort = false;
+
+  // Static Sharded Search state
+  let searchAbort = null;
+  let searchSeq = 0;
+  let searchState = {
+    key: "",
+    query: "",
+    suspect: "",
+    label: "",
+    phrases: [],
+    hlRx: null,
+    exactPhraseMode: false,
+    matches: new Map() // ep.id -> { ep, uIdxs, estCount, verified: null|Array, loading: bool, loaded: bool, expanded: bool }
+  };
+
   const transcriptCache = new Map();
   const shardCache = new Map();
   const decodedTocs = new Map();
+
+  // Audio & VBR MP3 Xing Seek-Drift Engine
   let currentEpisode = null;
   let followAudio = true;
   const autoDrifts = new Map();   // episodeId -> automatic inverse-Xing seek offset (audioTime - trueTime)
   const syncOffsets = new Map();  // episodeId -> optional manual fine-tune offset on top of autoDrift
   let programmaticSeekUntil = 0;
-  const speeds = [1, 1.25, 1.5, 1.75, 2];
-  let speedIdx = 0;
+  let speedIdx = 1; // 1x default
+  let isScrubbing = false;
+  let lastSavedAt = 0;
+  let dismissedResumeId = "";
+  let savedProgress = loadAllProgress();
 
+  // DOM References
+  const crumbQEl = document.getElementById("cv-crumb-q");
+  const partnerBtn = document.getElementById("cv-partner-btn");
+  const partnerDetail = document.getElementById("cv-partner-detail");
+  const qInput = document.getElementById("cv-q");
+  const inputClearBtn = document.getElementById("cv-input-clear");
+  const searchBtn = document.getElementById("cv-search-btn");
+  const clearBtn = document.getElementById("cv-clear-btn");
+  const mobFiltersBtn = document.getElementById("cv-mob-filters");
+  const selectGroup = document.getElementById("cv-select-group");
+  const guestSel = document.getElementById("cv-guest");
+  const suspectSel = document.getElementById("cv-suspect");
+  const sortSel = document.getElementById("cv-sort");
+  const viewDetailedBtn = document.getElementById("cv-view-detailed");
+  const viewCompactBtn = document.getElementById("cv-view-compact");
+  const topicsEl = document.getElementById("cv-topics");
+  const statusBadgeEl = document.getElementById("cv-status-badge");
+  const countEl = document.getElementById("cv-count");
+  const statusHintEl = document.getElementById("cv-status-hint");
+  const queryWriteupEl = document.getElementById("cv-query-writeup");
+  const resumeChip = document.getElementById("cv-resume-chip");
+  const resumeBtn = document.getElementById("cv-resume-btn");
+  const resumeLabel = document.getElementById("cv-resume-label");
+  const resumeTime = document.getElementById("cv-resume-time");
+  const resumeFill = document.getElementById("cv-resume-fill");
+  const resumeDismiss = document.getElementById("cv-resume-dismiss");
+  const listEl = document.getElementById("cv-list");
+  const pagerEl = document.getElementById("cv-pager");
+
+  const audioEl = document.getElementById("cv-audio");
+  const playerBar = document.getElementById("cv-player");
+  const playerJumpBtn = document.getElementById("cv-player-jump");
+  const playerArt = document.getElementById("cv-player-art");
+  const playerKicker = document.getElementById("cv-player-kicker");
+  const playerTitle = document.getElementById("cv-player-title");
+  const playToggleBtn = document.getElementById("cv-play-toggle");
+  const playIcon = document.getElementById("cv-play-icon");
+  const back15Btn = document.getElementById("cv-back15");
+  const fwd30Btn = document.getElementById("cv-fwd30");
+  const playerChEl = document.getElementById("cv-player-ch");
+  const playerChCntEl = document.getElementById("cv-player-ch-cnt");
+  const timeCurEl = document.getElementById("cv-time-cur");
+  const timeDurEl = document.getElementById("cv-time-dur");
+  const scrubEl = document.getElementById("cv-scrub");
+  const scrubFillEl = document.getElementById("cv-scrub-fill");
+  const scrubTicksEl = document.getElementById("cv-scrub-ticks");
+  const scrubThumbEl = document.getElementById("cv-scrub-thumb");
+  const syncResetBtn = document.getElementById("cv-sync-reset");
+  const speedBtn = document.getElementById("cv-speed");
+  const shareBtn = document.getElementById("cv-share");
+  const closeDeskBtn = document.getElementById("cv-close-desk");
+  const closeMobBtn = document.getElementById("cv-close-mob");
+
+  /* ---------- Utilities ---------- */
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function fmtTime(sec){
+    const s = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${m}:${pad(r)}`;
+  }
+  function fmtDurationShort(durS, fallbackStr){
+    const s = Number(durS || 0);
+    if (!s) return fallbackStr || "";
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m`;
+    return `${m}m`;
+  }
+  function fmtDate(iso){
+    if (!iso) return "";
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if (!m) return String(iso);
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const mo = months[Number(m[2]) - 1] || m[2];
+    return `${mo} ${Number(m[3])}, ${m[1]}`;
+  }
+  function fmtWordsCompact(n){
+    const num = Number(n || 0);
+    if (num >= 1e6) return `${(num / 1e6).toFixed(2)}M`;
+    if (num >= 1e3) return `${Math.round(num / 1e3)}k`;
+    return num.toLocaleString();
+  }
+  function stripOuterQuotes(s){
+    return String(s || "").trim().replace(/^["'“”]+|["'“”]+$/g, "").trim();
+  }
+  function getSuspectPct(ep, name){
+    if (!name) return 0;
+    const t = name.toLowerCase();
+    const hit = (ep.suspect_details || []).find(x => (x.name || "").toLowerCase() === t);
+    return hit ? Number(hit.pct || 0) : 0;
+  }
+  function getTopicPct(ep, topic){
+    if (!topic || topic === "All") return 0;
+    const hit = (ep.topic_details || []).find(x => x.topic === topic);
+    return hit ? Number(hit.pct || 0) : 0;
+  }
+
+  /* ---------- Primary FBI Write-up Cross-Link Matcher ---------- */
+  function getPrimaryWriteupForEpisode(ep){
+    const hay = [ep.title, ep.summary, ...(ep.moments || []).map(m => m.label)].join(" ").toLowerCase();
+    const topics = ep.topics || [];
+    if (/\belsinore\b|\bskylark\b/.test(hay)) return PRIMARY_WRITEUPS.elsinore;
+    if (/\bcanadian\b|\bcanada\b|\bpaul cini\b|\bdan cooper comic\b|\bnegotiable\b/.test(hay)) return PRIMARY_WRITEUPS.canada;
+    if (topics.includes("Parachutes & Gear") || /\b(parachute|parachutes|cossey|packing card|nb-6|nb-8)\b/.test(hay)) return PRIMARY_WRITEUPS.chute;
+    if (topics.includes("Tena Bar") || /\btena bar\b/.test(hay)) return PRIMARY_WRITEUPS.tena;
+    if (/\b(dna|hair slide|cigarette butt|codis)\b/.test(hay)) return PRIMARY_WRITEUPS.dna1;
+    if (/\b(subfile|work copy|1,057|1057)\b/.test(hay)) return PRIMARY_WRITEUPS.dna2;
+    if (getTopicPct(ep, "Flight Path & Jump") >= 25 || /\b(drop zone|flight path|oscillation|victor 23)\b/.test(hay)) return PRIMARY_WRITEUPS.osc;
+    if (getTopicPct(ep, "Ransom Money") >= 20) return PRIMARY_WRITEUPS.tena;
+    return null;
+  }
+  function getPrimaryWriteupForQuery(q, topic){
+    const low = `${q || ""} ${topic || ""}`.toLowerCase();
+    if (!low.trim() || low.trim() === "all") return null;
+    if (/\b(tena bar|diatom|ingram|ransom)\b/.test(low)) return PRIMARY_WRITEUPS.tena;
+    if (/\b(parachute|chute|cossey|packing card|nb-6|nb-8)\b/.test(low)) return PRIMARY_WRITEUPS.chute;
+    if (/\b(elsinore|skylark|cameron)\b/.test(low)) return PRIMARY_WRITEUPS.elsinore;
+    if (/\b(canadian|canada|cini|comic|negotiable)\b/.test(low)) return PRIMARY_WRITEUPS.canada;
+    if (/\b(dna|hair|cigarette|codis|tie)\b/.test(low)) return PRIMARY_WRITEUPS.dna1;
+    if (/\b(subfile|work copy)\b/.test(low)) return PRIMARY_WRITEUPS.dna2;
+    if (/\b(drop zone|flight path|oscillation|victor 23|jump)\b/.test(low)) return PRIMARY_WRITEUPS.osc;
+    return null;
+  }
+
+  /* ---------- localStorage Resume Progress ---------- */
+  function loadAllProgress(){
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch { return {}; }
+  }
+  function persistProgress(){
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(savedProgress)); } catch {}
+  }
+  function saveEpisodeProgress(ep, trueSec){
+    if (!ep || !ep.id) return;
+    const dur = Number(ep.dur_s || audioEl.duration || 0);
+    const t = Math.max(0, Math.floor(trueSec || 0));
+    if (t < 10) return;
+    // Clear finished episodes (within last 25s)
+    if (dur > 60 && t >= dur - 25){
+      delete savedProgress[ep.id];
+    } else {
+      savedProgress[ep.id] = { t, dur, updated: Date.now() };
+    }
+    persistProgress();
+    updateResumeChip();
+  }
+  function getLatestResumeEntry(){
+    let best = null;
+    for (const [epId, info] of Object.entries(savedProgress)){
+      if (!info || !info.t || info.t < 15) continue;
+      if (epId === dismissedResumeId) continue;
+      if (currentEpisode && currentEpisode.id === epId && !playerBar.classList.contains("hidden")) continue;
+      const ep = episodes.find(e => e.id === epId);
+      if (!ep) continue;
+      if (!best || (info.updated || 0) > (best.updated || 0)){
+        best = { ep, t: info.t, dur: Number(ep.dur_s || info.dur || 0), updated: info.updated || 0 };
+      }
+    }
+    return best;
+  }
+  function updateResumeChip(){
+    const entry = getLatestResumeEntry();
+    if (!entry){
+      resumeChip.classList.add("hidden");
+      return;
+    }
+    const guestStr = (entry.ep.guests && entry.ep.guests.length) ? ` · ${entry.ep.guests[0]}` : "";
+    resumeLabel.innerHTML = `Continue Listening: <strong>EP ${esc(entry.ep.ep || "?")}${esc(guestStr)}</strong>`;
+    resumeTime.textContent = entry.dur ? `${fmtTime(entry.t)} / ${fmtTime(entry.dur)}` : fmtTime(entry.t);
+    const pct = entry.dur > 0 ? Math.min(100, Math.max(2, (entry.t / entry.dur) * 100)) : 0;
+    resumeFill.style.width = `${pct.toFixed(1)}%`;
+    resumeChip.dataset.epId = entry.ep.id;
+    resumeChip.dataset.t = String(entry.t);
+    resumeChip.classList.remove("hidden");
+  }
+
+  /* ---------- VBR MP3 Xing Seek-Drift Engine (100% Preserved) ---------- */
   function getXingToc(ep){
     if (!ep || !ep.x) return null;
     if (decodedTocs.has(ep.id)) return decodedTocs.get(ep.id);
@@ -228,31 +770,24 @@
       arr[100] = 256;
       decodedTocs.set(ep.id, arr);
       return arr;
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   }
-
   // Exact FFmpeg mp3dec.c (AVSEEK_FLAG_BACKWARD) Xing TOC landing model:
-  // Browser snaps to bucket i = floor(S/dur*100), jumps to byte toc[i]/256,
+  // Chrome/Edge snaps to bucket i = floor(S/dur*100), jumps to byte toc[i]/256,
   // stamps that frame as i/100*dur, and decodes forward by (S - i/100*dur).
   function xingMp3LandedTime(toc, dur, seekSec){
     const s = Math.max(0, Math.min(dur, seekSec));
     const i = Math.max(0, Math.min(99, Math.floor((s / dur) * 100)));
     return s + ((toc[i] / 256) - (i / 100)) * dur;
   }
-
   // Find exact browser seekSec whose FFmpeg step-jump lands closest to trueSec
-  // Returns { seekSec, landedTrue } so transcript sync stays locked to landedTrue
   function xingExactSeek(ep, trueSec){
     const dur = Number(ep.dur_s || audioEl.duration || 0);
     const toc = getXingToc(ep);
     if (!toc || !dur || trueSec <= 2 || trueSec >= dur - 1){
       return { seekSec: trueSec, landedTrue: trueSec };
     }
-    let bestSeek = trueSec;
-    let bestLanded = trueSec;
-    let bestErr = Infinity;
+    let bestSeek = trueSec, bestLanded = trueSec, bestErr = Infinity;
     for (let i = 0; i < 100; i++){
       const bias = ((toc[i] / 256) - (i / 100)) * dur;
       const loS = (i / 100) * dur;
@@ -268,209 +803,677 @@
     }
     return { seekSec: bestSeek, landedTrue: bestLanded };
   }
-
   function getTotalOffset(epId){
     return (autoDrifts.get(epId) || 0) + (syncOffsets.get(epId) || 0);
   }
-
-  const qInput = document.getElementById("cv-q");
-  const searchBtn = document.getElementById("cv-search-btn");
-  const clearBtn = document.getElementById("cv-clear-btn");
-  const guestSel = document.getElementById("cv-guest");
-  const suspectSel = document.getElementById("cv-suspect");
-  const sortSel = document.getElementById("cv-sort");
-  const topicsEl = document.getElementById("cv-topics");
-  const countEl = document.getElementById("cv-count");
-  const noteEl = document.getElementById("cv-status-note");
-  const listEl = document.getElementById("cv-list");
-  const playerBar = document.getElementById("cv-player");
-  const playerTitle = document.getElementById("cv-player-title");
-  const playerKicker = document.getElementById("cv-player-kicker");
-  const audioEl = document.getElementById("cv-audio");
-  const back15Btn = document.getElementById("cv-back15");
-  const fwd15Btn = document.getElementById("cv-fwd15");
-  const speedBtn = document.getElementById("cv-speed");
-  const shareBtn = document.getElementById("cv-share");
-  const syncResetBtn = document.getElementById("cv-sync-reset");
+  function getCurrentTrueTime(){
+    if (!currentEpisode) return 0;
+    const raw = audioEl.currentTime || 0;
+    const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
+    const t = Math.max(0, raw - getTotalOffset(currentEpisode.id));
+    return dur > 0 ? Math.min(dur, t) : t;
+  }
+  function computeCompensatedSeek(ep, targetTrueSec){
+    const manualOff = syncOffsets.get(ep.id) || 0;
+    if (targetTrueSec > 0){
+      const { seekSec, landedTrue } = xingExactSeek(ep, targetTrueSec);
+      autoDrifts.set(ep.id, seekSec - landedTrue);
+      return Math.max(0, seekSec + manualOff);
+    }
+    autoDrifts.set(ep.id, 0);
+    return 0;
+  }
 
   function updateSyncBadge(){
-    if (!currentEpisode) { syncResetBtn.classList.add("hidden"); return; }
+    if (!currentEpisode){
+      syncResetBtn.classList.add("hidden");
+      return;
+    }
     const off = Math.round(syncOffsets.get(currentEpisode.id) || 0);
+    const label = `Sync ${off > 0 ? "+" : ""}${off}s ×`;
     if (off === 0){
       syncResetBtn.classList.add("hidden");
     } else {
-      syncResetBtn.textContent = `Sync ${off > 0 ? "+" : ""}${off}s ×`;
+      syncResetBtn.textContent = label;
       syncResetBtn.classList.remove("hidden");
+    }
+    // Mirror into active episode's transcript drawer toolbar if open
+    const card = document.getElementById(`ep-${currentEpisode.id}`);
+    if (card){
+      const dSync = card.querySelector(".cv-tool-sync");
+      if (dSync){
+        dSync.textContent = label;
+        dSync.classList.toggle("hidden", off === 0);
+      }
     }
   }
 
-  function esc(s){
-    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  }
-  function fmtTime(sec){
-    const s = Math.max(0, Math.floor(sec || 0));
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const r = s % 60;
-    const pad = n => String(n).padStart(2, "0");
-    return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${m}:${pad(r)}`;
-  }
-  function getSuspectPct(ep, name){
-    if (!name) return 0;
-    const t = name.toLowerCase();
-    const hit = (ep.suspect_details || []).find(x => (x.name || "").toLowerCase() === t);
-    return hit ? Number(hit.pct || 0) : 0;
-  }
-  function getTopicPct(ep, topic){
-    if (!topic || topic === "All") return 0;
-    const hit = (ep.topic_details || []).find(x => x.topic === topic);
-    return hit ? Number(hit.pct || 0) : 0;
-  }
-
-  async function loadTranscript(ep){
+  /* ---------- Static Sharded Transcript & Index Loaders ---------- */
+  async function loadTranscript(ep, signal){
     if (transcriptCache.has(ep.id)) return transcriptCache.get(ep.id);
     try {
-      const res = await fetch(`t/${encodeURIComponent(ep.id)}.json`);
+      const res = await fetch(`t/${encodeURIComponent(ep.id)}.json`, signal ? { signal } : undefined);
       if (!res.ok) return [];
       const data = await res.json();
       const palette = data.s || [];
-      const utts = (data.u || []).map(row => ({
+      const utts = (data.u || []).map((row, idx) => ({
+        idx,
         speaker: row[0],
         speaker_name: palette[row[0]] || `Speaker ${Number(row[0] || 0) + 1}`,
-        start: row[1],
-        text: row[2]
+        start: Number(row[1] || 0),
+        text: String(row[2] || "")
       }));
       transcriptCache.set(ep.id, utts);
       return utts;
-    } catch {
+    } catch (err) {
+      if (err && err.name === "AbortError") throw err;
       return [];
     }
   }
-
-  async function loadShard(prefix){
+  async function loadShard(prefix, signal){
     if (shardCache.has(prefix)) return shardCache.get(prefix);
     try {
-      const res = await fetch(`idx/${encodeURIComponent(prefix)}.json`);
+      const res = await fetch(`idx/${encodeURIComponent(prefix)}.json`, signal ? { signal } : undefined);
       if (!res.ok){ shardCache.set(prefix, {}); return {}; }
       const data = await res.json();
       shardCache.set(prefix, data);
       return data;
-    } catch {
+    } catch (err) {
+      if (err && err.name === "AbortError") throw err;
       shardCache.set(prefix, {});
       return {};
     }
   }
 
-  function renderDrawerUtterances(drawer, ep, utts){
-    if (!utts.length){
-      drawer.innerHTML = `<div class="cv-meta">Transcript not available yet.</div>`;
-      return;
-    }
-    drawer.innerHTML = "";
-    const bar = document.createElement("div");
-    bar.className = "cv-drawer-bar";
-    bar.innerHTML = `<label><input type="checkbox" class="cv-follow-cb" ${followAudio ? "checked" : ""}> Follow playing audio</label><span>Audio slightly off late in VBR MP3? Click <b>Sync</b> on the line you hear.</span>`;
-    bar.querySelector(".cv-follow-cb").addEventListener("change", (ev) => {
-      followAudio = ev.target.checked;
-      document.querySelectorAll(".cv-follow-cb").forEach(cb => cb.checked = followAudio);
-    });
-    drawer.appendChild(bar);
-
-    const frag = document.createDocumentFragment();
+  /* ---------- Grouped Speaker Paragraphs for Readable Transcripts ---------- */
+  function groupUtterances(utts){
+    const turns = [];
     for (const u of utts){
-      const r = document.createElement("div");
-      r.className = "cv-utt";
-      r.dataset.start = String(u.start || 0);
-      const spk = u.speaker_name || `Speaker ${Number(u.speaker || 0) + 1}`;
-      r.innerHTML = `<button type="button" class="cv-ts" title="Jump audio to ${fmtTime(u.start)}">${fmtTime(u.start)}</button><div><span class="cv-spk">${esc(spk)}:</span><span>${esc(u.text)}</span></div><button type="button" class="cv-sync-btn" title="Lock transcript sync to this line while audio plays">Sync</button>`;
-      r.querySelector(".cv-ts").addEventListener("click", () => playEpisode(ep, u.start, true));
-      r.querySelector(".cv-sync-btn").addEventListener("click", () => {
-        if (!currentEpisode || currentEpisode.id !== ep.id){
-          playEpisode(ep, u.start, true);
-          return;
-        }
-        const manualOff = (audioEl.currentTime || 0) - (autoDrifts.get(ep.id) || 0) - Number(u.start || 0);
-        syncOffsets.set(ep.id, manualOff);
-        updateSyncBadge();
-        drawer.querySelectorAll(".cv-utt.utt-active").forEach(el => el.classList.remove("utt-active"));
-        r.classList.add("utt-active");
-      });
-      frag.appendChild(r);
+      const prev = turns[turns.length - 1];
+      const spkName = u.speaker_name || `Speaker ${Number(u.speaker || 0) + 1}`;
+      const canMerge = prev
+        && prev.speaker === u.speaker
+        && prev.speaker_name === spkName
+        && prev.totalChars < 580
+        && prev.segs.length < 8
+        && (u.start - prev.lastStart) < 45;
+      if (canMerge){
+        prev.segs.push(u);
+        prev.lastStart = u.start;
+        prev.totalChars += u.text.length + 1;
+      } else {
+        turns.push({
+          speaker: u.speaker,
+          speaker_name: spkName,
+          start: u.start,
+          lastStart: u.start,
+          totalChars: u.text.length,
+          segs: [u]
+        });
+      }
     }
-    drawer.appendChild(frag);
+    return turns;
   }
 
-  async function openTranscriptAt(ep, targetSeconds){
+  function formatShowNotesHtml(raw){
+    const text = String(raw || "").trim();
+    if (!text) return `<p class="cv-meta">No show notes recorded for this episode.</p>`;
+    const paras = text.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    let boilerplateSplit = false;
+    const out = [];
+    for (const p of paras){
+      if (!boilerplateSplit && /^if you have questions, comments/i.test(p)){
+        boilerplateSplit = true;
+        out.push(`<div class="cv-notes-divider">Show Links & Contact</div>`);
+      }
+      // Escape HTML first, then linkify safe URLs and emails
+      let safe = esc(p).replace(/\n/g, "<br>");
+      safe = safe.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi, (m) => {
+        const href = m.startsWith("http") ? m : `https://${m}`;
+        const disp = m.length > 68 ? m.slice(0, 64) + "…" : m;
+        return `<a href="${href}" target="_blank" rel="noopener">${disp} ↗</a>`;
+      });
+      safe = safe.replace(/\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\b/g, (m) => {
+        return `<a href="mailto:${m}">${m}</a>`;
+      });
+      out.push(`<p>${safe}</p>`);
+    }
+    return out.join("");
+  }
+
+  function scrollChildIntoContainer(container, child, topPad = 48){
+    if (!container || !child) return;
+    const cRect = container.getBoundingClientRect();
+    const eRect = child.getBoundingClientRect();
+    const targetTop = container.scrollTop + (eRect.top - cRect.top) - topPad;
+    container.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+  }
+
+  function copyTurnQuote(ep, turn, triggerBtn){
+    const fullText = turn.segs.map(s => s.text).join(" ").trim();
+    const citation = `"${fullText}"\n— ${turn.speaker_name}, The Cooper Vortex EP ${ep.ep || "?"} (${ep.title}) at ${fmtTime(turn.start)}`;
+    const finish = () => {
+      if (!triggerBtn) return;
+      const orig = triggerBtn.textContent;
+      triggerBtn.textContent = "Copied";
+      setTimeout(() => { triggerBtn.textContent = orig; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(citation).then(finish).catch(() => window.prompt("Copy quote:", citation));
+    } else {
+      window.prompt("Copy quote:", citation);
+    }
+  }
+
+  function downloadTranscriptTxt(ep, utts){
+    const turns = groupUtterances(utts);
+    const lines = [
+      `The Cooper Vortex — Episode ${ep.ep || "?"}: ${ep.title}`,
+      `Date: ${fmtDate(ep.date)} | Duration: ${ep.dur || fmtTime(ep.dur_s)} | Source: thoughtsinthevortex.com/podcast/`,
+      ""
+    ];
+    for (const t of turns){
+      lines.push(`[${fmtTime(t.start)}] ${t.speaker_name}: ${t.segs.map(s => s.text).join(" ")}`);
+      lines.push("");
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `cooper-vortex-ep${ep.ep || ep.id}-transcript.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function applyManualSync(ep, segStart, turnEl, drawerBody){
+    if (!currentEpisode || currentEpisode.id !== ep.id){
+      playEpisode(ep, segStart, true);
+      return;
+    }
+    const manualOff = (audioEl.currentTime || 0) - (autoDrifts.get(ep.id) || 0) - Number(segStart || 0);
+    syncOffsets.set(ep.id, manualOff);
+    updateSyncBadge();
+    if (drawerBody){
+      drawerBody.querySelectorAll(".cv-turn.utt-active").forEach(el => el.classList.remove("utt-active"));
+      if (turnEl) turnEl.classList.add("utt-active");
+    }
+  }
+
+  function renderTranscriptPane(paneEl, ep, utts, findTerm){
+    if (!utts.length){
+      paneEl.innerHTML = `<div class="cv-meta">Transcript not available yet.</div>`;
+      return 0;
+    }
+    const turns = groupUtterances(utts);
+    const q = (findTerm || "").trim();
+    const rx = q ? new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi") : null;
+    let matchTurns = 0;
+
+    paneEl.innerHTML = "";
+    const tip = document.createElement("div");
+    tip.className = "cv-drawer-sync-tip";
+    tip.innerHTML = `<span>Click any timestamp to jump audio directly. Consecutive turns are grouped into readable paragraphs.</span><span>VBR audio slightly off late in episode? Click <strong>Sync</strong> on the turn you hear.</span>`;
+    paneEl.appendChild(tip);
+
+    const frag = document.createDocumentFragment();
+    const hostsSet = new Set((ep.hosts || ["Darren Schaefer"]).map(x => x.toLowerCase()));
+    const guestsSet = new Set((ep.guests || []).map(x => x.toLowerCase()));
+
+    for (const turn of turns){
+      const combined = turn.segs.map(s => s.text).join(" ");
+      if (rx && !rx.test(combined)){
+        rx.lastIndex = 0;
+        continue;
+      }
+      if (rx){ rx.lastIndex = 0; matchTurns++; }
+
+      const row = document.createElement("div");
+      row.className = "cv-turn";
+      row.dataset.start = String(turn.start);
+      row.dataset.end = String(turn.lastStart);
+
+      const spkLow = turn.speaker_name.toLowerCase();
+      let roleNote = "";
+      if (hostsSet.has(spkLow)) roleNote = "Host";
+      else if (spkLow.includes("russell colbert")) roleNote = "Co-host";
+      else if (guestsSet.has(spkLow)) roleNote = "Guest";
+
+      const segHtml = turn.segs.map((seg, i) => {
+        let txt = esc(seg.text);
+        if (rx){
+          rx.lastIndex = 0;
+          txt = txt.replace(rx, "<mark>$1</mark>");
+        }
+        const inlineBtn = i > 0
+          ? `<button type="button" class="cv-inline-ts" data-start="${seg.start}" title="Jump audio to ${fmtTime(seg.start)}">${fmtTime(seg.start)}</button>`
+          : "";
+        return `${inlineBtn}<span class="cv-seg" data-start="${seg.start}">${txt}</span>`;
+      }).join(" ");
+
+      row.innerHTML = `
+        <button type="button" class="cv-ts cv-turn-ts" data-start="${turn.start}" title="Jump audio to ${fmtTime(turn.start)}">${fmtTime(turn.start)}</button>
+        <div>
+          <div class="cv-turn-head">
+            <div><span class="cv-turn-spk">${esc(turn.speaker_name)}</span>${roleNote ? `<span class="cv-turn-meta">${esc(roleNote)}</span>` : ""}</div>
+            <div class="cv-turn-actions">
+              <button type="button" class="cv-turn-act cv-copy-turn" title="Copy quote with episode timestamp">Copy quote</button>
+              <button type="button" class="cv-turn-act cv-sync-turn" title="Lock VBR transcript sync to this turn while audio plays">Sync</button>
+            </div>
+          </div>
+          <div class="cv-turn-text">${segHtml}</div>
+        </div>
+      `;
+
+      row.querySelector(".cv-turn-ts").addEventListener("click", () => playEpisode(ep, turn.start, true));
+      row.querySelectorAll(".cv-inline-ts").forEach(ib => {
+        ib.addEventListener("click", () => playEpisode(ep, Number(ib.dataset.start || turn.start), true));
+      });
+      const copyBtn = row.querySelector(".cv-copy-turn");
+      copyBtn.addEventListener("click", () => copyTurnQuote(ep, turn, copyBtn));
+      row.querySelector(".cv-sync-turn").addEventListener("click", () => {
+        applyManualSync(ep, turn.start, row, paneEl);
+      });
+
+      frag.appendChild(row);
+    }
+    if (rx && matchTurns === 0){
+      const empty = document.createElement("div");
+      empty.className = "cv-meta";
+      empty.textContent = `No transcript lines matched "${q}" in this episode.`;
+      frag.appendChild(empty);
+    }
+    paneEl.appendChild(frag);
+    return matchTurns;
+  }
+
+  async function openDrawerTab(ep, tabName = "transcript", targetSeconds = null){
     const card = document.getElementById(`ep-${ep.id}`);
     if (!card) return;
     const drawer = card.querySelector(".cv-drawer");
-    const trBtn = card.querySelector(".tr-btn");
-    if (!drawer || !trBtn) return;
+    if (!drawer) return;
 
-    if (!drawer.classList.contains("open")){
-      drawer.classList.add("open");
-      trBtn.textContent = "Hide Transcript";
+    drawer.classList.add("open");
+    drawer.dataset.tab = tabName;
+    const trBtn = card.querySelector(".tr-btn");
+    const notesBtn = card.querySelector(".notes-btn");
+    if (trBtn){
+      trBtn.setAttribute("aria-expanded", "true");
+      trBtn.classList.toggle("cv-btn-active", tabName === "transcript");
+      trBtn.textContent = tabName === "transcript" ? "Hide Drawer" : "Transcript";
     }
-    if (!drawer.dataset.loaded){
-      drawer.innerHTML = `<div class="cv-meta">Loading transcript…</div>`;
+    if (notesBtn){
+      notesBtn.setAttribute("aria-expanded", tabName === "notes" ? "true" : "false");
+      notesBtn.classList.toggle("cv-btn-active", tabName === "notes");
+    }
+
+    if (!drawer.dataset.built){
+      drawer.dataset.built = "1";
+      const momentCount = (ep.moments || []).length;
+      const off = Math.round(syncOffsets.get(ep.id) || 0);
+      drawer.innerHTML = `
+        <div class="cv-drawer-head">
+          <div class="cv-drawer-tabs" role="tablist" aria-label="Episode details">
+            ${ep.has_transcript ? `<button type="button" class="cv-tab" role="tab" data-tab="transcript" aria-selected="true">Transcript <span class="cv-tab-cnt">${(ep.words || 0).toLocaleString()} words</span></button>` : ""}
+            <button type="button" class="cv-tab" role="tab" data-tab="notes" aria-selected="${ep.has_transcript ? "false" : "true"}">Show Notes</button>
+            ${momentCount ? `<button type="button" class="cv-tab" role="tab" data-tab="chapters" aria-selected="false">Chapters <span class="cv-tab-cnt">${momentCount}</span></button>` : ""}
+          </div>
+          <div class="cv-drawer-tools">
+            <div class="cv-find-wrap">
+              <input type="search" class="cv-find-input" placeholder="Find in this episode…" aria-label="Find in this episode transcript">
+              <span class="cv-find-count"></span>
+            </div>
+            <button type="button" class="cv-tool-btn cv-follow-btn" aria-pressed="${followAudio ? "true" : "false"}" title="Automatically scroll transcript with playing audio">Follow audio</button>
+            <button type="button" class="cv-tool-btn cv-copy-active-btn" title="Copy currently active or first quote with timestamp">Copy Quote</button>
+            <button type="button" class="cv-tool-btn cv-dl-btn" title="Download plain-text transcript">Download .txt</button>
+            <button type="button" class="cv-tool-btn cv-tool-sync ${off === 0 ? "hidden" : ""}" title="Reset manual VBR transcript sync offset">Sync ${off > 0 ? "+" : ""}${off}s ×</button>
+          </div>
+        </div>
+        <div class="cv-drawer-body"></div>
+      `;
+
+      drawer.querySelectorAll(".cv-tab").forEach(tb => {
+        tb.addEventListener("click", () => openDrawerTab(ep, tb.dataset.tab, null));
+      });
+
+      const body = drawer.querySelector(".cv-drawer-body");
+      const findInput = drawer.querySelector(".cv-find-input");
+      const findCount = drawer.querySelector(".cv-find-count");
+      let findTimer = null;
+      findInput.addEventListener("input", async () => {
+        clearTimeout(findTimer);
+        findTimer = setTimeout(async () => {
+          const utts = await loadTranscript(ep);
+          const term = findInput.value.trim();
+          const n = renderTranscriptPane(body, ep, utts, term);
+          findCount.textContent = term ? `${n}` : "";
+        }, 160);
+      });
+
+      const followBtn = drawer.querySelector(".cv-follow-btn");
+      followBtn.addEventListener("click", () => {
+        followAudio = !followAudio;
+        document.querySelectorAll(".cv-follow-btn").forEach(b => b.setAttribute("aria-pressed", followAudio ? "true" : "false"));
+      });
+
+      const copyActiveBtn = drawer.querySelector(".cv-copy-active-btn");
+      copyActiveBtn.addEventListener("click", async () => {
+        const utts = await loadTranscript(ep);
+        const turns = groupUtterances(utts);
+        if (!turns.length) return;
+        const activeRow = body.querySelector(".cv-turn.utt-active");
+        const startT = activeRow ? Number(activeRow.dataset.start || 0) : turns[0].start;
+        const matchTurn = turns.find(t => Math.abs(t.start - startT) < 0.5) || turns[0];
+        copyTurnQuote(ep, matchTurn, copyActiveBtn);
+      });
+
+      drawer.querySelector(".cv-dl-btn").addEventListener("click", async () => {
+        const utts = await loadTranscript(ep);
+        if (utts.length) downloadTranscriptTxt(ep, utts);
+      });
+
+      drawer.querySelector(".cv-tool-sync").addEventListener("click", () => {
+        syncOffsets.delete(ep.id);
+        updateSyncBadge();
+      });
+    }
+
+    // Activate selected tab
+    drawer.querySelectorAll(".cv-tab").forEach(tb => {
+      tb.setAttribute("aria-selected", tb.dataset.tab === tabName ? "true" : "false");
+    });
+    const tools = drawer.querySelector(".cv-drawer-tools");
+    if (tools) tools.classList.toggle("hidden", tabName !== "transcript");
+    const body = drawer.querySelector(".cv-drawer-body");
+
+    if (tabName === "notes"){
+      body.dataset.renderedTab = "notes";
+      body.innerHTML = `<div class="cv-notes-body">${formatShowNotesHtml(ep.notes)}</div>`;
+      return;
+    }
+    if (tabName === "chapters"){
+      body.dataset.renderedTab = "chapters";
+      const moms = ep.moments || [];
+      if (!moms.length){
+        body.innerHTML = `<div class="cv-meta">No chapter markers recorded for this episode.</div>`;
+        return;
+      }
+      body.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "cv-chapters-list";
+      moms.forEach((m, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cv-ch-row";
+        b.innerHTML = `<span class="cv-ts">${fmtTime(m.start_seconds)}</span><span><span class="cv-ch-num">Ch ${i + 1}</span>${esc(m.label)}</span><span class="cv-hit-jump">Jump ↵</span>`;
+        b.addEventListener("click", () => playEpisode(ep, Number(m.start_seconds || 0), true));
+        wrap.appendChild(b);
+      });
+      body.appendChild(wrap);
+      return;
+    }
+
+    // Transcript tab
+    if (body.dataset.renderedTab !== "transcript"){
+      body.innerHTML = `<div class="cv-meta">Loading transcript…</div>`;
       const utts = await loadTranscript(ep);
-      renderDrawerUtterances(drawer, ep, utts);
-      drawer.dataset.loaded = "1";
+      const findVal = (drawer.querySelector(".cv-find-input") || {}).value || "";
+      renderTranscriptPane(body, ep, utts, findVal);
+      body.dataset.renderedTab = "transcript";
     }
-    const rows = Array.from(drawer.querySelectorAll(".cv-utt"));
-    if (!rows.length) return;
-    let bestRow = rows[0], bestDiff = Infinity;
-    for (const r of rows){
-      const d = Math.abs(Number(r.dataset.start || 0) - targetSeconds);
-      if (d < bestDiff){ bestDiff = d; bestRow = r; }
+
+    if (targetSeconds != null){
+      highlightTranscriptAt(body, targetSeconds, true);
+      drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    drawer.querySelectorAll(".cv-utt.utt-active").forEach(el => el.classList.remove("utt-active"));
-    bestRow.classList.add("utt-active");
-    drawer.scrollTo({ top: Math.max(0, bestRow.offsetTop - drawer.offsetTop - 16), behavior: "smooth" });
-    drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function closeDrawer(ep){
+    const card = document.getElementById(`ep-${ep.id}`);
+    if (!card) return;
+    const drawer = card.querySelector(".cv-drawer");
+    if (!drawer) return;
+    drawer.classList.remove("open");
+    const trBtn = card.querySelector(".tr-btn");
+    const notesBtn = card.querySelector(".notes-btn");
+    if (trBtn){
+      trBtn.setAttribute("aria-expanded", "false");
+      trBtn.classList.remove("cv-btn-active");
+      trBtn.textContent = "Transcript";
+    }
+    if (notesBtn){
+      notesBtn.setAttribute("aria-expanded", "false");
+      notesBtn.classList.remove("cv-btn-active");
+    }
+  }
+
+  function highlightTranscriptAt(body, trueSeconds, forceScroll){
+    if (!body) return;
+    const segs = Array.from(body.querySelectorAll(".cv-seg"));
+    if (!segs.length) return;
+    let activeSeg = segs[0];
+    for (const s of segs){
+      if (Number(s.dataset.start || 0) <= trueSeconds + 0.6) activeSeg = s;
+      else break;
+    }
+    const activeTurn = activeSeg.closest(".cv-turn");
+    const prevTurn = body.querySelector(".cv-turn.utt-active");
+    const prevSeg = body.querySelector(".cv-seg.seg-active");
+    if (prevSeg && prevSeg !== activeSeg) prevSeg.classList.remove("seg-active");
+    activeSeg.classList.add("seg-active");
+    if (activeTurn && prevTurn !== activeTurn){
+      if (prevTurn) prevTurn.classList.remove("utt-active");
+      activeTurn.classList.add("utt-active");
+      if (forceScroll || (followAudio && !audioEl.paused)){
+        scrollChildIntoContainer(body, activeTurn, 42);
+      }
+    } else if (forceScroll && activeTurn){
+      scrollChildIntoContainer(body, activeTurn, 42);
+    }
+  }
+
+  /* ---------- Custom Bottom Audio Player & Card Sync ---------- */
+  function getChapterForTime(ep, sec){
+    const moms = ep && ep.moments ? ep.moments : [];
+    if (!moms.length) return null;
+    let found = null;
+    for (let i = 0; i < moms.length; i++){
+      if (Number(moms[i].start_seconds || 0) <= sec + 1) found = { idx: i + 1, label: moms[i].label };
+      else break;
+    }
+    return found;
+  }
+
+  function renderPlayerChapterTicks(ep){
+    scrubTicksEl.innerHTML = "";
+    const dur = Number(ep && ep.dur_s ? ep.dur_s : audioEl.duration || 0);
+    const moms = (ep && ep.moments) || [];
+    playerChCntEl.textContent = moms.length ? `${moms.length} chapter markers` : "";
+    if (!dur || !moms.length) return;
+    for (const m of moms){
+      const pct = Math.max(0, Math.min(100, (Number(m.start_seconds || 0) / dur) * 100));
+      const tick = document.createElement("span");
+      tick.className = "cv-p-tick";
+      tick.style.left = `${pct.toFixed(2)}%`;
+      tick.title = `${fmtTime(m.start_seconds)} — ${m.label}`;
+      scrubTicksEl.appendChild(tick);
+    }
+  }
+
+  function updatePlayIcons(){
+    const playing = !audioEl.paused && !audioEl.ended;
+    playToggleBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+    playIcon.innerHTML = playing
+      ? `<rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8"/>`
+      : `<path d="M4 2.5L13.5 8 4 13.5z"/>`;
+    syncAllCardsPlaybackUI();
+  }
+
+  function syncAllCardsPlaybackUI(){
+    const playing = !audioEl.paused && !audioEl.ended;
+    const curTrue = getCurrentTrueTime();
+    document.querySelectorAll(".cv-card").forEach(card => {
+      const epId = card.dataset.epId;
+      const isCur = currentEpisode && currentEpisode.id === epId && !playerBar.classList.contains("hidden");
+      card.classList.toggle("is-playing", Boolean(isCur));
+      const pBtn = card.querySelector(".play-btn");
+      const progWrap = card.querySelector(".cv-card-prog");
+      const progFill = card.querySelector(".cv-card-prog-fill");
+      const progTime = card.querySelector(".cv-card-prog-time");
+      const progCh = card.querySelector(".cv-card-prog-ch");
+      const progPct = card.querySelector(".cv-card-prog-pct");
+      const ep = episodes.find(e => e.id === epId);
+      if (!ep || !pBtn) return;
+      const dur = Number(ep.dur_s || 0);
+
+      if (isCur){
+        pBtn.textContent = playing ? `⏸ Playing · ${fmtTime(curTrue)}` : `▶ Paused · ${fmtTime(curTrue)}`;
+        if (progWrap && dur > 0){
+          const pct = Math.min(100, Math.max(0, (curTrue / dur) * 100));
+          progWrap.classList.add("visible");
+          progFill.style.width = `${pct.toFixed(1)}%`;
+          progTime.textContent = `${fmtTime(curTrue)} / ${fmtTime(dur)}`;
+          const ch = getChapterForTime(ep, curTrue);
+          progCh.textContent = ch ? `Ch ${ch.idx}: ${ch.label}` : "";
+          progPct.textContent = `${Math.round(pct)}%`;
+        }
+      } else {
+        const saved = savedProgress[epId];
+        if (saved && saved.t >= 15 && dur > 0){
+          pBtn.textContent = `▶ Resume · ${fmtTime(saved.t)}`;
+          if (progWrap){
+            const pct = Math.min(100, Math.max(0, (saved.t / dur) * 100));
+            progWrap.classList.add("visible");
+            progFill.style.width = `${pct.toFixed(1)}%`;
+            progTime.textContent = `Saved ${fmtTime(saved.t)} / ${fmtTime(dur)}`;
+            progCh.textContent = "";
+            progPct.textContent = `${Math.round(pct)}%`;
+          }
+        } else {
+          pBtn.textContent = "▶ Play Episode";
+          if (progWrap) progWrap.classList.remove("visible");
+        }
+      }
+    });
+  }
+
+  function updateScrubDisplay(overrideTrueSec){
+    if (!currentEpisode) return;
+    const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
+    const curTrue = overrideTrueSec != null ? overrideTrueSec : getCurrentTrueTime();
+    const pct = dur > 0 ? Math.min(100, Math.max(0, (curTrue / dur) * 100)) : 0;
+    timeCurEl.textContent = fmtTime(curTrue);
+    timeDurEl.textContent = dur > 0 ? fmtTime(dur) : (currentEpisode.dur || "0:00");
+    scrubFillEl.style.width = `${pct.toFixed(2)}%`;
+    scrubThumbEl.style.left = `${pct.toFixed(2)}%`;
+    scrubEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+    scrubEl.setAttribute("aria-valuetext", `${fmtTime(curTrue)} of ${fmtTime(dur)}`);
+    const ch = getChapterForTime(currentEpisode, curTrue);
+    playerChEl.textContent = ch ? `Ch ${ch.idx}: ${ch.label}` : `EP ${currentEpisode.ep || "?"} · Direct Podbean Stream`;
+  }
+
+  function updateMediaSession(ep){
+    if (!("mediaSession" in navigator) || !ep) return;
+    try {
+      const artUrl = catalogMeta.artwork || document.getElementById("cv-artwork").src;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `EP ${ep.ep || "?"}: ${ep.title}`,
+        artist: (ep.guests && ep.guests.length) ? `Darren Schaefer with ${ep.guests.join(", ")}` : "Darren Schaefer",
+        album: "The Cooper Vortex",
+        artwork: artUrl ? [{ src: artUrl, sizes: "512x512", type: "image/jpeg" }] : []
+      });
+      navigator.mediaSession.setActionHandler("play", () => audioEl.play().catch(() => {}));
+      navigator.mediaSession.setActionHandler("pause", () => audioEl.pause());
+      navigator.mediaSession.setActionHandler("seekbackward", () => skipSeconds(-15));
+      navigator.mediaSession.setActionHandler("seekforward", () => skipSeconds(30));
+      navigator.mediaSession.setActionHandler("seekto", (details) => {
+        if (currentEpisode && details && typeof details.seekTime === "number"){
+          seekTrueTime(currentEpisode, details.seekTime, false);
+        }
+      });
+    } catch {}
+  }
+
+  function seekTrueTime(ep, targetTrueSec, withCushion = false){
+    if (!ep) return;
+    const dur = Number(ep.dur_s || audioEl.duration || 0);
+    let target = Math.max(0, Number(targetTrueSec || 0));
+    if (withCushion && target > 0) target = Math.max(0, target - SEEK_CUSHION_SECONDS);
+    if (dur > 2) target = Math.min(dur - 1, target);
+
+    const seekTime = computeCompensatedSeek(ep, target);
+    programmaticSeekUntil = Date.now() + 1200;
+    audioEl.currentTime = seekTime;
+    updateScrubDisplay(target);
+    saveEpisodeProgress(ep, target);
   }
 
   function playEpisode(ep, startSeconds = 0, syncTranscript = false){
+    const isSame = currentEpisode && currentEpisode.id === ep.id && audioEl.dataset.epId === ep.id && audioEl.src;
     currentEpisode = ep;
     playerBar.classList.remove("hidden");
-    playerKicker.textContent = `Episode ${ep.ep || "?"} · Streaming direct from Podbean`;
+    document.body.classList.add("cv-player-open");
+    playerKicker.textContent = `EP ${ep.ep || "?"} · Direct Podbean Stream`;
     playerTitle.textContent = ep.title;
+    if (catalogMeta.artwork) playerArt.src = catalogMeta.artwork;
+    renderPlayerChapterTicks(ep);
     updateSyncBadge();
+    updateResumeChip();
+    updateMediaSession(ep);
 
     const targetTrue = startSeconds > 0 ? Math.max(0, startSeconds - SEEK_CUSHION_SECONDS) : 0;
-    const manualOff = syncOffsets.get(ep.id) || 0;
-    let seekTime = 0;
-    if (targetTrue > 0){
-      const { seekSec, landedTrue } = xingExactSeek(ep, targetTrue);
-      autoDrifts.set(ep.id, seekSec - landedTrue);
-      seekTime = Math.max(0, seekSec + manualOff);
-    } else {
-      autoDrifts.set(ep.id, 0);
-      seekTime = 0;
+    const seekTime = computeCompensatedSeek(ep, targetTrue);
+
+    if (syncTranscript && ep.has_transcript){
+      openDrawerTab(ep, "transcript", startSeconds);
     }
 
-    if (syncTranscript && ep.has_transcript) openTranscriptAt(ep, startSeconds);
-
-    if (audioEl.dataset.epId === ep.id && audioEl.src){
+    if (isSame){
       programmaticSeekUntil = Date.now() + 1200;
       audioEl.currentTime = seekTime;
+      audioEl.playbackRate = SPEEDS[speedIdx];
       audioEl.play().catch(() => {});
+      updateScrubDisplay(targetTrue);
+      updatePlayIcons();
       return;
     }
+
     audioEl.dataset.epId = ep.id;
     audioEl.src = ep.audio;
+    updateScrubDisplay(targetTrue);
     const onReady = () => {
       programmaticSeekUntil = Date.now() + 1200;
       audioEl.currentTime = seekTime;
-      audioEl.playbackRate = speeds[speedIdx];
+      audioEl.playbackRate = SPEEDS[speedIdx];
+      renderPlayerChapterTicks(ep);
       audioEl.play().catch(() => {});
+      updatePlayIcons();
       audioEl.removeEventListener("loadedmetadata", onReady);
     };
     audioEl.addEventListener("loadedmetadata", onReady);
     audioEl.load();
   }
 
-  // If the user drags the native audio scrubber manually, recompute Xing seek drift automatically
+  function skipSeconds(delta){
+    if (!currentEpisode || !audioEl.src) return;
+    const dur = Number(currentEpisode.dur_s || audioEl.duration || 99999);
+    const nextTrue = Math.max(0, Math.min(dur - 1, getCurrentTrueTime() + delta));
+    seekTrueTime(currentEpisode, nextTrue, false);
+  }
+
+  function closePlayer(){
+    if (currentEpisode){
+      saveEpisodeProgress(currentEpisode, getCurrentTrueTime());
+    }
+    audioEl.pause();
+    playerBar.classList.add("hidden");
+    document.body.classList.remove("cv-player-open");
+    syncAllCardsPlaybackUI();
+    updateResumeChip();
+  }
+
+  // Fallback: if external/OS seek fires directly on <audio>, recompute Xing forward drift automatically
   audioEl.addEventListener("seeked", () => {
     if (!currentEpisode || Date.now() < programmaticSeekUntil) return;
     const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
@@ -482,67 +1485,160 @@
     } else {
       autoDrifts.set(currentEpisode.id, 0);
     }
+    updateScrubDisplay();
+  });
+
+  audioEl.addEventListener("play", updatePlayIcons);
+  audioEl.addEventListener("pause", () => {
+    updatePlayIcons();
+    if (currentEpisode) saveEpisodeProgress(currentEpisode, getCurrentTrueTime());
+  });
+  audioEl.addEventListener("ended", () => {
+    updatePlayIcons();
+    if (currentEpisode){
+      delete savedProgress[currentEpisode.id];
+      persistProgress();
+      updateResumeChip();
+    }
   });
 
   audioEl.addEventListener("timeupdate", () => {
     if (!currentEpisode) return;
+    const curTrue = getCurrentTrueTime();
+    if (!isScrubbing) updateScrubDisplay(curTrue);
+
+    const now = Date.now();
+    if (now - lastSavedAt > 5000){
+      lastSavedAt = now;
+      saveEpisodeProgress(currentEpisode, curTrue);
+      syncAllCardsPlaybackUI();
+    } else {
+      // Lightweight live time update on active card button & progress bar
+      const card = document.getElementById(`ep-${currentEpisode.id}`);
+      if (card){
+        const pBtn = card.querySelector(".play-btn");
+        if (pBtn && !audioEl.paused) pBtn.textContent = `⏸ Playing · ${fmtTime(curTrue)}`;
+        const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
+        if (dur > 0){
+          const pct = Math.min(100, Math.max(0, (curTrue / dur) * 100));
+          const pf = card.querySelector(".cv-card-prog-fill");
+          const pt = card.querySelector(".cv-card-prog-time");
+          const pp = card.querySelector(".cv-card-prog-pct");
+          if (pf) pf.style.width = `${pct.toFixed(1)}%`;
+          if (pt) pt.textContent = `${fmtTime(curTrue)} / ${fmtTime(dur)}`;
+          if (pp) pp.textContent = `${Math.round(pct)}%`;
+        }
+      }
+    }
+
+    // Highlight & auto-follow open transcript drawer
     const card = document.getElementById(`ep-${currentEpisode.id}`);
     if (!card) return;
     const drawer = card.querySelector(".cv-drawer.open");
-    if (!drawer) return;
-    const t = (audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id);
-    let active = null;
-    for (const r of drawer.querySelectorAll(".cv-utt")){
-      if (Number(r.dataset.start || 0) <= t + 0.5) active = r;
-      else break;
-    }
-    if (active && !active.classList.contains("utt-active")){
-      drawer.querySelectorAll(".cv-utt.utt-active").forEach(el => el.classList.remove("utt-active"));
-      active.classList.add("utt-active");
-      if (followAudio && !audioEl.paused){
-        drawer.scrollTo({ top: Math.max(0, active.offsetTop - drawer.offsetTop - 60), behavior: "smooth" });
-      }
-    }
+    if (!drawer || drawer.dataset.tab !== "transcript") return;
+    const body = drawer.querySelector(".cv-drawer-body");
+    highlightTranscriptAt(body, curTrue, false);
   });
 
-  back15Btn.addEventListener("click", () => {
-    if (!currentEpisode || !audioEl.src) return;
-    const curTrue = Math.max(0, (audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id) - 15);
-    playEpisode(currentEpisode, curTrue, false);
+  // Custom Scrub Bar Drag & Click (routed through Xing inverse TOC)
+  function scrubFromClientX(clientX, commit){
+    if (!currentEpisode) return;
+    const dur = Number(currentEpisode.dur_s || audioEl.duration || 0);
+    if (!dur) return;
+    const rect = scrubEl.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+    const targetTrue = frac * dur;
+    updateScrubDisplay(targetTrue);
+    if (commit) seekTrueTime(currentEpisode, targetTrue, false);
+  }
+  scrubEl.addEventListener("pointerdown", (e) => {
+    if (!currentEpisode) return;
+    isScrubbing = true;
+    scrubEl.setPointerCapture(e.pointerId);
+    scrubFromClientX(e.clientX, false);
   });
-  fwd15Btn.addEventListener("click", () => {
+  scrubEl.addEventListener("pointermove", (e) => {
+    if (!isScrubbing) return;
+    scrubFromClientX(e.clientX, false);
+  });
+  scrubEl.addEventListener("pointerup", (e) => {
+    if (!isScrubbing) return;
+    isScrubbing = false;
+    scrubFromClientX(e.clientX, true);
+  });
+  scrubEl.addEventListener("pointercancel", () => { isScrubbing = false; });
+  scrubEl.addEventListener("keydown", (e) => {
+    if (!currentEpisode) return;
+    if (e.key === "ArrowLeft"){ e.preventDefault(); skipSeconds(-15); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); skipSeconds(30); }
+    else if (e.key === "Home"){ e.preventDefault(); seekTrueTime(currentEpisode, 0, false); }
+  });
+
+  playToggleBtn.addEventListener("click", () => {
     if (!currentEpisode || !audioEl.src) return;
-    const dur = Number(currentEpisode.dur_s || audioEl.duration || 99999);
-    const curTrue = Math.min(dur - 2, (audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id) + 15);
-    playEpisode(currentEpisode, curTrue, false);
+    if (audioEl.paused) audioEl.play().catch(() => {});
+    else audioEl.pause();
+  });
+  back15Btn.addEventListener("click", () => skipSeconds(-15));
+  fwd30Btn.addEventListener("click", () => skipSeconds(30));
+  closeDeskBtn.addEventListener("click", closePlayer);
+  closeMobBtn.addEventListener("click", closePlayer);
+  playerJumpBtn.addEventListener("click", () => {
+    if (!currentEpisode) return;
+    ensureEpisodeVisible(currentEpisode.id);
+    const card = document.getElementById(`ep-${currentEpisode.id}`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   syncResetBtn.addEventListener("click", () => {
     if (!currentEpisode) return;
     syncOffsets.delete(currentEpisode.id);
     updateSyncBadge();
   });
-
   speedBtn.addEventListener("click", () => {
-    speedIdx = (speedIdx + 1) % speeds.length;
-    audioEl.playbackRate = speeds[speedIdx];
-    speedBtn.textContent = `${speeds[speedIdx]}x`;
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    audioEl.playbackRate = SPEEDS[speedIdx];
+    speedBtn.textContent = `${SPEEDS[speedIdx]}x`;
   });
-
   shareBtn.addEventListener("click", async () => {
     if (!currentEpisode) return;
-    const t = Math.max(0, Math.floor((audioEl.currentTime || 0) - getTotalOffset(currentEpisode.id)));
+    const t = Math.max(0, Math.floor(getCurrentTrueTime()));
     const u = new URL(window.location.href);
     u.searchParams.set("ep", currentEpisode.id);
     if (t > 0) u.searchParams.set("t", String(t)); else u.searchParams.delete("t");
+    const txtSpan = shareBtn.querySelector(".cv-p-share-txt");
     try {
       await navigator.clipboard.writeText(u.toString());
-      shareBtn.textContent = "Copied";
-      setTimeout(() => shareBtn.textContent = "Share", 1400);
+      if (txtSpan) txtSpan.textContent = " Copied";
+      else shareBtn.title = "Copied link";
+      setTimeout(() => { if (txtSpan) txtSpan.textContent = " Share Time"; }, 1400);
     } catch {
       window.prompt("Copy timestamp link:", u.toString());
     }
   });
 
+  // Safe Global Keyboard Shortcuts while Player is Open
+  document.addEventListener("keydown", (e) => {
+    if (playerBar.classList.contains("hidden") || !currentEpisode) return;
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
+    if (document.querySelector("#tv-search-modal.open, .search-modal.open")) return;
+    if (e.code === "Space" && tag !== "BUTTON" && tag !== "A"){
+      e.preventDefault();
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    } else if (e.key === "ArrowLeft" && !e.altKey && !e.ctrlKey && !e.metaKey){
+      e.preventDefault();
+      skipSeconds(-15);
+    } else if (e.key === "ArrowRight" && !e.altKey && !e.ctrlKey && !e.metaKey){
+      e.preventDefault();
+      skipSeconds(30);
+    }
+  });
+  window.addEventListener("beforeunload", () => {
+    if (currentEpisode) saveEpisodeProgress(currentEpisode, getCurrentTrueTime());
+  });
+
+  /* ---------- Static Sharded Search Engine (Full Counts + Lazy Snippets + AbortController) ---------- */
   function suspectSearchTerms(name){
     const clean = String(name || "").trim().toLowerCase();
     if (!clean) return [];
@@ -555,6 +1651,7 @@
 
   function makeSnippet(text, rx){
     const raw = String(text || "");
+    rx.lastIndex = 0;
     const m = rx.exec(raw);
     rx.lastIndex = 0;
     let slice = raw;
@@ -568,23 +1665,52 @@
     return esc(slice).replace(rx, "<mark>$1</mark>");
   }
 
-  async function runTranscriptSearch(query, suspectOverride = ""){
+  function clearSearchState(){
+    if (searchAbort){ searchAbort.abort(); searchAbort = null; }
+    searchState = { key: "", query: "", suspect: "", label: "", phrases: [], hlRx: null, exactPhraseMode: false, matches: new Map() };
+    crumbQEl.textContent = "";
+    statusBadgeEl.textContent = "";
+    statusHintEl.textContent = "";
+  }
+
+  async function runTranscriptSearch(query, suspectOverride){
     const q = (query || "").trim();
     const susp = (suspectOverride !== undefined ? suspectOverride : suspectSel.value || "").trim();
     const key = `${q.toLowerCase()}|${susp.toLowerCase()}`;
-    remoteHitsByEpisode = new Map();
-    lastHitKey = key;
-    activeHitsLabel = q ? `Transcript hits for "${q}"` : susp ? `Where ${susp} is mentioned` : "";
+    const mySeq = ++searchSeq;
+    if (searchAbort) searchAbort.abort();
+    searchAbort = new AbortController();
+    const signal = searchAbort.signal;
+
+    const cleanLabelQ = stripOuterQuotes(q);
+    searchState = {
+      key,
+      query: q,
+      suspect: susp,
+      label: cleanLabelQ ? `Transcript hits for "${cleanLabelQ}"` : susp ? `Where ${susp} is mentioned` : "",
+      phrases: [],
+      hlRx: null,
+      exactPhraseMode: false,
+      matches: new Map()
+    };
+
+    crumbQEl.textContent = cleanLabelQ ? `› Spoken Search: "${cleanLabelQ}"` : susp ? `› Suspect: ${susp}` : "";
 
     if (!q && !susp){
-      noteEl.textContent = "";
+      statusBadgeEl.textContent = "";
+      statusHintEl.textContent = "";
       renderEpisodes();
       return;
     }
 
-    noteEl.textContent = q ? "Searching all 105 transcripts…" : `Finding transcript mentions of ${susp}…`;
+    // Default to relevance when searching unless the user explicitly chose another sort
+    if (!userPickedSort){
+      sortSel.value = "relevance";
+    }
 
-    // Build candidate term sets: AND across user query words, OR across suspect aliases
+    statusBadgeEl.textContent = q ? `Searching ${episodes.length} transcripts…` : `Finding mentions of ${susp}…`;
+    statusHintEl.textContent = "";
+
     const phrases = [];
     const reqTerms = [];
     const orTerms = [];
@@ -613,16 +1739,19 @@
 
     const allLookupTerms = Array.from(new Set([...reqTerms, ...orTerms]));
     if (!allLookupTerms.length){
-      noteEl.textContent = "Showing catalog matches.";
+      statusBadgeEl.textContent = "Showing catalog matches";
       renderEpisodes();
       return;
     }
 
-    // Fetch needed 2-letter index shards in parallel
     const prefixes = Array.from(new Set(allLookupTerms.map(t => t.slice(0, 2))));
-    await Promise.all(prefixes.map(loadShard));
+    try {
+      await Promise.all(prefixes.map(p => loadShard(p, signal)));
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    if (mySeq !== searchSeq) return;
 
-    // Collect postings per term: Map<epIdx, Set<uttIdx>>
     function postingsForTerm(term, allowPrefix){
       const shard = shardCache.get(term.slice(0, 2)) || {};
       const out = new Map();
@@ -667,101 +1796,266 @@
       }
     }
 
-    // Scope to suspect-tagged episodes when suspect filter is active
-    const candidateEntries = [];
-    for (const [ei, uSet] of candidateMap.entries()){
-      const ep = episodes[ei];
-      if (!ep) continue;
-      if (susp && !(ep.suspects || []).includes(susp)) continue;
-      candidateEntries.push({ ep, uIdxs: Array.from(uSet).sort((a,b) => a - b) });
-    }
-    candidateEntries.sort((a,b) => {
-      if (susp) return getSuspectPct(b.ep, susp) - getSuspectPct(a.ep, susp) || b.uIdxs.length - a.uIdxs.length;
-      return b.uIdxs.length - a.uIdxs.length;
-    });
-
-    const topCandidates = candidateEntries.slice(0, 45);
     const hlNeedles = phrases.length ? phrases : (q ? reqTerms : suspectSearchTerms(susp));
     const escapedAlt = hlNeedles
       .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
       .sort((a,b) => b.length - a.length)
       .join("|");
-    const hlRx = new RegExp(`(${escapedAlt})`, "gi");
+    searchState.phrases = phrases;
+    searchState.exactPhraseMode = phrases.length > 0;
+    searchState.hlRx = escapedAlt ? new RegExp(`(${escapedAlt})`, "gi") : null;
 
-    let totalHits = 0;
-    await Promise.all(topCandidates.map(async ({ ep, uIdxs }) => {
-      const utts = await loadTranscript(ep);
-      const verified = [];
-      for (const ui of uIdxs){
-        const u = utts[ui];
-        if (!u) continue;
-        const low = (u.text || "").toLowerCase();
-        if (phrases.length && !phrases.every(ph => low.includes(ph))) continue;
-        verified.push(u);
-      }
-      if (!verified.length) return;
-      totalHits += verified.length;
-      // Pick up to 6 well-spaced hits across the episode
-      let picked = verified;
-      if (verified.length > 6){
-        picked = [];
-        for (let i = 0; i < 6; i++){
-          picked.push(verified[Math.floor((i * (verified.length - 1)) / 5)]);
-        }
-      }
-      remoteHitsByEpisode.set(ep.id, {
-        total: verified.length,
-        hits: picked.map(u => ({
-          speaker: u.speaker_name,
-          start: u.start,
-          snippet_html: makeSnippet(u.text, hlRx)
-        }))
+    // Populate ALL matching episodes from shards (no 45-episode cap!)
+    for (const [ei, uSet] of candidateMap.entries()){
+      const ep = episodes[ei];
+      if (!ep) continue;
+      if (susp && !(ep.suspects || []).includes(susp)) continue;
+      const uIdxs = Array.from(uSet).sort((a,b) => a - b);
+      searchState.matches.set(ep.id, {
+        ep,
+        uIdxs,
+        estCount: uIdxs.length,
+        verified: null,
+        loading: false,
+        loaded: false,
+        expanded: false
       });
-    }));
+    }
 
-    noteEl.textContent = totalHits
-      ? `${totalHits.toLocaleString()} spoken hit(s) across ${remoteHitsByEpisode.size} episode(s)`
-      : "No spoken transcript hits (showing title/notes matches if any)";
+    visibleLimit = PAGE_SIZE;
+    updateSearchStatusBanner();
     renderEpisodes();
   }
 
-  function populateFilters(){
-    const guests = new Set();
-    const suspects = new Map();
-    const topics = new Set(["All"]);
-    for (const ep of episodes){
-      (ep.guests || []).forEach(g => guests.add(g));
-      (ep.suspects || []).forEach(s => suspects.set(s, (suspects.get(s) || 0) + 1));
-      (ep.topics || []).forEach(t => topics.add(t));
-    }
-    guestSel.innerHTML = '<option value="">All Guests</option>' +
-      Array.from(guests).sort().map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
-    const sortedSuspects = Array.from(suspects.entries()).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    suspectSel.innerHTML = '<option value="">All Suspects</option>' +
-      sortedSuspects.map(([s, n]) => `<option value="${esc(s)}">${esc(s)} (${n})</option>`).join("");
-
-    topicsEl.innerHTML = "";
-    Array.from(topics).forEach(t => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `cv-pill${t === activeTopic ? " active" : ""}`;
-      b.textContent = t;
-      b.addEventListener("click", () => {
-        activeTopic = t;
-        topicsEl.querySelectorAll(".cv-pill").forEach(x => x.classList.toggle("active", x.textContent === activeTopic));
-        renderEpisodes();
-      });
-      topicsEl.appendChild(b);
-    });
+  function getMatchCount(entry){
+    if (!entry) return 0;
+    return entry.loaded && entry.verified ? entry.verified.length : entry.estCount;
   }
 
-  function renderEpisodes(){
+  function updateSearchStatusBanner(){
+    const q = qInput.value.trim();
+    const susp = suspectSel.value.trim();
+    const currentKey = `${q.toLowerCase()}|${susp.toLowerCase()}`;
+    if (!q && !susp){
+      statusBadgeEl.textContent = "";
+      statusHintEl.textContent = "";
+      return;
+    }
+    if (currentKey !== searchState.key){
+      statusBadgeEl.textContent = "";
+      statusHintEl.textContent = `Press Enter or click Search Archive to search all ${fmtWordsCompact(catalogMeta.total_words)} spoken words`;
+      return;
+    }
+    let totalHits = 0;
+    let epWithHits = 0;
+    for (const entry of searchState.matches.values()){
+      const c = getMatchCount(entry);
+      if (c > 0){
+        totalHits += c;
+        epWithHits++;
+      }
+    }
+    if (totalHits > 0){
+      const sortLabel = sortSel.value === "relevance" ? " · sorted by relevance" : "";
+      statusBadgeEl.textContent = `${totalHits.toLocaleString()} spoken hit${totalHits === 1 ? "" : "s"} across ${epWithHits} episode${epWithHits === 1 ? "" : "s"}${sortLabel}`;
+      statusHintEl.textContent = searchState.exactPhraseMode
+        ? `Exact phrase match across ${fmtWordsCompact(catalogMeta.total_words)} indexed words`
+        : `Spoken transcript index across ${fmtWordsCompact(catalogMeta.total_words)} words`;
+    } else {
+      statusBadgeEl.textContent = "No spoken transcript hits";
+      statusHintEl.textContent = "Showing title and notes matches if any";
+    }
+  }
+
+  async function hydrateVisibleSnippets(visibleEntries){
+    const mySeq = searchSeq;
+    const signal = searchAbort ? searchAbort.signal : undefined;
+    const need = visibleEntries.filter(e => e && !e.loaded && !e.loading);
+    if (!need.length) return;
+
+    const BATCH = 6;
+    for (let i = 0; i < need.length; i += BATCH){
+      if (mySeq !== searchSeq) return;
+      const slice = need.slice(i, i + BATCH);
+      await Promise.all(slice.map(async (entry) => {
+        entry.loading = true;
+        try {
+          const utts = await loadTranscript(entry.ep, signal);
+          if (mySeq !== searchSeq) return;
+          const verified = [];
+          for (const ui of entry.uIdxs){
+            const u = utts[ui];
+            if (!u) continue;
+            const low = (u.text || "").toLowerCase();
+            if (searchState.phrases.length && !searchState.phrases.every(ph => low.includes(ph))) continue;
+            verified.push({
+              speaker: u.speaker_name,
+              start: u.start,
+              snippet_html: searchState.hlRx ? makeSnippet(u.text, searchState.hlRx) : esc(u.text)
+            });
+          }
+          entry.verified = verified;
+          entry.loaded = true;
+          entry.loading = false;
+          renderCardHitsIntoDom(entry);
+        } catch (err) {
+          entry.loading = false;
+          if (err && err.name === "AbortError") return;
+        }
+      }));
+      if (mySeq === searchSeq) updateSearchStatusBanner();
+    }
+  }
+
+  function pickSpacedHits(arr, maxCount){
+    if (arr.length <= maxCount) return arr;
+    const out = [];
+    for (let i = 0; i < maxCount; i++){
+      out.push(arr[Math.floor((i * (arr.length - 1)) / (maxCount - 1))]);
+    }
+    return out;
+  }
+
+  function renderCardHitsIntoDom(entry){
+    const card = document.getElementById(`ep-${entry.ep.id}`);
+    if (!card) return;
+    const container = card.querySelector(".cv-hits");
+    const hitBadge = card.querySelector(".cv-hit-badge");
+    if (!container) return;
+
+    if (!entry.loaded){
+      container.innerHTML = `<div class="cv-hit-top"><span class="cv-hit-hd">${esc(searchState.label || "Spoken matches")}</span><span class="cv-hit-sub">Loading ${entry.estCount} spoken snippet${entry.estCount === 1 ? "" : "s"}…</span></div>`;
+      return;
+    }
+
+    const all = entry.verified || [];
+    if (hitBadge){
+      if (all.length > 0){
+        hitBadge.textContent = `${all.length} spoken hit${all.length === 1 ? "" : "s"}`;
+        hitBadge.style.display = "";
+      } else {
+        hitBadge.style.display = "none";
+      }
+    }
+    if (!all.length){
+      container.remove();
+      card.classList.remove("has-hits");
+      return;
+    }
+
+    const shown = entry.expanded ? all : pickSpacedHits(all, 3);
+    container.innerHTML = "";
+    const top = document.createElement("div");
+    top.className = "cv-hit-top";
+    top.innerHTML = `
+      <span class="cv-hit-hd">${esc(searchState.label || "Spoken matches")} (${all.length} mention${all.length === 1 ? "" : "s"} — click any row to play & jump)</span>
+      <span class="cv-hit-sub">${entry.expanded || all.length <= 3 ? `Showing all ${all.length}` : `Showing top ${shown.length} of ${all.length}`}</span>
+    `;
+    container.appendChild(top);
+
+    for (const h of shown){
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "cv-hit";
+      row.innerHTML = `<span class="cv-ts">▶ ${fmtTime(h.start)}</span><span><span class="cv-spk">${esc(h.speaker)}:</span><span>${h.snippet_html}</span></span><span class="cv-hit-jump">Jump ↵</span>`;
+      row.addEventListener("click", () => playEpisode(entry.ep, h.start, true));
+      container.appendChild(row);
+    }
+
+    if (all.length > 3){
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "cv-hits-more";
+      toggle.textContent = entry.expanded
+        ? `Show fewer mentions in EP ${entry.ep.ep || "?"} ▴`
+        : `Show all ${all.length} mentions in EP ${entry.ep.ep || "?"} ▾`;
+      toggle.addEventListener("click", () => {
+        entry.expanded = !entry.expanded;
+        renderCardHitsIntoDom(entry);
+      });
+      container.appendChild(toggle);
+    }
+  }
+
+  /* ---------- Filters, Topic Pills & Rendering ---------- */
+  function populateFilters(){
+    const guests = new Map();
+    const suspects = new Map();
+    const topics = new Map();
+    for (const ep of episodes){
+      (ep.guests || []).forEach(g => guests.set(g, (guests.get(g) || 0) + 1));
+      (ep.suspects || []).forEach(s => suspects.set(s, (suspects.get(s) || 0) + 1));
+      (ep.topics || []).forEach(t => topics.set(t, (topics.get(t) || 0) + 1));
+    }
+
+    const sortedGuests = Array.from(guests.entries()).sort((a,b) => a[0].localeCompare(b[0]));
+    guestSel.innerHTML = `<option value="">All Guests (${sortedGuests.length})</option>` +
+      sortedGuests.map(([g, n]) => `<option value="${esc(g)}">${esc(g)}${n > 1 ? ` (${n})` : ""}</option>`).join("");
+
+    const sortedSuspects = Array.from(suspects.entries()).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    suspectSel.innerHTML = `<option value="">All Suspects (${sortedSuspects.length})</option>` +
+      sortedSuspects.map(([s, n]) => `<option value="${esc(s)}">${esc(s)} (${n})</option>`).join("");
+
+    renderTopicPills(topics);
+  }
+
+  function renderTopicPills(topicCountMap){
+    const sortedTopics = Array.from(topicCountMap.entries()).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const MAX_VISIBLE_DESKTOP = 8;
+    topicsEl.innerHTML = "";
+
+    const makePill = (label, count, isActive) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `cv-pill${isActive ? " active" : ""}`;
+      b.dataset.topic = label;
+      b.setAttribute("aria-pressed", isActive ? "true" : "false");
+      b.innerHTML = `${esc(label)} <span class="cv-pill-cnt">${count}</span>`;
+      b.addEventListener("click", () => {
+        activeTopic = label;
+        visibleLimit = PAGE_SIZE;
+        topicsEl.querySelectorAll(".cv-pill[data-topic]").forEach(x => {
+          const on = x.dataset.topic === activeTopic;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderEpisodes();
+      });
+      return b;
+    };
+
+    topicsEl.appendChild(makePill("All", episodes.length, activeTopic === "All"));
+    sortedTopics.forEach(([t, cnt], idx) => {
+      const pill = makePill(t, cnt, activeTopic === t);
+      if (!showAllTopics && idx >= MAX_VISIBLE_DESKTOP && activeTopic !== t){
+        pill.style.display = window.innerWidth <= 740 ? "" : "none";
+        pill.dataset.overflow = "1";
+      }
+      topicsEl.appendChild(pill);
+    });
+
+    const hiddenCount = sortedTopics.length - MAX_VISIBLE_DESKTOP;
+    if (hiddenCount > 0){
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "cv-pill cv-pill-more";
+      moreBtn.textContent = showAllTopics ? "Fewer topics ▴" : `+${hiddenCount} topics ▾`;
+      moreBtn.addEventListener("click", () => {
+        showAllTopics = !showAllTopics;
+        renderTopicPills(topicCountMap);
+      });
+      topicsEl.appendChild(moreBtn);
+    }
+  }
+
+  function getFilteredSortedList(){
     const q = qInput.value.trim().toLowerCase();
-    const qPlain = q.replace(/^"|"$/g, "");
+    const qPlain = stripOuterQuotes(q);
     const gFilter = guestSel.value;
     const sFilter = suspectSel.value;
     const sort = sortSel.value;
     const currentKey = `${q}|${sFilter.toLowerCase()}`;
+    const hasActiveSearch = currentKey === searchState.key && searchState.matches.size > 0;
 
     const list = [];
     for (const ep of episodes){
@@ -769,9 +2063,8 @@
       if (gFilter && !(ep.guests || []).includes(gFilter)) continue;
       if (sFilter && !(ep.suspects || []).includes(sFilter)) continue;
 
-      const entry = currentKey === lastHitKey ? remoteHitsByEpisode.get(ep.id) : null;
-      const hits = entry ? entry.hits : [];
-      const totalMentions = entry ? entry.total : 0;
+      const matchEntry = hasActiveSearch ? searchState.matches.get(ep.id) : null;
+      const hitCount = getMatchCount(matchEntry);
 
       if (q){
         const hay = [
@@ -779,26 +2072,67 @@
           ...(ep.guests || []), ...(ep.suspects || []), ...(ep.topics || []),
           ep.ep ? `episode ${ep.ep} e${ep.ep}` : ""
         ].join(" ").toLowerCase();
-        if (!hay.includes(qPlain) && !hits.length) continue;
+        if (!hay.includes(qPlain) && hitCount === 0) continue;
       }
-      list.push({ ep, hits, totalMentions });
+      list.push({ ep, matchEntry, hitCount });
     }
 
-    if (sort === "oldest") list.sort((a,b) => (a.ep.ep || 0) - (b.ep.ep || 0));
-    else if (sort === "longest") list.sort((a,b) => (b.ep.dur_s || 0) - (a.ep.dur_s || 0));
-    else list.sort((a,b) => (b.ep.ep || 0) - (a.ep.ep || 0));
-
-    if (sFilter){
-      list.sort((a,b) => getSuspectPct(b.ep, sFilter) - getSuspectPct(a.ep, sFilter) || (b.ep.ep || 0) - (a.ep.ep || 0));
-    } else if (activeTopic !== "All"){
-      list.sort((a,b) => getTopicPct(b.ep, activeTopic) - getTopicPct(a.ep, activeTopic) || (b.ep.ep || 0) - (a.ep.ep || 0));
+    // Respect user's Sort Order strictly (never silently override!)
+    if (sort === "oldest"){
+      list.sort((a,b) => (a.ep.ep || 0) - (b.ep.ep || 0));
+    } else if (sort === "longest"){
+      list.sort((a,b) => (b.ep.dur_s || 0) - (a.ep.dur_s || 0));
+    } else if (sort === "relevance"){
+      list.sort((a,b) => {
+        if (b.hitCount !== a.hitCount) return b.hitCount - a.hitCount;
+        if (sFilter){
+          const sp = getSuspectPct(b.ep, sFilter) - getSuspectPct(a.ep, sFilter);
+          if (sp !== 0) return sp;
+        }
+        if (activeTopic !== "All"){
+          const tp = getTopicPct(b.ep, activeTopic) - getTopicPct(a.ep, activeTopic);
+          if (tp !== 0) return tp;
+        }
+        return (b.ep.ep || 0) - (a.ep.ep || 0);
+      });
+    } else {
+      list.sort((a,b) => (b.ep.ep || 0) - (a.ep.ep || 0));
     }
-    if (q && remoteHitsByEpisode.size){
-      list.sort((a,b) => (b.hits.length > 0 ? 1 : 0) - (a.hits.length > 0 ? 1 : 0));
-    }
 
-    countEl.textContent = `Showing ${list.length} of ${episodes.length} episodes`;
+    return list;
+  }
+
+  function ensureEpisodeVisible(epId){
+    const list = getFilteredSortedList();
+    const idx = list.findIndex(item => item.ep.id === epId);
+    if (idx >= visibleLimit){
+      visibleLimit = idx + 10;
+      renderEpisodes();
+    }
+  }
+
+  function renderEpisodes(){
+    const list = getFilteredSortedList();
+    const sort = sortSel.value;
+    sortSel.classList.toggle("cv-sort-active", sort === "relevance" && (qInput.value.trim() || suspectSel.value));
+    listEl.classList.toggle("is-compact", viewMode === "compact");
+
+    // Update query-level Primary FBI Write-up cross-link in status bar
+    const qw = getPrimaryWriteupForQuery(qInput.value.trim(), activeTopic);
+    queryWriteupEl.innerHTML = qw
+      ? `<a class="cv-writeup-pill" href="${esc(qw.url)}"><span class="cv-writeup-tag">Primary FBI Report:</span> ${esc(qw.title)} →</a>`
+      : "";
+
+    updateSearchStatusBanner();
+
+    const shown = list.slice(0, visibleLimit);
+    const rangeTxt = sort === "oldest" ? `E${minEpNum} → E${maxEpNum}` : sort === "newest" ? `E${maxEpNum} → E${minEpNum}` : "";
+    countEl.textContent = list.length === episodes.length && shown.length < list.length
+      ? `Showing ${shown.length} of ${list.length} episodes${rangeTxt ? ` · ${rangeTxt}` : ""}`
+      : `Showing ${shown.length} of ${list.length} matching episode${list.length === 1 ? "" : "s"}${list.length !== episodes.length ? ` (${episodes.length} total)` : rangeTxt ? ` · ${rangeTxt}` : ""}`;
+
     listEl.innerHTML = "";
+    pagerEl.innerHTML = "";
 
     if (!list.length){
       listEl.innerHTML = `<div class="cv-card"><p class="cv-summary">No episodes matched those filters. Try clearing a filter or broadening your search phrase.</p></div>`;
@@ -806,10 +2140,13 @@
     }
 
     const frag = document.createDocumentFragment();
-    for (const { ep, hits, totalMentions } of list){
+    const toHydrate = [];
+
+    for (const { ep, matchEntry, hitCount } of shown){
       const card = document.createElement("article");
-      card.className = `cv-card${hits.length ? " has-hits" : ""}`;
+      card.className = `cv-card${hitCount > 0 ? " has-hits" : ""}`;
       card.id = `ep-${ep.id}`;
+      card.dataset.epId = ep.id;
 
       const subMap = new Map((ep.subfiles || []).map(x => [x.suspect.toLowerCase(), x]));
       const suspectList = (ep.suspect_details && ep.suspect_details.length)
@@ -817,126 +2154,375 @@
       const topicList = (ep.topic_details && ep.topic_details.length)
         ? ep.topic_details : (ep.topics || []).map(topic => ({ topic, pct: null }));
 
+      // Guest byline
+      const guestBtns = (ep.guests || []).map(g =>
+        `<button type="button" class="cv-guest-btn" data-guest="${esc(g)}" title="Filter archive by guest ${esc(g)}">${esc(g)}</button>`
+      ).join(", ");
+      const bylineParts = [];
+      if (guestBtns) bylineParts.push(`<span>with ${guestBtns}</span>`);
+      if (ep.date) bylineParts.push(`<span>${esc(fmtDate(ep.date))}</span>`);
+      if (ep.dur) bylineParts.push(`<span>${esc(ep.dur)}</span>`);
+      if (ep.has_transcript && ep.words) bylineParts.push(`<span>${ep.words.toLocaleString()} words</span>`);
+
+      // Suspect chips capped at top 4 + toggle
+      const SUSPECT_CAP = 4;
       const chips = [];
-      (ep.guests || []).forEach(g => {
-        chips.push(`<button type="button" class="cv-chip cv-chip-guest" data-guest="${esc(g)}" title="Filter archive by guest ${esc(g)}">Guest: ${esc(g)}</button>`);
-      });
-      suspectList.forEach(sd => {
+      suspectList.forEach((sd, idx) => {
         const s = sd.name;
-        const pctHtml = sd.pct ? `<span class="cv-pct" title="Estimated share of episode discussing ${esc(s)}">${sd.pct}%</span>` : "";
+        const pctHtml = sd.pct ? `<span class="cv-pct" title="Estimated share discussing ${esc(s)}">${sd.pct}%</span>` : "";
         const sf = sd.subfile_no ? { subfile_no: sd.subfile_no } : subMap.get(s.toLowerCase());
         const deepCls = sd.pct && sd.pct >= 40 ? " deep-dive" : "";
-        const subLink = sf ? `<a href="../subfiles/#${sf.subfile_no}" title="Open FBI Subfile #${sf.subfile_no}">Sub #${sf.subfile_no}</a>` : "";
-        chips.push(`<span class="cv-chip cv-chip-suspect${deepCls}"><button type="button" class="cv-chip-sbtn" data-suspect="${esc(s)}" title="Filter by ${esc(s)} and pull transcript mentions">Suspect: ${esc(s)}</button>${pctHtml}${subLink}</span>`);
+        const extraCls = idx >= SUSPECT_CAP ? " cv-chip-extra" : "";
+        const subLink = sf ? `<a href="../subfiles/#${sf.subfile_no}" title="Open FBI Subfile #${sf.subfile_no}">Sub #${sf.subfile_no} →</a>` : "";
+        chips.push(`<span class="cv-chip cv-chip-suspect${deepCls}${extraCls}"><button type="button" class="cv-chip-sbtn" data-suspect="${esc(s)}" title="Filter by ${esc(s)} and pull transcript mentions">${esc(s)}</button>${pctHtml}${subLink}</span>`);
       });
+      if (suspectList.length > SUSPECT_CAP){
+        const extraN = suspectList.length - SUSPECT_CAP;
+        chips.push(`<button type="button" class="cv-chip cv-chip-more" data-extra="${extraN}" aria-expanded="false">+${extraN} more suspect${extraN === 1 ? "" : "s"} ▾</button>`);
+      }
+      if (suspectList.length && topicList.length){
+        chips.push(`<span class="cv-chip-sep" aria-hidden="true"></span>`);
+      }
       topicList.forEach(td => {
-        const pctHtml = td.pct ? `<span class="cv-pct" title="Estimated share of episode on ${esc(td.topic)}">${td.pct}%</span>` : "";
-        chips.push(`<button type="button" class="cv-chip cv-chip-tbtn" data-topic="${esc(td.topic)}">${esc(td.topic)}${pctHtml}</button>`);
+        const pctHtml = td.pct ? `<span class="cv-pct">${td.pct}%</span>` : "";
+        chips.push(`<button type="button" class="cv-chip cv-chip-tbtn" data-topic="${esc(td.topic)}">${esc(td.topic)} ${pctHtml}</button>`);
       });
 
-      const momentsHtml = (ep.moments || []).length
-        ? `<div class="cv-moments">${ep.moments.map(m => `<button type="button" class="cv-mbtn" data-t="${m.start_seconds}" title="Play audio & jump transcript to ${fmtTime(m.start_seconds)}"><b>${fmtTime(m.start_seconds)}</b>${esc(m.label)}</button>`).join("")}</div>`
+      const writeup = getPrimaryWriteupForEpisode(ep);
+      const writeupHtml = writeup
+        ? `<a class="cv-writeup-pill" href="${esc(writeup.url)}" title="Read primary-source FBI write-up: ${esc(writeup.title)}"><span class="cv-writeup-tag">Primary FBI Write-up:</span> ${esc(writeup.short)} →</a>`
         : "";
 
+      // Moments capped at top 3 + "+N chapters" toggle
+      const moms = ep.moments || [];
+      const MOM_CAP = 3;
+      let momentsHtml = "";
+      if (moms.length){
+        const mBtns = moms.map((m, idx) =>
+          `<button type="button" class="cv-mbtn${idx >= MOM_CAP ? " cv-mbtn-extra" : ""}" data-t="${m.start_seconds}" title="Play audio and jump transcript to ${fmtTime(m.start_seconds)}"><b>${fmtTime(m.start_seconds)}</b><span>${esc(m.label)}</span></button>`
+        ).join("");
+        const moreMoms = moms.length > MOM_CAP
+          ? `<button type="button" class="cv-moments-more" data-extra="${moms.length - MOM_CAP}" aria-expanded="false">+${moms.length - MOM_CAP} chapter${moms.length - MOM_CAP === 1 ? "" : "s"} ▾</button>`
+          : (moms.length > 1 ? `<button type="button" class="cv-moments-more cv-moments-mob-only" data-extra="${moms.length - 1}" aria-expanded="false">${moms.length} chapters ▾</button>` : "");
+        momentsHtml = `<div class="cv-moments">${mBtns}${moreMoms}</div>`;
+      }
+
+      const drawerId = `cv-drawer-${ep.id}`;
       card.innerHTML = `
         <div class="cv-head">
-          <div>
+          <div class="cv-head-left">
             <h2 class="cv-title">${esc(ep.title)}</h2>
-            <div class="cv-meta">${esc(ep.date)}${ep.dur ? ` · ${esc(ep.dur)}` : ""}${ep.has_transcript ? ` · ${ep.words.toLocaleString()} words` : ""}</div>
+            <div class="cv-byline">${bylineParts.join(' <span aria-hidden="true">·</span> ')}</div>
           </div>
-          <span class="cv-num">EP ${ep.ep || "—"}</span>
+          <div class="cv-head-badges">
+            <span class="cv-now-badge"><span class="cv-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>Now Playing</span>
+            ${hitCount > 0 ? `<span class="cv-hit-badge">${hitCount} spoken hit${hitCount === 1 ? "" : "s"}</span>` : ""}
+            <span class="cv-num">EP ${ep.ep || "—"}</span>
+          </div>
         </div>
-        ${chips.length ? `<div class="cv-chips">${chips.join("")}</div>` : ""}
+        <div class="cv-card-prog">
+          <span class="cv-card-prog-time"></span>
+          <span class="cv-card-prog-ch"></span>
+          <div class="cv-card-prog-track"><div class="cv-card-prog-fill"></div></div>
+          <span class="cv-card-prog-pct"></span>
+        </div>
+        ${(chips.length || writeupHtml) ? `<div class="cv-meta-row"><div class="cv-chips">${chips.join("")}</div>${writeupHtml}</div>` : ""}
         <p class="cv-summary">${esc(ep.summary || "")}</p>
         ${momentsHtml}
         <div class="cv-actions">
-          <button type="button" class="cv-btn cv-btn-primary play-btn">▶ Play Episode</button>
-          ${ep.has_transcript ? `<button type="button" class="cv-btn tr-btn">Read Transcript</button>` : ""}
-          ${ep.url ? `<a class="cv-btn" href="${esc(ep.url)}" target="_blank" rel="noopener">Podbean Page</a>` : ""}
+          <div class="cv-actions-left">
+            <button type="button" class="cv-btn cv-btn-primary cv-btn-sm play-btn">▶ Play Episode</button>
+            ${ep.has_transcript ? `<button type="button" class="cv-btn cv-btn-sm tr-btn" aria-expanded="false" aria-controls="${drawerId}">Transcript</button>` : ""}
+            <button type="button" class="cv-btn cv-btn-sm notes-btn" aria-expanded="false" aria-controls="${drawerId}">Show Notes</button>
+          </div>
+          ${ep.url ? `<a class="cv-podbean-link" href="${esc(ep.url)}" target="_blank" rel="noopener">Podbean Page <span aria-hidden="true">↗</span></a>` : ""}
         </div>
-        ${hits.length ? `<div class="cv-hits"></div>` : ""}
-        <div class="cv-drawer"></div>
+        ${matchEntry ? `<div class="cv-hits"></div>` : ""}
+        <div class="cv-drawer" id="${drawerId}"></div>
       `;
 
-      card.querySelector(".play-btn").addEventListener("click", () => playEpisode(ep, 0, false));
-      card.querySelectorAll(".cv-mbtn").forEach(mb => mb.addEventListener("click", () => playEpisode(ep, Number(mb.dataset.t || 0), true)));
-      card.querySelectorAll(".cv-chip-guest").forEach(gb => gb.addEventListener("click", () => {
-        guestSel.value = gb.dataset.guest || "";
-        renderEpisodes();
-      }));
-      card.querySelectorAll(".cv-chip-sbtn").forEach(sb => sb.addEventListener("click", () => {
-        suspectSel.value = sb.dataset.suspect || "";
-        runTranscriptSearch(qInput.value.trim(), suspectSel.value);
-      }));
-      card.querySelectorAll(".cv-chip-tbtn").forEach(tb => tb.addEventListener("click", () => {
-        activeTopic = tb.dataset.topic || "All";
-        topicsEl.querySelectorAll(".cv-pill").forEach(x => x.classList.toggle("active", x.textContent === activeTopic));
-        renderEpisodes();
-      }));
+      // Wire Card Events
+      card.querySelector(".play-btn").addEventListener("click", () => {
+        if (currentEpisode && currentEpisode.id === ep.id && !playerBar.classList.contains("hidden")){
+          if (audioEl.paused) audioEl.play().catch(() => {});
+          else audioEl.pause();
+          return;
+        }
+        const saved = savedProgress[ep.id];
+        const resumeT = saved && saved.t >= 15 ? saved.t : 0;
+        playEpisode(ep, resumeT, false);
+      });
 
-      if (hits.length){
-        const hl = card.querySelector(".cv-hits");
-        const hd = document.createElement("div");
-        hd.className = "cv-hit-hd";
-        hd.textContent = `${activeHitsLabel || "Spoken matches"} (${totalMentions > hits.length ? `showing ${hits.length} of ${totalMentions} mentions — click any to play & jump transcript` : `${hits.length} match${hits.length === 1 ? "" : "es"} — click any to play & jump transcript`})`;
-        hl.appendChild(hd);
-        hits.forEach(h => {
-          const row = document.createElement("div");
-          row.className = "cv-hit";
-          row.innerHTML = `<span class="cv-ts">${fmtTime(h.start)}</span><div><span class="cv-spk">${esc(h.speaker)}:</span><span>${h.snippet_html}</span></div>`;
-          row.addEventListener("click", () => playEpisode(ep, h.start, true));
-          hl.appendChild(row);
+      card.querySelectorAll(".cv-mbtn").forEach(mb => {
+        mb.addEventListener("click", () => playEpisode(ep, Number(mb.dataset.t || 0), true));
+      });
+
+      const moreSusBtn = card.querySelector(".cv-chip-more");
+      if (moreSusBtn){
+        moreSusBtn.addEventListener("click", () => {
+          const wrap = moreSusBtn.closest(".cv-chips");
+          const exp = wrap.classList.toggle("expanded");
+          const n = moreSusBtn.dataset.extra;
+          moreSusBtn.setAttribute("aria-expanded", exp ? "true" : "false");
+          moreSusBtn.textContent = exp ? "Fewer suspects ▴" : `+${n} more suspect${n === "1" ? "" : "s"} ▾`;
         });
       }
+
+      const moreMomBtn = card.querySelector(".cv-moments-more");
+      if (moreMomBtn){
+        moreMomBtn.addEventListener("click", () => {
+          const wrap = moreMomBtn.closest(".cv-moments");
+          const exp = wrap.classList.toggle("expanded");
+          const n = moreMomBtn.dataset.extra;
+          moreMomBtn.setAttribute("aria-expanded", exp ? "true" : "false");
+          moreMomBtn.textContent = exp ? "Fewer chapters ▴" : `+${n} chapter${n === "1" ? "" : "s"} ▾`;
+        });
+      }
+
+      card.querySelectorAll(".cv-guest-btn").forEach(gb => {
+        gb.addEventListener("click", () => {
+          guestSel.value = gb.dataset.guest || "";
+          visibleLimit = PAGE_SIZE;
+          renderEpisodes();
+        });
+      });
+      card.querySelectorAll(".cv-chip-sbtn").forEach(sb => {
+        sb.addEventListener("click", () => {
+          suspectSel.value = sb.dataset.suspect || "";
+          runTranscriptSearch(qInput.value.trim(), suspectSel.value);
+        });
+      });
+      card.querySelectorAll(".cv-chip-tbtn").forEach(tb => {
+        tb.addEventListener("click", () => {
+          activeTopic = tb.dataset.topic || "All";
+          visibleLimit = PAGE_SIZE;
+          topicsEl.querySelectorAll(".cv-pill[data-topic]").forEach(x => {
+            const on = x.dataset.topic === activeTopic;
+            x.classList.toggle("active", on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          renderEpisodes();
+        });
+      });
 
       const trBtn = card.querySelector(".tr-btn");
+      const notesBtn = card.querySelector(".notes-btn");
       const drawer = card.querySelector(".cv-drawer");
       if (trBtn){
-        trBtn.addEventListener("click", async () => {
-          const open = drawer.classList.toggle("open");
-          trBtn.textContent = open ? "Hide Transcript" : "Read Transcript";
-          if (!open || drawer.dataset.loaded) return;
-          drawer.innerHTML = `<div class="cv-meta">Loading transcript…</div>`;
-          const utts = await loadTranscript(ep);
-          renderDrawerUtterances(drawer, ep, utts);
-          drawer.dataset.loaded = "1";
+        trBtn.addEventListener("click", () => {
+          if (drawer.classList.contains("open") && drawer.dataset.tab === "transcript"){
+            closeDrawer(ep);
+          } else {
+            openDrawerTab(ep, "transcript", null);
+          }
         });
       }
+      if (notesBtn){
+        notesBtn.addEventListener("click", () => {
+          if (drawer.classList.contains("open") && drawer.dataset.tab === "notes"){
+            closeDrawer(ep);
+          } else {
+            openDrawerTab(ep, "notes", null);
+          }
+        });
+      }
+
       frag.appendChild(card);
+      if (matchEntry) toHydrate.push(matchEntry);
     }
+
     listEl.appendChild(frag);
+    syncAllCardsPlaybackUI();
+
+    // Render cached or loading hit containers, then lazily fetch uncached visible snippets
+    for (const entry of toHydrate){
+      renderCardHitsIntoDom(entry);
+    }
+    if (toHydrate.length) hydrateVisibleSnippets(toHydrate);
+
+    // Progressive Pagination Controls
+    if (list.length > shown.length){
+      const rem = list.length - shown.length;
+      const nextStep = Math.min(PAGE_SIZE, rem);
+      pagerEl.innerHTML = `
+        <span class="cv-pager-info">Showing ${shown.length} of ${list.length} episodes</span>
+        <button type="button" class="cv-btn cv-btn-primary" id="cv-load-more">Load ${nextStep} More</button>
+        <button type="button" class="cv-btn" id="cv-show-all">Show All ${list.length}</button>
+      `;
+      document.getElementById("cv-load-more").addEventListener("click", () => {
+        visibleLimit += PAGE_SIZE;
+        renderEpisodes();
+      });
+      document.getElementById("cv-show-all").addEventListener("click", () => {
+        visibleLimit = list.length;
+        renderEpisodes();
+      });
+    }
   }
 
+  /* ---------- Controls & Initialization ---------- */
+  partnerBtn.addEventListener("click", () => {
+    const open = partnerDetail.classList.toggle("open");
+    partnerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    partnerBtn.textContent = open ? "Partner Info ▴" : "Partner Info ▾";
+  });
+
+  mobFiltersBtn.addEventListener("click", () => {
+    const open = selectGroup.classList.toggle("open");
+    mobFiltersBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    mobFiltersBtn.textContent = open ? "Filters ▴" : "Filters ▾";
+  });
+
+  function setViewMode(mode){
+    viewMode = mode;
+    viewDetailedBtn.setAttribute("aria-pressed", mode === "detailed" ? "true" : "false");
+    viewCompactBtn.setAttribute("aria-pressed", mode === "compact" ? "true" : "false");
+    try { localStorage.setItem(VIEW_KEY, mode); } catch {}
+    renderEpisodes();
+  }
+  viewDetailedBtn.addEventListener("click", () => setViewMode("detailed"));
+  viewCompactBtn.addEventListener("click", () => setViewMode("compact"));
+
+  resumeBtn.addEventListener("click", () => {
+    const epId = resumeChip.dataset.epId;
+    const t = Number(resumeChip.dataset.t || 0);
+    const ep = episodes.find(e => e.id === epId);
+    if (!ep) return;
+    ensureEpisodeVisible(ep.id);
+    playEpisode(ep, t, false);
+    const card = document.getElementById(`ep-${ep.id}`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  resumeDismiss.addEventListener("click", () => {
+    dismissedResumeId = resumeChip.dataset.epId || "";
+    resumeChip.classList.add("hidden");
+  });
+
+  searchBtn.addEventListener("click", () => runTranscriptSearch(qInput.value.trim(), suspectSel.value));
+  qInput.addEventListener("keydown", e => {
+    if (e.key === "Enter"){
+      e.preventDefault();
+      runTranscriptSearch(qInput.value.trim(), suspectSel.value);
+    }
+  });
+  qInput.addEventListener("input", () => {
+    const hasVal = qInput.value.trim().length > 0;
+    inputClearBtn.classList.toggle("visible", hasVal);
+    if (!hasVal && !suspectSel.value){
+      clearSearchState();
+    }
+    visibleLimit = PAGE_SIZE;
+    renderEpisodes();
+  });
+  inputClearBtn.addEventListener("click", () => {
+    qInput.value = "";
+    inputClearBtn.classList.remove("visible");
+    if (!suspectSel.value) clearSearchState();
+    else runTranscriptSearch("", suspectSel.value);
+    visibleLimit = PAGE_SIZE;
+    renderEpisodes();
+    qInput.focus();
+  });
+  guestSel.addEventListener("change", () => { visibleLimit = PAGE_SIZE; renderEpisodes(); });
+  suspectSel.addEventListener("change", () => runTranscriptSearch(qInput.value.trim(), suspectSel.value));
+  sortSel.addEventListener("change", () => {
+    userPickedSort = true;
+    visibleLimit = PAGE_SIZE;
+    renderEpisodes();
+  });
+  clearBtn.addEventListener("click", () => {
+    qInput.value = "";
+    inputClearBtn.classList.remove("visible");
+    guestSel.value = "";
+    suspectSel.value = "";
+    activeTopic = "All";
+    userPickedSort = false;
+    sortSel.value = "newest";
+    visibleLimit = PAGE_SIZE;
+    clearSearchState();
+    topicsEl.querySelectorAll(".cv-pill[data-topic]").forEach(x => {
+      const on = x.dataset.topic === "All";
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderEpisodes();
+  });
+
   async function init(){
+    viewDetailedBtn.setAttribute("aria-pressed", viewMode === "detailed" ? "true" : "false");
+    viewCompactBtn.setAttribute("aria-pressed", viewMode === "compact" ? "true" : "false");
+
     try {
       const res = await fetch(CATALOG_URL);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
-      const meta = payload.meta || {};
+      catalogMeta = payload.meta || {};
       episodes = payload.episodes || [];
 
-      if (meta.artwork) document.getElementById("cv-artwork").src = meta.artwork;
-      document.getElementById("cv-st-eps").textContent = String(meta.episode_count || episodes.length);
-      document.getElementById("cv-st-hrs").textContent = String(meta.total_hours || "185+");
-      document.getElementById("cv-st-tr").textContent = `${meta.transcribed_count || 0}/${episodes.length}`;
-      document.getElementById("cv-st-words").textContent = (meta.total_words || 0).toLocaleString();
+      const epNums = episodes.map(e => Number(e.ep || 0)).filter(n => n > 0);
+      minEpNum = epNums.length ? Math.min(...epNums) : 1;
+      maxEpNum = epNums.length ? Math.max(...epNums) : episodes.length;
+
+      const totalCount = catalogMeta.episode_count || episodes.length;
+      const transcribedCount = catalogMeta.transcribed_count != null
+        ? catalogMeta.transcribed_count
+        : episodes.filter(e => e.has_transcript).length;
+      const totalHours = catalogMeta.total_hours != null
+        ? Number(catalogMeta.total_hours).toFixed(1)
+        : (episodes.reduce((a, e) => a + Number(e.dur_s || 0), 0) / 3600).toFixed(1);
+      const totalWords = catalogMeta.total_words != null
+        ? catalogMeta.total_words
+        : episodes.reduce((a, e) => a + Number(e.words || 0), 0);
+      const totalSubfileLinks = episodes.reduce((a, e) => a + (e.subfiles ? e.subfiles.length : 0), 0);
+
+      if (catalogMeta.artwork){
+        document.getElementById("cv-artwork").src = catalogMeta.artwork;
+        playerArt.src = catalogMeta.artwork;
+      }
+      if (catalogMeta.podbean_url) document.getElementById("cv-link-podbean").href = catalogMeta.podbean_url;
+      if (catalogMeta.rss_url) document.getElementById("cv-link-rss").href = catalogMeta.rss_url;
+
+      document.getElementById("cv-st-eps").textContent = `${totalCount}`;
+      document.getElementById("cv-st-range").textContent = `Episodes (E${minEpNum}–E${maxEpNum})`;
+      document.getElementById("cv-st-hrs").textContent = totalHours;
+      document.getElementById("cv-st-tr").textContent = `${transcribedCount}/${totalCount}`;
+      document.getElementById("cv-st-words").textContent = fmtWordsCompact(totalWords);
+      document.getElementById("cv-st-subs").textContent = totalSubfileLinks.toLocaleString();
+
+      // Dynamic hero lede & search placeholder (no hardcoded episode counts!)
+      const ledeEl = document.getElementById("cv-hero-lede");
+      const toggleBtn = document.getElementById("cv-partner-btn");
+      ledeEl.textContent = `Searchable catalog and speaker-labeled transcripts for all ${totalCount} episodes (${fmtWordsCompact(totalWords)} words). Audio streams directly from Podbean so Darren keeps 100% of listener stats. `;
+      ledeEl.appendChild(toggleBtn);
+      qInput.placeholder = `Search ${fmtWordsCompact(totalWords)} spoken words, guests, or suspects…`;
+
+      // Dynamic Sort Order labels
+      sortSel.querySelector('option[value="newest"]').textContent = `Newest First (E${maxEpNum} → E${minEpNum})`;
+      sortSel.querySelector('option[value="oldest"]').textContent = `Oldest First (E${minEpNum} → E${maxEpNum})`;
 
       populateFilters();
+      updateResumeChip();
       renderEpisodes();
 
+      // URL Deep Links (?ep=...&t=...&q=...&suspect=...)
       const params = new URLSearchParams(window.location.search);
       const epId = params.get("ep");
       const startT = Number(params.get("t") || 0);
       const qParam = params.get("q");
       const sParam = params.get("suspect");
       if (qParam || sParam){
-        if (qParam) qInput.value = qParam;
+        if (qParam){
+          qInput.value = qParam;
+          inputClearBtn.classList.add("visible");
+        }
         if (sParam) suspectSel.value = sParam;
-        runTranscriptSearch(qInput.value.trim(), suspectSel.value);
+        await runTranscriptSearch(qInput.value.trim(), suspectSel.value);
       }
       if (epId){
-        const found = episodes.find(e => e.id === epId);
+        const epLow = epId.trim().toLowerCase();
+        const found = episodes.find(e => e.id === epId || String(e.ep) === epId || `e${e.ep}` === epLow || `ep${e.ep}` === epLow);
         if (found){
+          ensureEpisodeVisible(found.id);
           playEpisode(found, startT, startT > 0);
           const cardEl = document.getElementById(`ep-${found.id}`);
           if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -947,24 +2533,6 @@
       console.error(err);
     }
   }
-
-  searchBtn.addEventListener("click", () => runTranscriptSearch(qInput.value.trim(), suspectSel.value));
-  qInput.addEventListener("keydown", e => { if (e.key === "Enter") runTranscriptSearch(qInput.value.trim(), suspectSel.value); });
-  qInput.addEventListener("input", () => {
-    if (!qInput.value.trim() && !suspectSel.value){
-      remoteHitsByEpisode = new Map(); lastHitKey = ""; activeHitsLabel = ""; noteEl.textContent = "";
-    }
-    renderEpisodes();
-  });
-  guestSel.addEventListener("change", renderEpisodes);
-  suspectSel.addEventListener("change", () => runTranscriptSearch(qInput.value.trim(), suspectSel.value));
-  sortSel.addEventListener("change", renderEpisodes);
-  clearBtn.addEventListener("click", () => {
-    qInput.value = ""; guestSel.value = ""; suspectSel.value = ""; activeTopic = "All";
-    remoteHitsByEpisode = new Map(); lastHitKey = ""; activeHitsLabel = ""; noteEl.textContent = "";
-    topicsEl.querySelectorAll(".cv-pill").forEach(x => x.classList.toggle("active", x.textContent === "All"));
-    renderEpisodes();
-  });
 
   init();
 })();

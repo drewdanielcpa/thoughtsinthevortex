@@ -1,253 +1,1031 @@
 <style>
-.dz-hero{margin-bottom:20px}
-.dz-hero h1{margin:4px 0 8px}
-.dz-banner{border:1px solid var(--line-strong);border-left:4px solid var(--gold-top);background:var(--bg-tile);border-radius:10px;padding:15px 18px;margin:16px 0 22px;font-size:14.5px;line-height:1.6;color:var(--text-body)}
-.dz-banner strong{color:var(--text-title)}
-.dz-banner p{margin:0 0 8px}
-.dz-banner p:last-child{margin-bottom:0}
-.dz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
-.dz-stat{background:var(--bg-tile);border:1px solid var(--line);border-radius:9px;padding:11px 14px}
-.dz-stat b{display:block;font-family:var(--font-display);font-size:24px;line-height:1.1;color:var(--text-title)}
-.dz-stat span{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+/* ============================================================
+   THE DROPZONE ARCHIVE — 2-COLUMN B2 DUAL-THEME WORKBENCH
+   Warm Archival Parchment (Light) <-> Ocean Slate (Dark)
+   ============================================================ */
+main#main-content.wrap{max-width:1240px}
 
-.dz-hist-wrap{background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;margin-bottom:18px}
-.dz-hist-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.dz-hist-title{font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--text-title);text-transform:uppercase;letter-spacing:.05em}
-.dz-hist-note{font-size:12.5px;color:var(--muted)}
-.dz-hist{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;align-items:end;padding-top:4px}
-.dz-bar-btn{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:var(--muted)}
-.dz-bar-track{width:100%;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
-.dz-bar-cnt{font-family:var(--font-mono);font-size:10px;line-height:1;color:var(--text-body);white-space:nowrap;letter-spacing:-.02em}
-.dz-bar-btn.empty .dz-bar-cnt{color:var(--muted);opacity:.55}
-.dz-bar-btn.active .dz-bar-cnt,.dz-bar-btn:hover .dz-bar-cnt{color:var(--coral);opacity:1;font-weight:700}
-.dz-bar-col{width:100%;height:2px;border-radius:3px 3px 1px 1px;background:var(--tile-top);opacity:.72;transition:height .22s ease,opacity .15s,background-color .15s}
-.dz-bar-btn.filtered .dz-bar-col{background:var(--gold-top);opacity:.9}
+.dz-eyebrow{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin:16px 0 6px
+}
+.dz-eyebrow a{color:var(--text-accent);text-decoration:none;font-weight:600}
+.dz-eyebrow a:hover{color:var(--coral);text-decoration:underline}
+.dz-eyebrow .dz-dot{color:var(--line-strong)}
+
+.dz-top-row{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:14px 20px;flex-wrap:wrap;margin-bottom:10px
+}
+.dz-title-col{min-width:0}
+.dz-title-col h1{margin:0 0 3px;font-size:clamp(28px,3.6vw,38px);line-height:1.06}
+.dz-sub{
+  margin:0;font-family:var(--font-serif);font-style:italic;
+  font-size:15.5px;line-height:1.45;color:var(--text-accent)
+}
+
+/* Inline Telemetry Ledger */
+.dz-ledger{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 14px;
+  background:var(--bg-ledger);border:1px solid var(--line-strong);
+  border-radius:9px;padding:7px 14px;font-family:var(--font-mono);
+  font-size:12px;color:var(--muted)
+}
+.dz-ledger-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.dz-ledger-item::before{content:"◆";color:var(--coral);font-size:8.5px;transform:translateY(-1px)}
+.dz-ledger-item b{color:var(--text-title);font-size:13px;font-weight:700}
+
+/* Single-Row Collapsible Archival Notice Strip */
+.dz-notice{
+  border:1px solid var(--line-strong);border-left:4px solid var(--gold-top);
+  background:var(--bg-tile);border-radius:9px;margin:0 0 14px;
+  font-family:var(--font-ui);font-size:13px;color:var(--text-body)
+}
+.dz-notice summary{
+  list-style:none;cursor:pointer;padding:8px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.dz-notice summary::-webkit-details-marker{display:none}
+.dz-notice-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.dz-notice-stamp{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap;
+  background:var(--gold-badge-bg);border:1px solid var(--gold-border);color:var(--gold-text)
+}
+.dz-notice-text{color:var(--text-body);line-height:1.35}
+.dz-notice-text-short{display:none}
+.dz-notice-right{
+  display:inline-flex;align-items:center;gap:12px;flex-shrink:0;
+  font-family:var(--font-ui);font-size:12.5px;font-weight:600
+}
+.dz-notice-toggle{color:var(--text-title);white-space:nowrap}
+.dz-notice-toggle::after{content:" ▸";font-size:11px;display:inline-block;transition:transform .15s}
+.dz-notice[open] .dz-notice-toggle::after{transform:rotate(90deg)}
+.dz-notice-fbi{color:var(--coral);text-decoration:none;white-space:nowrap;font-weight:600}
+.dz-notice-fbi:hover{text-decoration:underline}
+.dz-notice-body{
+  padding:10px 14px 12px;border-top:1px solid var(--line);
+  background:var(--paper-alt);border-radius:0 0 8px 8px;
+  font-family:var(--font-serif);font-size:14px;line-height:1.58;color:var(--text-body)
+}
+.dz-notice-body p{margin:0 0 8px}
+.dz-notice-body p:last-child{margin-bottom:0}
+.dz-notice-body strong{color:var(--text-title)}
+
+/* ============================================================
+   2-COLUMN DESKTOP WORKBENCH
+   ============================================================ */
+.dz-workbench{
+  display:grid;grid-template-columns:296px minmax(0,1fr);
+  gap:20px;align-items:start
+}
+.dz-rail{
+  position:sticky;top:78px;max-height:calc(100vh - 94px);overflow-y:auto;
+  scrollbar-width:thin
+}
+.dz-rail-card{
+  background:var(--bg-tile);border:1px solid var(--line-strong);
+  border-top:3px solid var(--tile-top);border-radius:11px;
+  padding:14px 14px 15px;box-shadow:var(--shadow-card)
+}
+.dz-rail-sec{padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+.dz-rail-sec:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.dz-rail-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 9px
+}
+.dz-rail-hdr-note{
+  font-family:var(--font-ui);font-size:11.5px;font-weight:500;
+  letter-spacing:0;text-transform:none;color:var(--text-accent)
+}
+.dz-rail-link-btn{
+  appearance:none;border:0;background:none;padding:0;cursor:pointer;
+  font-family:var(--font-ui);font-size:11.5px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--text-accent)
+}
+.dz-rail-link-btn:hover{color:var(--coral);text-decoration:underline}
+
+.dz-field{margin-bottom:9px;position:relative}
+.dz-field:last-child{margin-bottom:0}
+.dz-field label{
+  display:block;font-family:var(--font-ui);font-size:11.5px;font-weight:600;
+  color:var(--text-body);margin-bottom:4px
+}
+.dz-field input[type="text"],
+.dz-field input[type="number"],
+.dz-field select{
+  width:100%;padding:7px 9px;border-radius:7px;
+  border:1.5px solid var(--line-strong);background:var(--bg-input);
+  color:var(--ink);font-family:var(--font-ui);font-size:13px;
+  transition:border-color .14s
+}
+.dz-field input:focus,.dz-field select:focus{border-color:var(--coral)}
+.dz-field input:focus:not(:focus-visible),
+.dz-field select:focus:not(:focus-visible){outline:none}
+
+.dz-year-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.dz-year-dash{color:var(--muted);font-family:var(--font-mono);font-size:12px}
+
+.dz-check{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--font-ui);font-size:12.5px;color:var(--text-body);
+  cursor:pointer;margin-top:8px;user-select:none
+}
+.dz-check input{accent-color:var(--coral);width:15px;height:15px;cursor:pointer}
+
+/* Author Typeahead Dropdown */
+.dz-author-dd{
+  display:none;position:absolute;left:0;right:0;top:100%;margin-top:3px;z-index:55;
+  background:var(--paper);border:1.5px solid var(--line-strong);border-radius:8px;
+  box-shadow:var(--shadow-card);max-height:220px;overflow-y:auto
+}
+.dz-author-dd.open{display:block}
+.dz-author-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;border:0;background:transparent;padding:7px 10px;text-align:left;
+  font-family:var(--font-ui);font-size:12.5px;color:var(--ink);cursor:pointer
+}
+.dz-author-opt:hover,.dz-author-opt.active{background:var(--bg-hover);color:var(--text-title)}
+.dz-author-opt .dz-ao-cnt{font-family:var(--font-mono);font-size:11px;color:var(--muted);flex-shrink:0}
+
+/* Jump to Page / Post # Non-Wrapping Pairs */
+.dz-jump-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dz-jump-pair{display:flex;flex-wrap:nowrap;gap:4px;min-width:0}
+.dz-jump-pair input{
+  flex:1;min-width:0;width:100%;padding:6px 5px;border-radius:7px;
+  border:1.5px solid var(--line-strong);background:var(--bg-input);
+  color:var(--ink);font-family:var(--font-mono);font-size:11px
+}
+.dz-jump-pair input:focus{border-color:var(--coral)}
+.dz-jump-pair input:focus:not(:focus-visible){outline:none}
+.dz-jump-pair button{
+  flex-shrink:0;padding:6px 7px;border-radius:7px;
+  border:1.5px solid var(--line-strong);background:var(--bg-pill);
+  color:var(--text-title);font-family:var(--font-ui);font-size:12px;
+  font-weight:600;cursor:pointer;white-space:nowrap;transition:all .14s
+}
+.dz-jump-pair button:hover{border-color:var(--coral);color:var(--coral)}
+
+/* Top Contributors List */
+.dz-contrib-list{display:flex;flex-direction:column;gap:3px}
+.dz-contrib-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;padding:5px 7px;border-radius:7px;border:1px solid transparent;
+  background:transparent;color:var(--ink);font-family:var(--font-ui);
+  font-size:13px;cursor:pointer;text-align:left;transition:all .14s
+}
+.dz-contrib-btn:hover{background:var(--bg-hover);border-color:var(--line)}
+.dz-contrib-btn.active{background:var(--stamp-bg);border-color:var(--stamp-border)}
+.dz-contrib-btn.pinned{
+  background:var(--gold-badge-bg);border-color:var(--gold-border);margin-top:4px
+}
+.dz-contrib-btn.pinned:hover{border-color:var(--gold-top)}
+.dz-contrib-btn.pinned.active{background:var(--stamp-bg);border-color:var(--coral)}
+.dz-contrib-left{display:flex;align-items:center;gap:7px;min-width:0}
+.dz-contrib-name{font-weight:600;color:var(--text-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-contrib-cnt{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);flex-shrink:0}
+.dz-pin-tag{
+  font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:1px 5px;border-radius:4px;
+  background:var(--paper);border:1px solid var(--gold-border);color:var(--gold-text);
+  white-space:nowrap
+}
+.dz-contrib-all{
+  display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)
+}
+.dz-contrib-all.open{display:block}
+.dz-contrib-all input{
+  width:100%;padding:6px 8px;border-radius:6px;margin-bottom:6px;
+  border:1.5px solid var(--line-strong);background:var(--bg-input);
+  color:var(--ink);font-family:var(--font-ui);font-size:12.5px
+}
+.dz-contrib-scroll{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+
+/* Curated Starting Points */
+.dz-curated{display:flex;flex-direction:column;gap:5px}
+.dz-curated-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;padding:7px 9px;border-radius:7px;
+  border:1px solid var(--line-strong);border-left:3px solid var(--tile-top);
+  background:var(--paper);color:var(--text-title);font-family:var(--font-ui);
+  font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;transition:all .14s
+}
+.dz-curated-btn:hover{border-color:var(--coral);border-left-color:var(--coral);color:var(--coral)}
+.dz-curated-btn.active{
+  background:var(--stamp-bg);border-color:var(--stamp-border);
+  border-left-color:var(--coral);color:var(--stamp-text)
+}
+.dz-curated-cnt{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0}
+.dz-curated-btn.active .dz-curated-cnt{color:var(--stamp-text)}
+
+.dz-rail-close-row{display:none;margin-top:12px}
+
+/* ============================================================
+   MAIN STREAM: GOLD-FRAMED SEARCH WORKBENCH + HISTOGRAM
+   ============================================================ */
+.dz-main{min-width:0}
+
+.dz-search-card{
+  background:var(--bg-tile);border:1.5px solid var(--gold-border);
+  border-top:3px solid var(--gold-top);border-radius:11px;
+  padding:13px 15px 12px;margin-bottom:14px;box-shadow:var(--shadow-card)
+}
+
+.dz-search-row{display:flex;gap:8px;align-items:stretch}
+.dz-q-wrap{
+  flex:1;min-width:0;position:relative;display:flex;align-items:center
+}
+.dz-q-icon{
+  position:absolute;left:11px;width:15px;height:15px;color:var(--coral);
+  pointer-events:none;flex-shrink:0
+}
+.dz-q-wrap input[type="search"]{
+  width:100%;padding:10px 32px 10px 34px;border-radius:8px;
+  border:1.5px solid var(--line-strong);background:var(--bg-input);
+  color:var(--ink);font-family:var(--font-ui);font-size:14.5px;
+  transition:border-color .14s
+}
+.dz-q-wrap input[type="search"]::-webkit-search-cancel-button{display:none}
+.dz-q-wrap input[type="search"]:focus{border-color:var(--coral)}
+.dz-q-wrap input[type="search"]:focus:not(:focus-visible){outline:none}
+.dz-q-clear{
+  position:absolute;right:7px;width:24px;height:24px;border:0;border-radius:50%;
+  background:transparent;color:var(--muted);font-size:16px;line-height:1;
+  cursor:pointer;display:none;align-items:center;justify-content:center
+}
+.dz-q-clear.show{display:inline-flex}
+.dz-q-clear:hover{background:var(--bg-hover);color:var(--text-title)}
+
+.dz-search-btn{
+  padding:10px 20px;border-radius:8px;border:0;background:var(--coral);
+  color:#fffdf9;font-family:var(--font-ui);font-size:14px;font-weight:600;
+  cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(201,78,53,.22);
+  transition:background .14s
+}
+.dz-search-btn:hover{background:var(--coral-hi)}
+
+.dz-help-wrap{position:relative;flex-shrink:0}
+.dz-help-btn{
+  width:40px;height:100%;min-height:40px;border-radius:8px;
+  border:1.5px solid var(--line-strong);background:var(--bg-input);
+  color:var(--text-title);font-family:var(--font-mono);font-size:14px;
+  font-weight:700;cursor:pointer;transition:all .14s
+}
+.dz-help-btn:hover,.dz-help-btn[aria-expanded="true"]{
+  border-color:var(--gold-top);background:var(--gold-badge-bg);color:var(--gold-text)
+}
+.dz-syntax-pop{
+  display:none;position:absolute;right:0;top:calc(100% + 7px);z-index:55;
+  width:min(330px,calc(100vw - 36px));background:var(--paper);
+  border:1.5px solid var(--gold-border);border-radius:9px;padding:12px 14px;
+  box-shadow:var(--shadow-card);font-family:var(--font-ui);font-size:12.5px;
+  line-height:1.5;color:var(--text-body)
+}
+.dz-syntax-pop.open{display:block}
+.dz-syntax-pop h4{
+  margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold-text)
+}
+.dz-syntax-pop ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.dz-syntax-pop code{font-size:11.5px}
+.dz-syntax-note{
+  margin-top:8px;padding-top:7px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted)
+}
+
+/* Mobile-Only Filter Bar (Hidden on Desktop >=960px) */
+.dz-mobile-bar{display:none}
+
+/* Active Filter Chips + Compact Status/Top Pager Row */
+.dz-meta-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px 12px;flex-wrap:wrap;margin-top:9px
+}
+.dz-active-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dz-fchip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:999px;font-family:var(--font-ui);
+  font-size:12px;font-weight:600;border:1px solid var(--gold-border);
+  background:var(--gold-badge-bg);color:var(--gold-text);cursor:pointer;
+  transition:all .14s
+}
+.dz-fchip:hover{filter:brightness(1.04);border-color:var(--coral)}
+.dz-fchip.primary{
+  background:var(--coral);border-color:var(--coral);color:#fffdf9
+}
+.dz-fchip.static{cursor:default}
+.dz-fchip .dz-x{font-size:13px;line-height:1;opacity:.85}
+.dz-clear-link{
+  appearance:none;border:0;background:none;padding:3px 5px;
+  font-family:var(--font-ui);font-size:12px;font-weight:600;
+  color:var(--text-accent);text-decoration:underline;cursor:pointer
+}
+.dz-clear-link:hover{color:var(--coral)}
+
+.dz-status-right{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;
+  font-family:var(--font-ui);font-size:12.5px;color:var(--muted)
+}
+.dz-status-right strong{color:var(--text-title)}
+
+/* 18-Year Adaptive Histogram */
+.dz-hist-sec{
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--line)
+}
+.dz-hist-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:8px;flex-wrap:wrap;margin-bottom:6px
+}
+.dz-hist-title{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--text-title)
+}
+.dz-hist-note{font-family:var(--font-ui);font-size:11.5px;color:var(--muted)}
+
+.dz-hist-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.dz-hist{
+  display:grid;grid-template-columns:repeat(18,minmax(0,1fr));
+  gap:4px;align-items:end;padding-top:2px
+}
+.dz-bar-btn{
+  appearance:none;border:0;background:none;padding:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:3px;color:var(--muted)
+}
+.dz-bar-track{
+  width:100%;height:56px;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;gap:2px
+}
+.dz-bar-cnt{
+  font-family:var(--font-mono);font-size:9.5px;line-height:1;
+  color:var(--text-body);white-space:nowrap;letter-spacing:-.02em
+}
+.dz-bar-btn.empty .dz-bar-cnt{color:var(--muted);opacity:.5}
+.dz-bar-btn.active .dz-bar-cnt,.dz-bar-btn:hover .dz-bar-cnt{
+  color:var(--coral);opacity:1;font-weight:700
+}
+.dz-bar-col{
+  width:100%;height:2px;border-radius:3px 3px 1px 1px;
+  background:var(--tile-top);opacity:.78;
+  transition:height .2s ease,opacity .14s,background-color .14s
+}
+.dz-bar-btn.filtered .dz-bar-col{background:var(--gold-top);opacity:.92}
 .dz-bar-btn.empty .dz-bar-col{background:var(--line);opacity:.45}
 .dz-bar-btn:hover .dz-bar-col,.dz-bar-btn.active .dz-bar-col{background:var(--coral);opacity:1}
+.dz-bar-yr{font-family:var(--font-mono);font-size:9.5px;line-height:1;color:var(--muted)}
 .dz-bar-btn.active .dz-bar-yr{color:var(--coral);font-weight:700}
-.dz-bar-yr{font-family:var(--font-mono);font-size:10px;line-height:1;color:var(--muted)}
-.dz-yr-short{display:none}
 
-.dz-panel{background:var(--bg-tile);border:1px solid var(--line);border-top:3px solid var(--gold-top);border-radius:11px;padding:18px;margin-bottom:20px}
-.dz-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.dz-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
-.dz-tab{font-family:var(--font-ui);font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid var(--line-strong);background:transparent;color:var(--text-nav);cursor:pointer;transition:all .14s}
-.dz-tab.active{background:var(--text-title);color:var(--bg);border-color:var(--text-title)}
-.dz-jump-inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--font-ui);font-size:12.5px;color:var(--muted)}
-.dz-jump-inline input{width:88px;padding:6px 8px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:12.5px}
-.dz-jump-inline button{padding:6px 11px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-title);font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer}
-.dz-jump-inline button:hover{border-color:var(--coral);color:var(--coral)}
+/* Shaded 2016-2018 Locked Span */
+.dz-locked-span{
+  grid-column:span 3;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;gap:3px
+}
+.dz-locked-box{
+  width:100%;height:56px;border-radius:5px;border:1px dashed var(--line-strong);
+  background:repeating-linear-gradient(
+    -45deg,transparent,transparent 5px,var(--line) 5px,var(--line) 6px
+  );
+  display:flex;align-items:center;justify-content:center;padding:2px 4px
+}
+.dz-locked-pill{
+  font-family:var(--font-mono);font-size:9.5px;font-weight:600;
+  color:var(--muted);background:var(--paper);border:1px solid var(--line-strong);
+  border-radius:4px;padding:2px 6px;white-space:nowrap
+}
+.dz-locked-pill-short{display:none}
+.dz-locked-yr{font-family:var(--font-mono);font-size:9.5px;line-height:1;color:var(--muted)}
 
-.dz-search-row{display:flex;gap:8px;margin-bottom:12px}
-.dz-search-row input[type="search"]{flex:1;min-width:0;padding:11px 14px;border-radius:9px;border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px}
-.dz-search-row input[type="search"]:focus{outline:none;border-color:var(--coral)}
-.dz-search-btn{padding:11px 20px;border-radius:9px;border:0;background:var(--coral);color:#fff;font-family:var(--font-ui);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
-.dz-search-btn:hover{filter:brightness(1.06)}
-.dz-clear-btn{padding:11px 14px;border-radius:9px;border:1px solid var(--line-strong);background:transparent;color:var(--text-nav);font-family:var(--font-ui);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-.dz-clear-btn:hover{border-color:var(--coral);color:var(--coral)}
+/* ============================================================
+   STICKY THREAD CONTEXT BAR
+   ============================================================ */
+#dz-ctx-slot{
+  position:sticky;top:68px;z-index:40
+}
+.dz-ctx-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px 12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;
+  border-radius:9px;background:var(--paper);border:1.5px solid var(--coral);
+  box-shadow:var(--shadow-card);font-family:var(--font-ui);font-size:13px
+}
+.dz-ctx-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text-body)}
+.dz-ctx-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex-shrink:0}
+.dz-ctx-info strong{color:var(--text-title)}
+.dz-ctx-tag{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:700;
+  padding:2px 7px;border-radius:4px;background:var(--stamp-bg);
+  border:1px solid var(--stamp-border);color:var(--stamp-text)
+}
+.dz-ctx-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dz-ctx-btn{
+  padding:5px 10px;border-radius:7px;border:1px solid var(--line-strong);
+  background:var(--bg-pill);color:var(--text-title);font-family:var(--font-ui);
+  font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .14s
+}
+.dz-ctx-btn:hover:not(:disabled){border-color:var(--coral);color:var(--coral)}
+.dz-ctx-btn:disabled{opacity:.4;cursor:not-allowed}
+.dz-ctx-btn.gold{
+  background:var(--gold-badge-bg);border-color:var(--gold-border);color:var(--gold-text)
+}
+.dz-ctx-btn.gold:hover{background:var(--gold-top);border-color:var(--gold-top);color:#fff}
+.dz-ctx-btn.primary{
+  background:var(--coral);border-color:var(--coral);color:#fffdf9
+}
+.dz-ctx-btn.primary:hover{background:var(--coral-hi);color:#fff}
 
-.dz-filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
-.dz-field label{display:block;font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
-.dz-field input,.dz-field select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:13.5px}
-.dz-check{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:13px;color:var(--text-body);padding-bottom:8px;cursor:pointer;white-space:nowrap}
-
-.dz-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
-.dz-chips-lbl{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-right:4px}
-.dz-chip{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-nav);cursor:pointer;transition:all .14s}
-.dz-chip:hover{border-color:var(--coral);color:var(--coral)}
-.dz-syntax{margin-top:10px;font-size:12.5px;color:var(--muted);font-family:var(--font-ui)}
-.dz-syntax code{font-family:var(--font-mono);font-size:11.5px;padding:1px 5px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
-
-.dz-status-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;font-family:var(--font-ui);font-size:13.5px;color:var(--muted)}
-.dz-status-bar strong{color:var(--text-title)}
-.dz-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.dz-pager button{padding:6px 12px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg-tile);color:var(--text-title);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer}
-.dz-pager button:disabled{opacity:.42;cursor:not-allowed}
+/* ============================================================
+   PAGER (TOP COMPACT + BOTTOM FULL + INLINE JUMP)
+   ============================================================ */
+.dz-pager{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.dz-pager button{
+  padding:4px 9px;border-radius:6px;border:1px solid var(--line-strong);
+  background:var(--paper);color:var(--text-title);font-family:var(--font-ui);
+  font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .14s
+}
+.dz-pager button:disabled{opacity:.4;cursor:not-allowed}
 .dz-pager button:not(:disabled):hover{border-color:var(--coral);color:var(--coral)}
-.dz-pager span{font-family:var(--font-mono);font-size:12.5px;padding:0 4px}
+.dz-pager .dz-pg-num{
+  font-family:var(--font-mono);font-size:12px;color:var(--text-title);
+  padding:0 5px;white-space:nowrap
+}
 
-.dz-list{display:flex;flex-direction:column;gap:14px}
-.dz-post{background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;padding:16px 18px;transition:border-color .15s}
-.dz-post.highlight-target{border:2px solid var(--coral);box-shadow:0 0 0 3px rgba(201,78,53,.14)}
-.dz-post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.dz-post-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dz-author-btn{appearance:none;border:0;background:none;padding:0;font-family:var(--font-ui);font-size:14.5px;font-weight:700;color:var(--text-title);cursor:pointer}
+.dz-bottom-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-top:16px;padding:10px 14px;
+  background:var(--bg-tile);border:1px solid var(--line);border-radius:9px
+}
+.dz-bot-jump{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-ui);font-size:12.5px;color:var(--muted)
+}
+.dz-bot-jump input{
+  width:76px;padding:5px 7px;border-radius:6px;
+  border:1.5px solid var(--line-strong);background:var(--bg-input);
+  color:var(--ink);font-family:var(--font-mono);font-size:12px
+}
+.dz-bot-jump button{
+  padding:5px 10px;border-radius:6px;border:1px solid var(--line-strong);
+  background:var(--bg-pill);color:var(--text-title);font-family:var(--font-ui);
+  font-size:12px;font-weight:600;cursor:pointer
+}
+.dz-bot-jump button:hover{border-color:var(--coral);color:var(--coral)}
+
+/* ============================================================
+   POST CARDS
+   ============================================================ */
+.dz-list{display:flex;flex-direction:column;gap:12px}
+.dz-post{
+  background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;
+  padding:14px 17px;transition:border-color .15s;scroll-margin-top:132px
+}
+.dz-post.has-likes{border-left:3px solid var(--gold-top)}
+.dz-post.is-fbi{border-left:3px solid var(--gold-top)}
+.dz-post.highlight-target{
+  border:1.5px solid var(--coral);border-left:4px solid var(--coral);
+  box-shadow:0 0 0 3px rgba(201,78,53,.14)
+}
+
+.dz-post-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px 12px;flex-wrap:wrap;margin-bottom:9px;padding-bottom:8px;
+  border-bottom:1px solid var(--line)
+}
+.dz-post-who{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+
+/* Deterministic Monogram Avatar */
+.dz-avatar{
+  width:27px;height:27px;border-radius:50%;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.02em;color:#fffdf9;user-select:none
+}
+.dz-avatar-sm{width:22px;height:22px;font-size:9px}
+.dz-av-0{background:#2c5e63}
+.dz-av-1{background:#385670}
+.dz-av-2{background:#52616b}
+.dz-av-3{background:#3b6149}
+.dz-av-4{background:#7d563c}
+.dz-av-5{background:#5a4c6e}
+.dz-av-fbi{background:#9c6b14;box-shadow:0 0 0 1.5px var(--gold-border)}
+
+.dz-author-btn{
+  appearance:none;border:0;background:none;padding:2px 0;
+  font-family:var(--font-ui);font-size:14.5px;font-weight:700;
+  color:var(--text-title);cursor:pointer
+}
 .dz-author-btn:hover{color:var(--coral);text-decoration:underline}
+
+.dz-role-badge{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  padding:1px 7px;border-radius:4px;white-space:nowrap
+}
+.dz-role-fbi{
+  background:var(--gold-badge-bg);border:1px solid var(--gold-border);color:var(--gold-text)
+}
+.dz-role-mod{
+  background:var(--bg-pill);border:1px solid var(--line-strong);color:var(--text-accent)
+}
+.dz-target-badge{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  padding:1px 7px;border-radius:4px;white-space:nowrap;
+  background:var(--stamp-bg);border:1px solid var(--stamp-border);color:var(--stamp-text)
+}
+
 .dz-meta-pill{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
 .dz-edited{font-family:var(--font-mono);font-size:11px;color:var(--muted);font-style:italic}
-.dz-likes{font-family:var(--font-mono);font-size:11.5px;color:var(--gold-text)}
-.dz-post-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.dz-act-btn{font-family:var(--font-ui);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-nav);cursor:pointer}
+.dz-likes{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--gold-text)}
+.dz-match-badge{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  padding:1px 7px;border-radius:999px;
+  background:var(--gold-badge-bg);border:1px solid var(--gold-border);color:var(--gold-text)
+}
+
+.dz-post-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.dz-act-btn{
+  font-family:var(--font-ui);font-size:12px;font-weight:600;
+  padding:4px 10px;border-radius:6px;border:1px solid var(--line-strong);
+  background:var(--paper);color:var(--text-nav);cursor:pointer;
+  white-space:nowrap;transition:all .14s
+}
 .dz-act-btn:hover{border-color:var(--coral);color:var(--coral)}
 
-.dz-quotes{margin:0 0 10px;display:flex;flex-direction:column;gap:8px}
-.dz-quote{border:1px solid var(--line);border-left:3px solid var(--tile-top);border-radius:7px;background:var(--bg);padding:8px 12px;font-size:13.5px;color:var(--muted)}
-.dz-quote summary{cursor:pointer;font-family:var(--font-ui);font-size:12px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:6px}
+/* Quotes with 1-Line Preview */
+.dz-quotes{margin:0 0 10px;display:flex;flex-direction:column;gap:7px;max-width:72ch}
+.dz-quote{
+  border:1px solid var(--line);border-left:3px solid var(--tile-top);
+  border-radius:7px;background:var(--paper-alt);padding:7px 11px;
+  font-size:13.5px;color:var(--muted)
+}
+.dz-quote summary{
+  cursor:pointer;font-family:var(--font-ui);font-size:12px;font-weight:600;
+  color:var(--text-nav);list-style:none;display:flex;align-items:baseline;gap:6px;
+  min-width:0
+}
 .dz-quote summary::-webkit-details-marker{display:none}
-.dz-quote summary::before{content:"▸";font-size:11px;display:inline-block;transition:transform .14s}
+.dz-quote summary::before{
+  content:"▸";font-size:11px;display:inline-block;flex-shrink:0;
+  color:var(--text-accent);transition:transform .14s
+}
 .dz-quote[open] summary::before{transform:rotate(90deg)}
-.dz-quote-body{margin-top:8px;white-space:pre-wrap;word-break:break-word;line-height:1.55;color:var(--text-body)}
+.dz-q-cit{flex-shrink:0;color:var(--text-title)}
+.dz-q-prev{
+  font-family:var(--font-serif);font-style:italic;font-weight:400;
+  color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  min-width:0
+}
+.dz-quote[open] .dz-q-prev{display:none}
+.dz-quote-body{
+  margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);
+  font-family:var(--font-serif);font-size:14px;line-height:1.58;
+  color:var(--text-body);white-space:pre-wrap;word-break:break-word
+}
 
-.dz-body{font-size:15.5px;line-height:1.66;color:var(--ink);white-space:pre-wrap;word-break:break-word}
-.dz-body mark,.dz-quote-body mark{background:rgba(218,165,32,.32);color:inherit;padding:0 2px;border-radius:3px}
-:root[data-theme="dark"] .dz-body mark,:root[data-theme="dark"] .dz-quote-body mark{background:rgba(240,180,50,.32)}
-.dz-redacted{display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:1px 6px;border-radius:4px;background:var(--text-title);color:var(--bg);vertical-align:baseline}
-.dz-att-row{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
-.dz-att-tag{padding:2px 7px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+/* Reading Prose (Capped ~72ch) */
+.dz-body{
+  max-width:72ch;font-family:var(--font-serif);font-size:15.5px;
+  line-height:1.66;color:var(--ink);white-space:pre-wrap;word-break:break-word
+}
+.dz-body-empty{color:var(--muted);font-style:italic;font-size:14px}
+.dz-body mark,.dz-quote-body mark{
+  background:var(--gold-bg);color:var(--text-title);
+  border-bottom:1.5px solid var(--gold-top);padding:0 2px;border-radius:2px
+}
+:root[data-theme="dark"] .dz-body mark,:root[data-theme="dark"] .dz-quote-body mark{
+  background:rgba(214,166,74,.28);color:var(--text-title)
+}
+.dz-ext-link{
+  color:var(--text-accent);text-decoration:underline;
+  text-underline-offset:2px;word-break:break-all
+}
+.dz-ext-link:hover{color:var(--coral)}
+.dz-redacted{
+  display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;
+  letter-spacing:.03em;padding:1px 6px;border-radius:4px;
+  background:var(--text-title);color:var(--bg);vertical-align:baseline
+}
 
-.dz-empty{text-align:center;padding:38px 20px;background:var(--bg-tile);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+/* KWIC Expand Button */
+.dz-kwic-toggle{
+  margin-top:8px;appearance:none;border:0;background:none;padding:3px 0;
+  font-family:var(--font-ui);font-size:12.5px;font-weight:600;
+  color:var(--text-accent);cursor:pointer;display:inline-flex;align-items:center;gap:4px
+}
+.dz-kwic-toggle:hover{color:var(--coral);text-decoration:underline}
+
+/* Styled Attachment Chips */
+.dz-att-row{
+  margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--muted)
+}
+.dz-att-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;
+  border-radius:6px;border:1px solid var(--line-strong);
+  background:var(--bg-chip);color:var(--text-body);max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.dz-att-more{
+  appearance:none;border:1px solid var(--line-strong);background:var(--paper);
+  color:var(--text-accent);font-family:var(--font-mono);font-size:11px;
+  font-weight:600;padding:3px 8px;border-radius:6px;cursor:pointer
+}
+.dz-att-more:hover{border-color:var(--coral);color:var(--coral)}
+
+/* Target Post Provenance Footer */
+.dz-target-foot{
+  margin-top:11px;padding-top:8px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11px;color:var(--muted)
+}
+.dz-target-foot a{color:var(--text-accent);font-weight:600;text-decoration:none}
+.dz-target-foot a:hover{color:var(--coral);text-decoration:underline}
+
+/* Empty / Loading / Toast */
+.dz-empty{
+  text-align:center;padding:36px 20px;background:var(--bg-tile);
+  border:1px solid var(--line);border-radius:10px;color:var(--muted);
+  font-family:var(--font-ui);font-size:14px
+}
 .dz-empty strong{display:block;color:var(--text-title);font-size:16px;margin-bottom:6px}
 .dz-loading{padding:28px;text-align:center;font-family:var(--font-ui);font-size:14px;color:var(--muted)}
 
-.dz-ctx-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:9px;background:var(--bg-tile);border:1.5px solid var(--coral);margin-bottom:14px;font-family:var(--font-ui);font-size:13.5px}
-.dz-ctx-bar button{padding:5px 11px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text-title);font-weight:600;cursor:pointer;font-size:12.5px}
-.dz-ctx-bar button:hover{border-color:var(--coral);color:var(--coral)}
-
-.dz-foot-note{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg-tile);font-size:13.5px;line-height:1.6;color:var(--muted)}
-
-@media (max-width:860px){
-  .dz-stats{grid-template-columns:repeat(2,1fr)}
-  .dz-filters{grid-template-columns:1fr 1fr}
-  .dz-hist{gap:2px}
-  .dz-yr-full{display:none}
-  .dz-yr-short{display:inline}
-  .dz-bar-cnt{font-size:8.5px}
+.dz-toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);
+  z-index:120;background:var(--text-title);color:var(--bg);
+  font-family:var(--font-ui);font-size:13px;font-weight:600;
+  padding:9px 16px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s
 }
-@media (max-width:560px){
-  .dz-search-row{flex-direction:column}
-  .dz-filters{grid-template-columns:1fr}
-  .dz-hist{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:12px}
-  .dz-bar-track{height:64px}
+.dz-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============================================================
+   RESPONSIVE: COLLAPSIBLE MOBILE RAIL (<960px) & PHONE FLOW
+   ============================================================ */
+@media (max-width:959px){
+  .dz-workbench{grid-template-columns:1fr;gap:12px}
+  .dz-rail{
+    position:static;max-height:none;overflow:visible;
+    display:none;order:1
+  }
+  .dz-rail.mobile-open{display:block}
+  .dz-main{order:2}
+  .dz-rail-close-row{display:block}
+  .dz-rail-close-btn{
+    width:100%;padding:10px 14px;border-radius:8px;border:0;
+    background:var(--coral);color:#fffdf9;font-family:var(--font-ui);
+    font-size:13.5px;font-weight:600;cursor:pointer;min-height:42px
+  }
+
+  .dz-mobile-bar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px
+  }
+  .dz-mob-filter-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:38px;
+    padding:6px 12px;border-radius:8px;border:1.5px solid var(--line-strong);
+    background:var(--bg-input);color:var(--text-title);font-family:var(--font-ui);
+    font-size:13px;font-weight:600;cursor:pointer
+  }
+  .dz-mob-filter-btn[aria-expanded="true"]{
+    border-color:var(--coral);background:var(--stamp-bg);color:var(--stamp-text)
+  }
+  .dz-mob-badge{
+    display:none;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+    background:var(--coral);color:#fff;font-family:var(--font-mono);
+    font-size:11px;font-weight:700;align-items:center;justify-content:center
+  }
+  .dz-mob-badge.show{display:inline-flex}
+  .dz-mob-sort{
+    min-height:38px;padding:6px 9px;border-radius:8px;
+    border:1.5px solid var(--gold-border);background:var(--gold-badge-bg);
+    color:var(--gold-text);font-family:var(--font-ui);font-size:12.5px;font-weight:600
+  }
+  .dz-mob-clear{
+    margin-left:auto;appearance:none;border:0;background:none;padding:6px 4px;
+    font-family:var(--font-ui);font-size:12.5px;font-weight:600;
+    color:var(--text-accent);text-decoration:underline;cursor:pointer
+  }
+  .dz-mob-clear.hidden{display:none}
+}
+
+@media (max-width:1160px){
+  #dz-ctx-slot{top:0}
+  .dz-rail{top:12px;max-height:calc(100vh - 24px)}
+  .dz-post{scroll-margin-top:84px}
+}
+@media (max-width:740px){
+  .dz-ctx-bar{border-radius:0 0 9px 9px;margin-left:-16px;margin-right:-16px;padding:9px 14px}
+  .dz-post{scroll-margin-top:78px}
+}
+
+@media (max-width:640px){
+  .dz-eyebrow{display:none}
+  .dz-top-row{gap:6px;margin:10px 0 8px}
+  .dz-title-col h1{font-size:26px;margin:0 0 2px}
+  .dz-sub{display:none}
+  .dz-ledger{
+    width:100%;padding:5px 10px;gap:4px 10px;font-size:11px;border-radius:7px
+  }
+  .dz-ledger-item b{font-size:11.5px}
+  .dz-ledger-red{display:none}
+
+  .dz-notice{margin-bottom:10px}
+  .dz-notice summary{padding:6px 10px;gap:6px}
+  .dz-notice-text{display:none}
+  .dz-notice-text-short{display:inline;font-size:12px;color:var(--text-body)}
+  .dz-notice-fbi{display:none}
+
+  .dz-search-card{padding:10px 11px 9px;margin-bottom:10px}
+  .dz-search-row{gap:6px}
+  .dz-q-wrap input[type="search"]{padding:9px 28px 9px 31px;font-size:14px;min-height:40px}
+  .dz-search-btn{padding:9px 14px;font-size:13.5px;min-height:40px}
+  .dz-help-wrap{display:none}
+
+  /* Single-row horizontally scrollable 18-year sparkline (NO 9x2 split) */
+  .dz-hist-sec{margin-top:8px;padding-top:7px}
+  .dz-hist-head{margin-bottom:4px}
+  .dz-hist-title{font-size:10px}
+  .dz-hist-note{font-size:10.5px}
+  .dz-hist{
+    display:flex;flex-wrap:nowrap;align-items:flex-end;gap:4px;
+    min-width:max-content;padding-bottom:3px
+  }
+  .dz-bar-btn{width:24px;flex-shrink:0}
+  .dz-bar-track{height:44px}
   .dz-bar-cnt{font-size:8.5px}
-  .dz-post{padding:13px 14px}
+  .dz-bar-yr{font-size:8.5px}
+  .dz-locked-span{width:46px;flex-shrink:0}
+  .dz-locked-box{height:44px}
+  .dz-locked-pill-full{display:none}
+  .dz-locked-pill-short{display:inline}
+
+  .dz-meta-bar{margin-top:7px}
+  #dz-pager-top{display:none}
+
+  .dz-post{padding:12px 13px}
+  .dz-post-head{margin-bottom:8px;padding-bottom:7px}
+  .dz-post-actions{width:auto;margin-top:4px}
+  .dz-act-btn{flex:0 0 auto;min-height:40px;padding:6px 13px;font-size:13px;text-align:center}
+  .dz-author-btn{padding:4px 0}
+  .dz-jump-pair input,.dz-jump-pair button{min-height:40px}
+
+  /* Single-row non-wrapping mobile bottom pager */
+  .dz-bottom-bar{
+    position:sticky;bottom:0;z-index:35;margin:14px -16px 0;
+    border-radius:10px 10px 0 0;border-left:0;border-right:0;border-bottom:0;
+    padding:8px 12px;background:var(--paper);box-shadow:0 -4px 16px rgba(0,0,0,.1)
+  }
+  .dz-bot-jump{display:none}
+  .dz-bottom-bar .dz-pager{width:100%;justify-content:space-between;gap:5px}
+  .dz-bottom-bar .dz-pager button{min-height:40px;padding:6px 10px;font-size:12.5px}
+  .dz-bottom-bar .dz-pager .dz-pg-lbl{display:none}
+  .dz-bottom-bar .dz-pager .dz-pg-next{
+    background:var(--coral);border-color:var(--coral);color:#fffdf9
+  }
+  .dz-bottom-bar .dz-pager .dz-pg-next:disabled{
+    background:var(--paper);border-color:var(--line-strong);color:var(--muted)
+  }
 }
 </style>
 
-<div class="crumb"><a href="../">Home</a> › Dropzone Archive</div>
+<nav class="dz-eyebrow" aria-label="Breadcrumb">
+  <a href="../">Home</a>
+  <span aria-hidden="true">›</span>
+  <span>Dropzone Archive</span>
+  <span class="dz-dot" aria-hidden="true">·</span>
+  <span>Community Archive</span>
+  <span class="dz-dot" aria-hidden="true">·</span>
+  <span>2008–2025</span>
+  <span class="dz-dot" aria-hidden="true">·</span>
+  <span>topic/56036</span>
+</nav>
 
-<div class="dz-hero">
-  <h1>The Dropzone Archive</h1>
-  <p class="lede">Search and browse 17 years of the original Dropzone.com / Skydiveforum.com D.B. Cooper mega-thread (February 2008 – February 2025), preserved offline after the forum closed.</p>
-</div>
-
-<div class="dz-banner">
-  <p><strong>Historical Community Archive — Separate from FBI Files.</strong> Everything in this section comes from public posts in the long-running Dropzone D.B. Cooper thread (<code>topic/56036</code>), not from the FBI Vault. Treat claims, theories, and memories here as unverified community discussion rather than primary-source evidence.</p>
-  <p><strong>Privacy redactions:</strong> Personal contact details and identifiers (emails, local phone numbers, residential street addresses, and Social Security / 9-digit rigger numbers) have been redacted inline while preserving the surrounding sentences. Former posters who would like their posts removed or anonymized can reach out via the <a href="../feedback/?w=dropzone">Feedback page</a>.</p>
-</div>
-
-<div class="dz-stats" aria-label="Archive statistics">
-  <div class="dz-stat"><b id="st-posts">64,378</b><span>Archived Posts</span></div>
-  <div class="dz-stat"><b id="st-pages">2,576</b><span>Original Pages</span></div>
-  <div class="dz-stat"><b id="st-authors">356</b><span>Contributors</span></div>
-  <div class="dz-stat"><b id="st-redactions">628</b><span>Inline Redactions</span></div>
-</div>
-
-<div class="dz-hist-wrap">
-  <div class="dz-hist-head">
-    <span class="dz-hist-title" id="dz-hist-title">Posts by Year (2008–2025)</span>
-    <span class="dz-hist-note" id="dz-hist-note">Click a year to filter · 2016–2018 reflects the original moderator thread lock</span>
+<div class="dz-top-row">
+  <div class="dz-title-col">
+    <h1>The Dropzone Archive</h1>
+    <p class="dz-sub">17 years of the Dropzone.com D.B. Cooper mega-thread, preserved offline and searchable locally.</p>
   </div>
-  <div class="dz-hist" id="dz-hist" role="group" aria-label="Filter by year"></div>
+  <div class="dz-ledger" aria-label="Archive statistics">
+    <span class="dz-ledger-item"><b id="st-posts">64,378</b> Posts</span>
+    <span class="dz-ledger-item"><b id="st-pages">2,576</b> Pages</span>
+    <span class="dz-ledger-item"><b id="st-authors">356</b> Contributors</span>
+    <span class="dz-ledger-item dz-ledger-red"><b id="st-redactions">628</b> Redactions</span>
+  </div>
 </div>
 
-<section class="dz-panel" aria-label="Search Dropzone archive">
-  <div class="dz-mode-row">
-    <div class="dz-tabs" role="tablist">
-      <button type="button" class="dz-tab active" id="tab-search" role="tab" aria-selected="true">Search Archive</button>
-      <button type="button" class="dz-tab" id="tab-browse" role="tab" aria-selected="false">Browse by Page</button>
+<details class="dz-notice" id="dz-notice">
+  <summary>
+    <span class="dz-notice-left">
+      <span class="dz-notice-stamp">Separate from FBI Files</span>
+      <span class="dz-notice-text">Public Dropzone.com forum archive (not primary FBI evidence) · <span id="st-red-inline">628</span> personal details redacted inline.</span>
+      <span class="dz-notice-text-short"><span id="st-red-short">628</span> personal details redacted inline</span>
+    </span>
+    <span class="dz-notice-right">
+      <span class="dz-notice-toggle">Provenance &amp; removal policy</span>
+      <a class="dz-notice-fbi" href="../downloads/" onclick="event.stopPropagation()">Primary FBI Files →</a>
+    </span>
+  </summary>
+  <div class="dz-notice-body">
+    <p><strong>Historical Community Archive — Separate from Primary FBI Evidence.</strong> Everything in this section comes from public posts in the long-running Dropzone.com / Skydiveforum.com D.B. Cooper mega-thread (<code>topic/56036</code>, February 2008 – February 2025), preserved from a complete 2,576-page SingleFile archive shared by Ryan Burns in December 2026. Treat claims, theories, and memories here as unverified community discussion rather than primary FBI Vault records.</p>
+    <p><strong>Inline Privacy Redactions &amp; Removal Requests.</strong> Personal contact details and identifiers (emails, local phone numbers, residential street addresses, and Social Security / 9-digit rigger numbers) have been redacted inline while preserving the surrounding sentences. Original page numbers, post numbers, usernames, UTC timestamps, and attachment filenames are preserved. Former posters who would like their posts removed or anonymized can reach out via the <a href="../feedback/?w=dropzone">Feedback page</a>.</p>
+  </div>
+</details>
+
+<div class="dz-workbench">
+  <!-- LEFT STICKY RAIL (DESKTOP) / COLLAPSIBLE DRAWER (MOBILE) -->
+  <aside class="dz-rail" id="dz-rail" aria-label="Archive filters and navigation">
+    <div class="dz-rail-card">
+      <div class="dz-rail-sec">
+        <div class="dz-rail-hdr">
+          <span>Filters</span>
+          <span class="dz-rail-hdr-note">Local search</span>
+        </div>
+
+        <div class="dz-field">
+          <label for="dz-author">Author (partial match)</label>
+          <input type="text" id="dz-author" list="dz-author-list" placeholder="e.g. Ckret, georger, 377…" autocomplete="off">
+          <datalist id="dz-author-list"></datalist>
+          <div class="dz-author-dd" id="dz-author-dd" role="listbox" aria-label="Matching contributors"></div>
+        </div>
+
+        <div class="dz-field">
+          <label for="dz-yfrom">Year Range</label>
+          <div class="dz-year-pair">
+            <select id="dz-yfrom" aria-label="From year"><option value="">2008</option></select>
+            <span class="dz-year-dash" aria-hidden="true">–</span>
+            <select id="dz-yto" aria-label="To year"><option value="">2025</option></select>
+          </div>
+        </div>
+
+        <div class="dz-field">
+          <label for="dz-sort">Sort Order</label>
+          <select id="dz-sort">
+            <option value="rel">Best match (relevance)</option>
+            <option value="likes">Most liked</option>
+            <option value="oldest" selected>Oldest first</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </div>
+
+        <label class="dz-check">
+          <input type="checkbox" id="dz-att">
+          <span>With attachments only</span>
+        </label>
+      </div>
+
+      <div class="dz-rail-sec">
+        <div class="dz-rail-hdr">
+          <span>Jump to Page / Post #</span>
+        </div>
+        <div class="dz-jump-grid">
+          <div class="dz-jump-pair">
+            <input type="number" id="dz-jump-page" min="1" max="2576" placeholder="1–2576" aria-label="Jump to original page number">
+            <button type="button" id="dz-jump-page-btn">Go</button>
+          </div>
+          <div class="dz-jump-pair">
+            <input type="number" id="dz-jump-post" min="1" max="64379" placeholder="#1–64379" aria-label="Jump to post number">
+            <button type="button" id="dz-jump-post-btn">Go</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dz-rail-sec">
+        <div class="dz-rail-hdr">
+          <span>Top Contributors</span>
+          <button type="button" class="dz-rail-link-btn" id="dz-all-authors-btn" aria-expanded="false">All 356 →</button>
+        </div>
+        <div class="dz-contrib-list" id="dz-top-contribs"></div>
+        <div class="dz-contrib-all" id="dz-contrib-all">
+          <input type="text" id="dz-contrib-filter" placeholder="Filter all 356 handles…" aria-label="Filter all contributors" autocomplete="off">
+          <div class="dz-contrib-scroll" id="dz-contrib-scroll"></div>
+        </div>
+      </div>
+
+      <div class="dz-rail-sec">
+        <div class="dz-rail-hdr">
+          <span>Curated Starting Points</span>
+        </div>
+        <div class="dz-curated" id="dz-curated">
+          <button type="button" class="dz-curated-btn" data-curated="ckret" data-author="Ckret" data-sort="oldest">
+            <span>FBI SA Larry Carr's 2008 Q&amp;A</span>
+            <span class="dz-curated-cnt" id="cur-ckret-cnt">359</span>
+          </button>
+          <button type="button" class="dz-curated-btn" data-curated="tena" data-q='"Tena Bar"' data-sort="rel">
+            <span>Tena Bar Debates</span>
+            <span class="dz-curated-cnt">1,090</span>
+          </button>
+          <button type="button" class="dz-curated-btn" data-curated="cossey" data-q="Cossey" data-sort="rel">
+            <span>Cossey &amp; Parachutes</span>
+            <span class="dz-curated-cnt">1,621</span>
+          </button>
+          <button type="button" class="dz-curated-btn" data-curated="liked" data-sort="likes">
+            <span>Most-Liked Reference Posts</span>
+            <span class="dz-curated-cnt">★ top</span>
+          </button>
+          <button type="button" class="dz-curated-btn" data-curated="page1" data-page="1">
+            <span>Original Page 1 (Feb 2008)</span>
+            <span class="dz-curated-cnt">Pg 1</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dz-rail-close-row">
+        <button type="button" class="dz-rail-close-btn" id="dz-rail-close">Show results</button>
+      </div>
     </div>
-    <div class="dz-jump-inline">
-      <label for="dz-jump-page">Page</label>
-      <input type="number" id="dz-jump-page" min="1" max="2576" placeholder="1–2576">
-      <button type="button" id="dz-jump-page-btn">Go</button>
-      <label for="dz-jump-post" style="margin-left:6px">Post #</label>
-      <input type="number" id="dz-jump-post" min="1" max="64379" placeholder="1–64379">
-      <button type="button" id="dz-jump-post-btn">Go</button>
+  </aside>
+
+  <!-- MAIN STREAM -->
+  <div class="dz-main">
+    <section class="dz-search-card" aria-label="Search Dropzone archive">
+      <form id="dz-form">
+        <div class="dz-search-row">
+          <div class="dz-q-wrap">
+            <svg class="dz-q-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg>
+            <input type="search" id="dz-q" placeholder='Search posts (e.g. "Tena Bar", Cossey, parachut*, -McCoy)…' autocomplete="off" aria-label="Search Dropzone posts">
+            <button type="button" class="dz-q-clear" id="dz-q-clear" aria-label="Clear search text">×</button>
+          </div>
+          <button type="submit" class="dz-search-btn" id="dz-go">Search</button>
+          <div class="dz-help-wrap">
+            <button type="button" class="dz-help-btn" id="dz-help-btn" aria-expanded="false" aria-controls="dz-syntax-pop" aria-label="Search syntax tips">?</button>
+            <div class="dz-syntax-pop" id="dz-syntax-pop" role="region" aria-label="Search syntax tips">
+              <h4>Search Syntax Tips</h4>
+              <ul>
+                <li><code>"Tena Bar"</code> — exact phrase match</li>
+                <li><code>parachut*</code> — prefix wildcard</li>
+                <li><code>-McCoy</code> — exclude a term</li>
+                <li>Combine with Author, Year Range, or Attachments in the Filters rail.</li>
+              </ul>
+              <div class="dz-syntax-note">Runs 100% locally in your browser with zero server tracking.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dz-mobile-bar">
+          <button type="button" class="dz-mob-filter-btn" id="dz-mob-filter-btn" aria-expanded="false" aria-controls="dz-rail">
+            <span aria-hidden="true">⚙</span>
+            <span>Filters</span>
+            <span class="dz-mob-badge" id="dz-mob-badge">0</span>
+          </button>
+          <select class="dz-mob-sort" id="dz-mob-sort" aria-label="Sort order">
+            <option value="rel">Best match</option>
+            <option value="likes">Most liked</option>
+            <option value="oldest" selected>Oldest first</option>
+            <option value="newest">Newest first</option>
+          </select>
+          <button type="button" class="dz-mob-clear hidden" id="dz-mob-clear">Clear</button>
+        </div>
+      </form>
+
+      <div class="dz-meta-bar">
+        <div class="dz-active-chips" id="dz-active-chips" aria-label="Active filters"></div>
+        <div class="dz-status-right">
+          <div id="dz-status" aria-live="polite">Loading archive index…</div>
+          <div class="dz-pager" id="dz-pager-top"></div>
+        </div>
+      </div>
+
+      <div class="dz-hist-sec">
+        <div class="dz-hist-head">
+          <span class="dz-hist-title" id="dz-hist-title">Posts by Year (2008–2025)</span>
+          <span class="dz-hist-note" id="dz-hist-note">Click any year to narrow · 2016–18 reflects moderator lock</span>
+        </div>
+        <div class="dz-hist-scroll">
+          <div class="dz-hist" id="dz-hist" role="group" aria-label="Filter posts by year"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="dz-ctx-slot"></div>
+
+    <div class="dz-list" id="dz-results">
+      <div class="dz-loading">Loading archive metadata (58 KB)…</div>
+    </div>
+
+    <div class="dz-bottom-bar" id="dz-bottom-bar" style="display:none">
+      <div class="dz-bot-jump">
+        <label for="dz-bot-pg-in">Go to page</label>
+        <input type="number" id="dz-bot-pg-in" min="1" max="2576" placeholder="1">
+        <button type="button" id="dz-bot-pg-btn">Go</button>
+      </div>
+      <div class="dz-pager" id="dz-pager-bot"></div>
     </div>
   </div>
-
-  <form id="dz-form">
-    <div class="dz-search-row">
-      <input type="search" id="dz-q" placeholder='Search keywords or exact phrases (e.g. "Tena Bar", Cossey, "Larry Carr", parachut*)…' autocomplete="off" aria-label="Search Dropzone posts">
-      <button type="submit" class="dz-search-btn" id="dz-go">Search</button>
-      <button type="button" class="dz-clear-btn" id="dz-clear">Reset</button>
-    </div>
-
-    <div class="dz-filters">
-      <div class="dz-field">
-        <label for="dz-author">Author handle</label>
-        <input type="text" id="dz-author" list="dz-author-list" placeholder="Any author (e.g. georger, Ckret, 377)" autocomplete="off">
-        <datalist id="dz-author-list"></datalist>
-      </div>
-      <div class="dz-field">
-        <label for="dz-yfrom">From year</label>
-        <select id="dz-yfrom"><option value="">2008 (start)</option></select>
-      </div>
-      <div class="dz-field">
-        <label for="dz-yto">To year</label>
-        <select id="dz-yto"><option value="">2025 (end)</option></select>
-      </div>
-      <div class="dz-field">
-        <label for="dz-sort">Sort order</label>
-        <select id="dz-sort">
-          <option value="oldest">Oldest first</option>
-          <option value="newest">Newest first</option>
-          <option value="rel">Best match</option>
-        </select>
-      </div>
-      <label class="dz-check">
-        <input type="checkbox" id="dz-att">
-        <span>With attachments</span>
-      </label>
-    </div>
-  </form>
-
-  <div class="dz-chips" aria-label="Example searches">
-    <span class="dz-chips-lbl">Try:</span>
-    <button type="button" class="dz-chip" data-q='"Tena Bar"'>"Tena Bar"</button>
-    <button type="button" class="dz-chip" data-q='"Larry Carr"'>"Larry Carr"</button>
-    <button type="button" class="dz-chip" data-author="Ckret">Ckret posts</button>
-    <button type="button" class="dz-chip" data-q='"packing card"'>"packing card"</button>
-    <button type="button" class="dz-chip" data-q="NB-6">NB-6</button>
-    <button type="button" class="dz-chip" data-q="Elsinore">Elsinore</button>
-    <button type="button" class="dz-chip" data-q='"tie clip"'>"tie clip"</button>
-    <button type="button" class="dz-chip" data-q="Cossey">Cossey</button>
-  </div>
-
-  <div class="dz-syntax">
-    Tips: Use <code>"exact phrase"</code> for quotes, <code>word*</code> for prefixes (e.g. <code>parachut*</code>), and <code>-word</code> to exclude a term. Search runs locally in your browser with zero tracking.
-  </div>
-</section>
-
-<div id="dz-ctx-slot"></div>
-
-<div class="dz-status-bar" id="dz-status-bar">
-  <div id="dz-status">Loading archive index…</div>
-  <div class="dz-pager" id="dz-pager-top"></div>
 </div>
 
-<div class="dz-list" id="dz-results">
-  <div class="dz-loading">Loading archive metadata (53 KB)…</div>
-</div>
-
-<div class="dz-status-bar" style="margin-top:16px">
-  <div></div>
-  <div class="dz-pager" id="dz-pager-bot"></div>
-</div>
-
-<div class="dz-foot-note">
-  <strong>Archive provenance &amp; notes:</strong> Preserved from a complete 2,576-page SingleFile archive of <code>skydiveforum.com/forums/topic/56036-db-cooper/</code> shared by Ryan Burns in December 2026. Original page numbers, post numbers, usernames, and UTC timestamps are preserved. Embedded avatars, site chrome, and reaction GIFs were stripped to keep search fast; posts that originally included images or files show their archived filenames.
-</div>
+<div class="dz-toast" id="dz-toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   'use strict';
 
   var PER_PAGE = 25;
+  var KWIC_THRESHOLD = 600;
   var META = null;
-  var PN = null, PG = null, AU = null, DY = null, YR = null, ATT_SET = null;
+  var PN = null, PG = null, AU = null, DY = null, YR = null, LK = null, ATT_SET = null;
   var ALL_YEAR_COUNTS = {};
   var AUTHOR_BY_NAME = {};
+  var CKRET_AID = -1;
   var STOPWORDS = new Set();
   var BUCKET_SET = new Set();
   var IDX_CACHE = new Map();
@@ -255,13 +1033,26 @@
   var EPOCH_MS = Date.UTC(2008, 0, 1);
   var DAY_MS = 86400000;
 
+  var ROLE_BADGES = {
+    'ckret': { label: 'FBI SA Larry Carr', cls: 'dz-role-fbi', shortLbl: 'FBI SA' },
+    'quade': { label: 'Forum Mod', cls: 'dz-role-mod', shortLbl: 'Mod' }
+  };
+
+  var SORT_LABELS = {
+    rel: 'Best match',
+    likes: 'Most liked',
+    oldest: 'Oldest first',
+    newest: 'Newest first'
+  };
+
   var STATE = {
-    mode: 'search', // 'search' | 'browse' | 'context'
+    mode: 'browse', // 'search' | 'browse' | 'context'
     q: '',
     author: '',
     yfrom: '',
     yto: '',
     sort: 'oldest',
+    userPickedSort: false,
     att: false,
     rpage: 1,
     bpage: 1,
@@ -270,29 +1061,51 @@
     matchedIdxs: [],
     exactPhrases: [],
     highlightTerms: [],
-    phraseVerifiedCache: new Map(), // key -> verified array
-    busy: false
+    phraseVerifiedCache: new Map(),
+    phraseHitCounts: new Map(),
+    currentTotalPages: 1,
+    activeCurated: 'page1'
   };
 
+  // DOM refs
   var elQ = document.getElementById('dz-q');
+  var elQClear = document.getElementById('dz-q-clear');
   var elAuthor = document.getElementById('dz-author');
   var elAuthorList = document.getElementById('dz-author-list');
+  var elAuthorDd = document.getElementById('dz-author-dd');
   var elYFrom = document.getElementById('dz-yfrom');
   var elYTo = document.getElementById('dz-yto');
   var elSort = document.getElementById('dz-sort');
+  var elMobSort = document.getElementById('dz-mob-sort');
   var elAtt = document.getElementById('dz-att');
   var elResults = document.getElementById('dz-results');
   var elStatus = document.getElementById('dz-status');
   var elPagerTop = document.getElementById('dz-pager-top');
   var elPagerBot = document.getElementById('dz-pager-bot');
+  var elBottomBar = document.getElementById('dz-bottom-bar');
+  var elBotPgIn = document.getElementById('dz-bot-pg-in');
+  var elBotPgBtn = document.getElementById('dz-bot-pg-btn');
   var elCtxSlot = document.getElementById('dz-ctx-slot');
   var elHist = document.getElementById('dz-hist');
   var elHistTitle = document.getElementById('dz-hist-title');
   var elHistNote = document.getElementById('dz-hist-note');
-  var elTabSearch = document.getElementById('tab-search');
-  var elTabBrowse = document.getElementById('tab-browse');
+  var elActiveChips = document.getElementById('dz-active-chips');
   var elJumpPage = document.getElementById('dz-jump-page');
   var elJumpPost = document.getElementById('dz-jump-post');
+  var elTopContribs = document.getElementById('dz-top-contribs');
+  var elAllAuthorsBtn = document.getElementById('dz-all-authors-btn');
+  var elContribAll = document.getElementById('dz-contrib-all');
+  var elContribFilter = document.getElementById('dz-contrib-filter');
+  var elContribScroll = document.getElementById('dz-contrib-scroll');
+  var elRail = document.getElementById('dz-rail');
+  var elMobFilterBtn = document.getElementById('dz-mob-filter-btn');
+  var elMobBadge = document.getElementById('dz-mob-badge');
+  var elMobClear = document.getElementById('dz-mob-clear');
+  var elRailClose = document.getElementById('dz-rail-close');
+  var elHelpBtn = document.getElementById('dz-help-btn');
+  var elSyntaxPop = document.getElementById('dz-syntax-pop');
+  var elToast = document.getElementById('dz-toast');
+  var toastTimer = null;
 
   function escHtml(s){
     return String(s == null ? '' : s)
@@ -304,6 +1117,14 @@
 
   function escRe(s){
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function showToast(msg){
+    if(!elToast) return;
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ elToast.classList.remove('show'); }, 2200);
   }
 
   function deltaDecode(arr){
@@ -321,7 +1142,6 @@
     if(!resp.ok) throw new Error('HTTP ' + resp.status + ' for ' + url);
     var buf = await resp.arrayBuffer();
     var bytes = new Uint8Array(buf);
-    // Check gzip magic header 1f 8b so we never double-decompress on any CDN
     if(bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b){
       if(typeof DecompressionStream === 'undefined'){
         throw new Error('Your browser does not support built-in gzip decompression (DecompressionStream). Please update your browser.');
@@ -434,7 +1254,7 @@
 
   function parseQuery(raw){
     var phrases = [];
-    var positives = []; // { term, prefix }
+    var positives = [];
     var negatives = [];
     var highlight = [];
 
@@ -488,28 +1308,35 @@
     return unionSorted(lists);
   }
 
-  function yearToDayMin(y){
-    return Math.floor((Date.UTC(Number(y), 0, 1) - EPOCH_MS) / DAY_MS);
-  }
-  function yearToDayMax(y){
-    return Math.floor((Date.UTC(Number(y), 11, 31) - EPOCH_MS) / DAY_MS);
+  // Partial / prefix / alias author resolution
+  function resolveMatchingAuthorIds(rawAuthor){
+    var clean = (rawAuthor || '').trim().toLowerCase().replace(/\s*\([\d,]+\)\s*$/, '').trim();
+    if(!clean) return null; // no author filter
+    // Exact match wins immediately
+    if(AUTHOR_BY_NAME[clean] !== undefined) return new Set([AUTHOR_BY_NAME[clean]]);
+    var matches = new Set();
+    // Alias helper for FBI SA Larry Carr -> Ckret
+    if((clean === 'carr' || clean === 'larry' || clean === 'larry carr' || clean.indexOf('fbi') !== -1) && CKRET_AID !== -1){
+      matches.add(CKRET_AID);
+    }
+    for(var i = 0; i < META.authors.length; i++){
+      if(META.authors[i][0].toLowerCase().indexOf(clean) !== -1){
+        matches.add(i);
+      }
+    }
+    return matches;
   }
 
   function applyNonYearFilters(indices){
-    var aid = -1;
-    var aClean = STATE.author.trim().toLowerCase();
-    if(aClean){
-      var bare = aClean.replace(/\s*\([\d,]+\)\s*$/, '').trim();
-      if(AUTHOR_BY_NAME[bare] !== undefined) aid = AUTHOR_BY_NAME[bare];
-      else return [];
-    }
+    var aidSet = resolveMatchingAuthorIds(STATE.author);
+    if(aidSet && aidSet.size === 0) return [];
     var needAtt = STATE.att;
-    if(aid === -1 && !needAtt) return indices;
+    if(!aidSet && !needAtt) return indices;
 
     var out = [];
     for(var i = 0; i < indices.length; i++){
       var idx = indices[i];
-      if(aid !== -1 && AU[idx] !== aid) continue;
+      if(aidSet && !aidSet.has(AU[idx])) continue;
       if(needAtt && !ATT_SET.has(idx)) continue;
       out.push(idx);
     }
@@ -546,9 +1373,12 @@
       }
     }
     var maxC = 1;
+    var peakYr = '';
+    var peakCnt = 0;
     for(var yr = 2008; yr <= 2025; yr++){
       var c = byYear[String(yr)] || 0;
       if(c > maxC) maxC = c;
+      if(c > peakCnt){ peakCnt = c; peakYr = String(yr); }
     }
 
     if(isFiltered){
@@ -556,148 +1386,32 @@
       if(STATE.q) labelParts.push(STATE.q);
       if(STATE.author) labelParts.push('by ' + STATE.author);
       if(STATE.att) labelParts.push('with attachments');
+      if(!labelParts.length && STATE.sort === 'likes') labelParts.push('Most liked');
       elHistTitle.textContent = 'Posts by Year — ' + labelParts.join(' · ') + ' (' + indices.length.toLocaleString() + ' total)';
-      elHistNote.textContent = 'Bars reflect your current search · Click any year to narrow further';
+      elHistNote.textContent = peakCnt > 0
+        ? ('Click any year to narrow · Peak: ' + peakCnt.toLocaleString() + ' posts in ' + peakYr)
+        : 'Click any year to narrow';
     } else {
       elHistTitle.textContent = 'Posts by Year (2008–2025)';
-      elHistNote.textContent = 'Click a year to filter · 2016–2018 reflects the original moderator thread lock';
+      elHistNote.textContent = peakCnt > 0
+        ? ('Click any year to narrow · Peak: ' + peakCnt.toLocaleString() + ' posts in ' + peakYr)
+        : 'Click any year to narrow';
     }
 
+    var maxPx = window.innerWidth <= 640 ? 28 : 40;
     elHist.querySelectorAll('.dz-bar-btn').forEach(function(btn){
       var ys = btn.getAttribute('data-yr');
       var cnt = byYear[ys] || 0;
-      var maxPx = window.innerWidth <= 560 ? 44 : 64;
-      var barPx = cnt ? Math.max(4, Math.round((cnt / maxC) * maxPx)) : 2;
+      var barPx = cnt ? Math.max(3, Math.round((cnt / maxC) * maxPx)) : 2;
       btn.classList.toggle('empty', cnt === 0);
       btn.classList.toggle('filtered', isFiltered && cnt > 0);
       var col = btn.querySelector('.dz-bar-col');
       var cntEl = btn.querySelector('.dz-bar-cnt');
       if(col) col.style.height = barPx + 'px';
-      if(cntEl) cntEl.textContent = cnt ? cnt.toLocaleString() : (ys >= '2016' && ys <= '2018' ? '—' : '0');
-      if(ys >= '2016' && ys <= '2018' && cnt === 0){
-        btn.title = ys + ': 0 posts (thread locked)';
-      } else {
-        btn.title = ys + ': ' + cnt.toLocaleString() + (isFiltered ? ' matching posts' : ' posts');
-      }
+      if(cntEl) cntEl.textContent = cnt ? fmtCompactCount(cnt) : '0';
+      btn.title = ys + ': ' + cnt.toLocaleString() + (isFiltered ? ' matching posts' : ' posts');
     });
     updateHistHighlight();
-  }
-
-  function formatDate(iso){
-    if(!iso) return '';
-    var d = new Date(iso);
-    if(isNaN(d.getTime())) return iso.slice(0, 10);
-    return d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' });
-  }
-
-  function renderRichText(text, terms){
-    var html = escHtml(text || '');
-    // Highlight redaction markers distinctly
-    html = html.replace(/\[REDACTED (SSN|EMAIL|PHONE|ADDRESS)\]/g, function(m){
-      return '<span class="dz-redacted">' + m + '</span>';
-    });
-    if(terms && terms.length){
-      var uniq = Array.from(new Set(terms.filter(function(t){ return t && t.length >= 2; })))
-        .sort(function(a, b){ return b.length - a.length; })
-        .slice(0, 12);
-      if(uniq.length){
-        var pat = new RegExp('(' + uniq.map(escRe).join('|') + ')', 'gi');
-        // Replace only outside HTML tags
-        html = html.replace(/(<[^>]+>)|([^<]+)/g, function(full, tag, txt){
-          if(tag) return tag;
-          return txt.replace(pat, '<mark>$1</mark>');
-        });
-      }
-    }
-    return html;
-  }
-
-  function renderPostCard(item, highlightTerms, isTarget){
-    var r = item.row;
-    // [pn, pg, aid, posted_at, is_edited, likes, body, quotes, atts]
-    var pn = r[0], pg = r[1], aid = r[2], iso = r[3], edited = r[4], likes = r[5], body = r[6], quotes = r[7], atts = r[8];
-    var author = META.authors[aid] ? META.authors[aid][0] : 'Unknown';
-
-    var qHtml = '';
-    if(quotes && quotes.length){
-      var autoOpen = (!body || body.length < 20);
-      qHtml = '<div class="dz-quotes">' + quotes.map(function(q){
-        var cit = q[1] || (q[0] ? (q[0] + ' wrote:') : 'Quoted post');
-        var qtxt = renderRichText(q[2], autoOpen ? highlightTerms : []);
-        return '<details class="dz-quote"' + (autoOpen ? ' open' : '') + '>' +
-          '<summary>' + escHtml(cit) + '</summary>' +
-          '<div class="dz-quote-body">' + qtxt + '</div></details>';
-      }).join('') + '</div>';
-    }
-
-    var bodyHtml = body
-      ? '<div class="dz-body">' + renderRichText(body, highlightTerms) + '</div>'
-      : '<div class="dz-body" style="color:var(--muted);font-style:italic">(Reply written inside quote box above)</div>';
-
-    var attHtml = '';
-    if(atts && atts.length){
-      attHtml = '<div class="dz-att-row"><span>Original attachments:</span>' +
-        atts.map(function(n){ return '<span class="dz-att-tag">' + escHtml(n) + '</span>'; }).join('') +
-        '</div>';
-    }
-
-    return '<article class="dz-post' + (isTarget ? ' highlight-target' : '') + '" id="post-' + pn + '">' +
-      '<div class="dz-post-head">' +
-        '<div class="dz-post-who">' +
-          '<button type="button" class="dz-author-btn" data-filter-author="' + escHtml(author) + '" title="Filter posts by ' + escHtml(author) + '">' + escHtml(author) + '</button>' +
-          '<span class="dz-meta-pill">#' + pn.toLocaleString() + ' · Page ' + pg.toLocaleString() + ' · ' + formatDate(iso) + '</span>' +
-          (edited ? '<span class="dz-edited">(edited)</span>' : '') +
-          (likes > 0 ? '<span class="dz-likes">★ ' + likes + '</span>' : '') +
-        '</div>' +
-        '<div class="dz-post-actions">' +
-          '<button type="button" class="dz-act-btn" data-context-post="' + pn + '" data-context-page="' + pg + '">Read in thread</button>' +
-          '<button type="button" class="dz-act-btn" data-copy-post="' + pn + '">Copy link</button>' +
-        '</div>' +
-      '</div>' +
-      qHtml + bodyHtml + attHtml +
-    '</article>';
-  }
-
-  function renderPager(cur, totalPages, onGo){
-    if(totalPages <= 1){
-      elPagerTop.innerHTML = '';
-      elPagerBot.innerHTML = '';
-      return;
-    }
-    var html =
-      '<button type="button" data-pg="1"' + (cur <= 1 ? ' disabled' : '') + '>« First</button>' +
-      '<button type="button" data-pg="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>‹ Prev</button>' +
-      '<span>Page ' + cur.toLocaleString() + ' of ' + totalPages.toLocaleString() + '</span>' +
-      '<button type="button" data-pg="' + (cur + 1) + '"' + (cur >= totalPages ? ' disabled' : '') + '>Next ›</button>' +
-      '<button type="button" data-pg="' + totalPages + '"' + (cur >= totalPages ? ' disabled' : '') + '>Last »</button>';
-    elPagerTop.innerHTML = html;
-    elPagerBot.innerHTML = html;
-    [elPagerTop, elPagerBot].forEach(function(box){
-      box.querySelectorAll('button[data-pg]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          onGo(Number(btn.getAttribute('data-pg')));
-          window.scrollTo({ top: document.querySelector('.dz-status-bar').offsetTop - 80, behavior: 'smooth' });
-        });
-      });
-    });
-  }
-
-  function syncUrl(){
-    var u = new URLSearchParams();
-    if(STATE.mode === 'browse' || STATE.mode === 'context'){
-      u.set('page', String(STATE.bpage));
-      if(STATE.targetPost) u.set('post', String(STATE.targetPost));
-    } else {
-      if(STATE.q) u.set('q', STATE.q);
-      if(STATE.author) u.set('author', STATE.author);
-      if(STATE.yfrom) u.set('from', STATE.yfrom);
-      if(STATE.yto) u.set('to', STATE.yto);
-      if(STATE.sort !== 'oldest') u.set('sort', STATE.sort);
-      if(STATE.att) u.set('att', '1');
-      if(STATE.rpage > 1) u.set('p', String(STATE.rpage));
-    }
-    var qs = u.toString();
-    history.replaceState(null, '', qs ? ('?' + qs) : location.pathname);
   }
 
   function updateHistHighlight(){
@@ -707,20 +1421,443 @@
       var inRange = (STATE.yfrom || STATE.yto) &&
         (!STATE.yfrom || y >= STATE.yfrom) &&
         (!STATE.yto || y <= STATE.yto);
-      b.classList.toggle('active', y === activeSingle || !!inRange);
+      var isActive = (y === activeSingle || !!inRange);
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-pressed', String(isActive));
     });
   }
 
-  function setActiveTab(mode){
-    elTabSearch.classList.toggle('active', mode === 'search');
-    elTabSearch.setAttribute('aria-selected', String(mode === 'search'));
-    elTabBrowse.classList.toggle('active', mode !== 'search');
-    elTabBrowse.setAttribute('aria-selected', String(mode !== 'search'));
+  function formatDate(iso, includeTime){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso.slice(0, 10);
+    var base = d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' });
+    if(!includeTime) return base;
+    var hh = String(d.getUTCHours()).padStart(2, '0');
+    var mm = String(d.getUTCMinutes()).padStart(2, '0');
+    return base + ' · ' + hh + ':' + mm + ' UTC';
+  }
+
+  function authorInitials(name){
+    var clean = String(name || '?').trim();
+    if(!clean) return '?';
+    var parts = clean.split(/[\s_\-.]+/).filter(Boolean);
+    if(parts.length >= 2){
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    var caps = clean.match(/[A-Z]/g);
+    if(caps && caps.length >= 2 && clean !== clean.toUpperCase()){
+      return (caps[0] + caps[1]).toUpperCase();
+    }
+    var digitM = clean.match(/^([A-Za-z]).*?(\d)/);
+    if(digitM) return (digitM[1] + digitM[2]).toUpperCase();
+    return clean.slice(0, 2).toUpperCase();
+  }
+
+  function authorAvatarClass(name){
+    var low = String(name || '').toLowerCase();
+    if(low === 'ckret') return 'dz-av-fbi';
+    var h = 0;
+    for(var i = 0; i < low.length; i++) h = ((h << 5) - h + low.charCodeAt(i)) | 0;
+    return 'dz-av-' + (Math.abs(h) % 6);
+  }
+
+  function preprocessPost(row){
+    var rawBody = row[6] || '';
+    var edited = row[4];
+    var rawAtts = Array.isArray(row[8]) ? row[8] : [];
+    var seen = new Set();
+    var mergedAtts = [];
+
+    function addAtt(name){
+      var t = String(name || '').trim();
+      if(!t) return;
+      var k = t.toLowerCase();
+      if(!seen.has(k)){
+        seen.add(k);
+        mergedAtts.push(t);
+      }
+    }
+
+    rawAtts.forEach(addAtt);
+
+    // Deduplicate inline [Image: ...] tokens into attachment chips
+    var cleanBody = rawBody.replace(/\[Image:\s*([^\]]+)\]/gi, function(_, fname){
+      addAtt(fname);
+      return '';
+    });
+
+    // Strip duplicate trailing "Edited ... by ..." line when (edited) flag is present
+    if(edited){
+      cleanBody = cleanBody.replace(/(?:\r?\n)+\s*Edited\s+[^\n]{3,90}\s+by\s+[^\n]{1,60}\s*$/i, '');
+      cleanBody = cleanBody.replace(/^\s*Edited\s+[^\n]{3,90}\s+by\s+[^\n]{1,60}\s*$/i, '');
+    }
+
+    cleanBody = cleanBody.replace(/\n{3,}/g, '\n\n').trim();
+    return { cleanBody: cleanBody, mergedAtts: mergedAtts };
+  }
+
+  function buildTermRegex(terms){
+    if(!terms || !terms.length) return null;
+    var uniq = Array.from(new Set(terms.filter(function(t){ return t && t.length >= 2; })))
+      .sort(function(a, b){ return b.length - a.length; })
+      .slice(0, 12);
+    if(!uniq.length) return null;
+    return new RegExp('(' + uniq.map(escRe).join('|') + ')', 'gi');
+  }
+
+  function countMatches(text, pat){
+    if(!text || !pat) return 0;
+    pat.lastIndex = 0;
+    var m = text.match(pat);
+    return m ? m.length : 0;
+  }
+
+  function buildKwicExcerpt(text, pat){
+    if(!text || !pat) return null;
+    pat.lastIndex = 0;
+    var m = pat.exec(text);
+    if(!m) return null;
+    var hitPos = m.index;
+    var hitEnd = hitPos + m[0].length;
+    var lead = 145;
+    var trail = 245;
+    var start = Math.max(0, hitPos - lead);
+    var end = Math.min(text.length, hitEnd + trail);
+
+    if(start > 0){
+      var sp = text.indexOf(' ', start);
+      if(sp !== -1 && sp < hitPos - 10) start = sp + 1;
+    }
+    if(end < text.length){
+      var lsp = text.lastIndexOf(' ', end);
+      if(lsp > hitEnd + 10) end = lsp;
+    }
+    var snippet = text.slice(start, end).trim();
+    if(start > 0) snippet = '… ' + snippet;
+    if(end < text.length) snippet = snippet + ' …';
+    return snippet;
+  }
+
+  function renderRichText(text, terms){
+    var html = escHtml(text || '');
+    // Style privacy redaction markers
+    html = html.replace(/\[REDACTED (SSN|EMAIL|PHONE|ADDRESS)\]/g, function(m){
+      return '<span class="dz-redacted">' + m + '</span>';
+    });
+    // Auto-link safe http(s):// URLs (stopping before escaped quotes/angle brackets)
+    html = html.replace(/\b(https?:\/\/(?:(?!&quot;|&lt;|&gt;)[^\s<>"'])+)/gi, function(rawUrl){
+      var url = rawUrl;
+      var trailing = '';
+      while(url.length > 8 && /[.,;:!?'"\])]/.test(url[url.length - 1])){
+        var ch = url[url.length - 1];
+        if(ch === ')' && (url.match(/\(/g) || []).length >= (url.match(/\)/g) || []).length) break;
+        trailing = ch + trailing;
+        url = url.slice(0, -1);
+      }
+      var disp = url.length > 64 ? (url.slice(0, 61) + '…') : url;
+      return '<a class="dz-ext-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + disp + '</a>' + trailing;
+    });
+    var pat = buildTermRegex(terms);
+    if(pat){
+      // Highlight only outside links, redaction badges, and HTML tags
+      html = html.replace(/(<a\b[^>]*>[\s\S]*?<\/a>|<span class="dz-redacted">[\s\S]*?<\/span>|<[^>]+>)|([^<]+)/gi, function(full, tag, txt){
+        if(tag) return tag;
+        return txt.replace(pat, '<mark>$1</mark>');
+      });
+    }
+    return html;
+  }
+
+  function makeQuotePreview(qText){
+    var flat = String(qText || '').replace(/\s+/g, ' ').trim();
+    if(!flat) return '';
+    if(flat.length > 88) flat = flat.slice(0, 85).trim() + '…';
+    return flat;
+  }
+
+  function renderPostCard(item, highlightTerms, isTarget, isSearchView){
+    var r = item.row;
+    var pn = r[0], pg = r[1], aid = r[2], iso = r[3], edited = r[4], likes = r[5], quotes = r[7];
+    var author = META.authors[aid] ? META.authors[aid][0] : 'Unknown';
+    var aLow = author.toLowerCase();
+    var role = ROLE_BADGES[aLow] || null;
+    var prep = preprocessPost(r);
+    var cleanBody = prep.cleanBody;
+    var mergedAtts = prep.mergedAtts;
+
+    var pat = buildTermRegex(highlightTerms);
+    var bodyMatches = pat ? countMatches(cleanBody, pat) : 0;
+    var quoteMatches = 0;
+    if(pat && quotes && quotes.length){
+      quotes.forEach(function(q){ quoteMatches += countMatches(q[2] || '', pat); });
+    }
+    var totalMatches = bodyMatches + quoteMatches;
+
+    // Quotes with 1-line preview next to collapsed toggle
+    var qHtml = '';
+    if(quotes && quotes.length){
+      var autoOpenAll = (!cleanBody || cleanBody.length < 20);
+      qHtml = '<div class="dz-quotes">' + quotes.map(function(q){
+        var cit = q[1] || (q[0] ? (q[0] + ' wrote:') : 'Quoted post');
+        var qHasHit = pat ? (countMatches(q[2] || '', pat) > 0) : false;
+        var openThis = autoOpenAll || (isSearchView && bodyMatches === 0 && qHasHit);
+        var prev = makeQuotePreview(q[2]);
+        var qtxt = renderRichText(q[2], (openThis || qHasHit) ? highlightTerms : []);
+        return '<details class="dz-quote"' + (openThis ? ' open' : '') + '>' +
+          '<summary>' +
+            '<span class="dz-q-cit">' + escHtml(cit) + '</span>' +
+            (prev ? '<span class="dz-q-prev">"' + escHtml(prev) + '"</span>' : '') +
+          '</summary>' +
+          '<div class="dz-quote-body">' + qtxt + '</div></details>';
+      }).join('') + '</div>';
+    }
+
+    // Body: KWIC excerpt in Search mode for long posts (>600 chars) with matches
+    var bodyHtml = '';
+    if(cleanBody){
+      var useKwic = isSearchView && pat && bodyMatches > 0 && cleanBody.length > KWIC_THRESHOLD;
+      if(useKwic){
+        var snip = buildKwicExcerpt(cleanBody, pat);
+        if(snip){
+          bodyHtml =
+            '<div class="dz-body dz-kwic-short">' + renderRichText(snip, highlightTerms) + '</div>' +
+            '<div class="dz-body dz-kwic-full" hidden>' + renderRichText(cleanBody, highlightTerms) + '</div>' +
+            '<button type="button" class="dz-kwic-toggle" data-kwic-btn aria-expanded="false" data-len="' + cleanBody.length.toLocaleString() + '">▾ Show full post (' + cleanBody.length.toLocaleString() + ' chars)</button>';
+        }
+      }
+      if(!bodyHtml){
+        bodyHtml = '<div class="dz-body">' + renderRichText(cleanBody, highlightTerms) + '</div>';
+      }
+    } else if(quotes && quotes.length > 0){
+      bodyHtml = '<div class="dz-body dz-body-empty">(Reply written inside quote box above)</div>';
+    } else if(mergedAtts.length > 0){
+      bodyHtml = '<div class="dz-body dz-body-empty">(Original post contained only an attached image or file)</div>';
+    } else {
+      bodyHtml = '<div class="dz-body dz-body-empty">(Original post contained only an image, embed, or deleted text)</div>';
+    }
+
+    // Styled deduplicated attachment chips
+    var attHtml = '';
+    if(mergedAtts.length){
+      var visible = mergedAtts.slice(0, 6);
+      var extra = mergedAtts.slice(6);
+      attHtml = '<div class="dz-att-row">' +
+        visible.map(function(n){
+          return '<span class="dz-att-tag" title="' + escHtml(n) + '"><span aria-hidden="true">📎</span>' + escHtml(n) + '</span>';
+        }).join('') +
+        (extra.length
+          ? ('<span class="dz-att-extra" hidden>' + extra.map(function(n){
+              return '<span class="dz-att-tag" title="' + escHtml(n) + '"><span aria-hidden="true">📎</span>' + escHtml(n) + '</span>';
+            }).join('') + '</span>' +
+            '<button type="button" class="dz-att-more" data-att-more>+' + extra.length + ' more</button>')
+          : '') +
+        '</div>';
+    }
+
+    var cardCls = 'dz-post' +
+      (isTarget ? ' highlight-target' : '') +
+      (aLow === 'ckret' ? ' is-fbi' : (likes > 0 ? ' has-likes' : ''));
+
+    var inThread = (STATE.mode === 'browse' || STATE.mode === 'context');
+    var targetFoot = isTarget
+      ? '<div class="dz-target-foot"><span>Community forum discussion (' + formatDate(iso, false) + ') — separate from primary FBI Vault records</span><a href="../downloads/">Compare Primary FBI Files →</a></div>'
+      : '';
+
+    return '<article class="' + cardCls + '" id="post-' + pn + '">' +
+      '<div class="dz-post-head">' +
+        '<div class="dz-post-who">' +
+          '<span class="dz-avatar ' + authorAvatarClass(author) + '" aria-hidden="true">' + escHtml(authorInitials(author)) + '</span>' +
+          '<button type="button" class="dz-author-btn" data-filter-author="' + escHtml(author) + '" title="Filter posts by ' + escHtml(author) + '">' + escHtml(author) + '</button>' +
+          (role ? '<span class="dz-role-badge ' + role.cls + '">' + escHtml(role.label) + '</span>' : '') +
+          (isTarget ? '<span class="dz-target-badge">TARGET · #' + pn.toLocaleString() + '</span>' : '') +
+          '<span class="dz-meta-pill">' + (isTarget ? '' : ('#' + pn.toLocaleString() + ' · ')) + 'Page ' + pg.toLocaleString() + ' · ' + formatDate(iso, inThread) + '</span>' +
+          (edited ? '<span class="dz-edited">(edited)</span>' : '') +
+          (likes > 0 ? '<span class="dz-likes" title="' + likes + ' community likes">★ ' + likes + '</span>' : '') +
+          (isSearchView && totalMatches > 0 ? '<span class="dz-match-badge">' + totalMatches + (totalMatches === 1 ? ' match' : ' matches') + '</span>' : '') +
+        '</div>' +
+        '<div class="dz-post-actions">' +
+          (!inThread ? '<button type="button" class="dz-act-btn" data-context-post="' + pn + '" data-context-page="' + pg + '">Read in thread</button>' : '') +
+          '<button type="button" class="dz-act-btn" data-copy-post="' + pn + '">Copy link</button>' +
+        '</div>' +
+      '</div>' +
+      qHtml + bodyHtml + attHtml + targetFoot +
+    '</article>';
+  }
+
+  function renderPager(cur, totalPages, onGo){
+    STATE.currentTotalPages = totalPages;
+    if(totalPages <= 1){
+      elPagerTop.innerHTML = '';
+      elPagerBot.innerHTML = '';
+      elBottomBar.style.display = 'none';
+      return;
+    }
+    elBottomBar.style.display = '';
+    elBotPgIn.max = String(totalPages);
+    elBotPgIn.placeholder = String(cur);
+    elBotPgIn.value = '';
+
+    var topHtml =
+      '<button type="button" data-pg="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>‹ Prev</button>' +
+      '<span class="dz-pg-num">' + cur.toLocaleString() + ' / ' + totalPages.toLocaleString() + '</span>' +
+      '<button type="button" data-pg="' + (cur + 1) + '"' + (cur >= totalPages ? ' disabled' : '') + '>Next ›</button>';
+
+    var botHtml =
+      '<button type="button" data-pg="1"' + (cur <= 1 ? ' disabled' : '') + ' aria-label="First page">«<span class="dz-pg-lbl"> First</span></button>' +
+      '<button type="button" data-pg="' + (cur - 1) + '"' + (cur <= 1 ? ' disabled' : '') + '>‹ Prev</button>' +
+      '<span class="dz-pg-num">' + cur.toLocaleString() + ' / ' + totalPages.toLocaleString() + '</span>' +
+      '<button type="button" class="dz-pg-next" data-pg="' + (cur + 1) + '"' + (cur >= totalPages ? ' disabled' : '') + '>Next ›</button>' +
+      '<button type="button" data-pg="' + totalPages + '"' + (cur >= totalPages ? ' disabled' : '') + ' aria-label="Last page"><span class="dz-pg-lbl">Last </span>»</button>';
+
+    elPagerTop.innerHTML = topHtml;
+    elPagerBot.innerHTML = botHtml;
+
+    [elPagerTop, elPagerBot].forEach(function(box){
+      box.querySelectorAll('button[data-pg]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          onGo(Number(btn.getAttribute('data-pg')));
+          var anchor = document.querySelector('.dz-search-card');
+          var topY = anchor ? Math.max(0, anchor.offsetTop - 76) : 0;
+          window.scrollTo({ top: topY, behavior: 'smooth' });
+        });
+      });
+    });
+
+    elBotPgBtn.onclick = function(){
+      var v = Number(elBotPgIn.value);
+      if(v >= 1 && v <= totalPages){
+        onGo(v);
+        var anchor = document.querySelector('.dz-search-card');
+        window.scrollTo({ top: anchor ? Math.max(0, anchor.offsetTop - 76) : 0, behavior: 'smooth' });
+      }
+    };
+    elBotPgIn.onkeydown = function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); elBotPgBtn.click(); }
+    };
+  }
+
+  function buildUrlQuery(){
+    var u = new URLSearchParams();
+    if(STATE.mode === 'browse' || STATE.mode === 'context'){
+      if(STATE.bpage > 1 || STATE.targetPost || STATE.mode === 'context'){
+        u.set('page', String(STATE.bpage));
+      }
+      if(STATE.targetPost) u.set('post', String(STATE.targetPost));
+    } else {
+      if(STATE.q) u.set('q', STATE.q);
+      if(STATE.author) u.set('author', STATE.author);
+      if(STATE.yfrom) u.set('from', STATE.yfrom);
+      if(STATE.yto) u.set('to', STATE.yto);
+      if(STATE.sort && STATE.sort !== 'oldest') u.set('sort', STATE.sort);
+      if(STATE.att) u.set('att', '1');
+      if(STATE.rpage > 1) u.set('p', String(STATE.rpage));
+    }
+    var qs = u.toString();
+    return qs ? ('?' + qs) : location.pathname;
+  }
+
+  function syncUrl(push){
+    var nextUrl = buildUrlQuery();
+    var curUrl = location.search ? location.search : location.pathname;
+    if(nextUrl === curUrl) return;
+    if(push){
+      history.pushState({ dz: true }, '', nextUrl);
+    } else {
+      history.replaceState({ dz: true }, '', nextUrl);
+    }
+  }
+
+  function renderActiveChips(){
+    var chips = [];
+    var filterCount = 0;
+
+    if(STATE.q){
+      chips.push('<button type="button" class="dz-fchip primary" data-rm="q" title="Remove search query">' + escHtml(STATE.q) + ' <span class="dz-x" aria-hidden="true">×</span></button>');
+    }
+    if(STATE.author){
+      filterCount++;
+      chips.push('<button type="button" class="dz-fchip" data-rm="author" title="Remove author filter">Author: ' + escHtml(STATE.author) + ' <span class="dz-x" aria-hidden="true">×</span></button>');
+    }
+    if(STATE.yfrom || STATE.yto){
+      filterCount++;
+      var yLbl = (STATE.yfrom && STATE.yfrom === STATE.yto)
+        ? ('Year: ' + STATE.yfrom)
+        : ('Years: ' + (STATE.yfrom || '2008') + '–' + (STATE.yto || '2025'));
+      chips.push('<button type="button" class="dz-fchip" data-rm="year" title="Remove year filter">' + yLbl + ' <span class="dz-x" aria-hidden="true">×</span></button>');
+    }
+    if(STATE.att){
+      filterCount++;
+      chips.push('<button type="button" class="dz-fchip" data-rm="att" title="Remove attachments filter">With attachments <span class="dz-x" aria-hidden="true">×</span></button>');
+    }
+    if(STATE.mode === 'search' && (STATE.q || filterCount > 0 || STATE.sort === 'likes')){
+      chips.push('<span class="dz-fchip static">Sort: ' + escHtml(SORT_LABELS[STATE.sort] || STATE.sort) + '</span>');
+    }
+
+    var hasAny = !!(STATE.q || filterCount > 0 || STATE.sort === 'likes');
+    if(hasAny){
+      chips.push('<button type="button" class="dz-clear-link" id="dz-clear-all">Clear all</button>');
+    }
+
+    elActiveChips.innerHTML = chips.join('');
+    elQClear.classList.toggle('show', elQ.value.length > 0);
+    elMobClear.classList.toggle('hidden', !hasAny);
+
+    var mobCnt = filterCount + (STATE.sort === 'likes' ? 1 : 0);
+    elMobBadge.textContent = String(mobCnt);
+    elMobBadge.classList.toggle('show', mobCnt > 0);
+
+    elActiveChips.querySelectorAll('[data-rm]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var k = btn.getAttribute('data-rm');
+        if(k === 'q') elQ.value = '';
+        else if(k === 'author') elAuthor.value = '';
+        else if(k === 'year'){ elYFrom.value = ''; elYTo.value = ''; }
+        else if(k === 'att') elAtt.checked = false;
+        STATE.activeCurated = '';
+        updateCuratedHighlight();
+        updateContribHighlight();
+        runSearch(true, true);
+      });
+    });
+
+    var clearAll = document.getElementById('dz-clear-all');
+    if(clearAll){
+      clearAll.addEventListener('click', resetAllFilters);
+    }
+  }
+
+  function updateCuratedHighlight(){
+    document.querySelectorAll('#dz-curated .dz-curated-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-curated') === STATE.activeCurated);
+    });
+  }
+
+  function updateContribHighlight(){
+    var curA = (elAuthor.value || '').trim().toLowerCase();
+    document.querySelectorAll('.dz-contrib-btn').forEach(function(b){
+      var h = (b.getAttribute('data-author') || '').toLowerCase();
+      b.classList.toggle('active', !!curA && h === curA);
+    });
+  }
+
+  function resetAllFilters(){
+    elQ.value = '';
+    elAuthor.value = '';
+    elYFrom.value = '';
+    elYTo.value = '';
+    elSort.value = 'oldest';
+    elMobSort.value = 'oldest';
+    elAtt.checked = false;
+    STATE.userPickedSort = false;
+    STATE.activeCurated = 'page1';
+    updateCuratedHighlight();
+    updateContribHighlight();
+    runSearch(true, true);
   }
 
   async function verifyExactPhrases(candidates, phrases){
-    if(!phrases.length || !candidates.length) return candidates;
-    // Group candidate indices by chunk to minimize fetches
+    if(!phrases.length || !candidates.length) return { verified: candidates, hitMap: new Map() };
     var cs = META.chunk_size;
     var byChunk = new Map();
     for(var i = 0; i < candidates.length; i++){
@@ -731,10 +1868,11 @@
     }
     var cids = Array.from(byChunk.keys());
     var verified = [];
-    var BATCH = 10;
+    var hitMap = new Map();
+    var BATCH = 12;
     for(var b = 0; b < cids.length; b += BATCH){
       var slice = cids.slice(b, b + BATCH);
-      elStatus.innerHTML = 'Checking exact phrase across ' + candidates.length.toLocaleString() + ' candidate posts (' + Math.min(b + BATCH, cids.length) + '/' + cids.length + ' chunks)…';
+      elStatus.innerHTML = 'Checking exact phrase across ' + candidates.length.toLocaleString() + ' candidates (' + Math.min(b + BATCH, cids.length) + '/' + cids.length + ' chunks)…';
       await Promise.all(slice.map(loadChunk));
       for(var s = 0; s < slice.length; s++){
         var cid = slice[s];
@@ -745,126 +1883,214 @@
           var row = chunk[idx % cs];
           if(!row) continue;
           var body = row[6] || '';
-          var hay = body;
+          var bodyLow = body.toLowerCase();
+          var hayLow = bodyLow;
           if(body.length < 20 && row[7]){
-            hay = body + ' ' + row[7].map(function(q){ return q[2] || ''; }).join(' ');
+            hayLow = bodyLow + ' ' + row[7].map(function(q){ return (q[2] || '').toLowerCase(); }).join(' ');
           }
-          var low = hay.toLowerCase();
           var ok = true;
+          var totalPh = 0;
+          var bodyPh = 0;
           for(var p = 0; p < phrases.length; p++){
-            if(low.indexOf(phrases[p]) === -1){ ok = false; break; }
+            var ph = phrases[p];
+            var pos = hayLow.indexOf(ph);
+            if(pos === -1){ ok = false; break; }
+            while(pos !== -1 && totalPh < 12){
+              totalPh++;
+              pos = hayLow.indexOf(ph, pos + ph.length);
+            }
+            var bpos = bodyLow.indexOf(ph);
+            while(bpos !== -1 && bodyPh < 12){
+              bodyPh++;
+              bpos = bodyLow.indexOf(ph, bpos + ph.length);
+            }
           }
-          if(ok) verified.push(idx);
+          if(ok){
+            verified.push(idx);
+            // Prioritize author-written body matches over quote-only matches
+            hitMap.set(idx, bodyPh * 3 + totalPh);
+          }
         }
       }
     }
-    return verified;
+    return { verified: verified, hitMap: hitMap };
   }
 
-  async function runSearch(resetPage){
+  function scoreAndSortCandidates(candidates, hitMap, termWeightMap){
+    if(STATE.sort === 'newest'){
+      candidates.sort(function(a, b){ return b - a; });
+      return;
+    }
+    if(STATE.sort === 'oldest'){
+      candidates.sort(function(a, b){ return a - b; });
+      return;
+    }
+    if(STATE.sort === 'likes'){
+      candidates.sort(function(a, b){
+        var dl = LK[b] - LK[a];
+        if(dl !== 0) return dl;
+        return b - a;
+      });
+      return;
+    }
+    // 'rel' — Best match: exact phrase/body density + term rarity/coverage + community likes + FBI/attachment signal
+    candidates.sort(function(a, b){
+      var sa = (hitMap && hitMap.get(a) ? Math.min(hitMap.get(a), 18) * 1.4 : 0)
+        + (termWeightMap && termWeightMap.get(a) ? termWeightMap.get(a) : 0)
+        + LK[a] * 2.6
+        + (AU[a] === CKRET_AID ? 1.8 : 0)
+        + (ATT_SET.has(a) ? 0.45 : 0);
+      var sb = (hitMap && hitMap.get(b) ? Math.min(hitMap.get(b), 18) * 1.4 : 0)
+        + (termWeightMap && termWeightMap.get(b) ? termWeightMap.get(b) : 0)
+        + LK[b] * 2.6
+        + (AU[b] === CKRET_AID ? 1.8 : 0)
+        + (ATT_SET.has(b) ? 0.45 : 0);
+      if(sb !== sa) return sb - sa;
+      return a - b;
+    });
+  }
+
+  async function runSearch(resetPage, pushHistory){
     if(!META) return;
     STATE.mode = 'search';
     STATE.targetPost = null;
     STATE.returnState = null;
     elCtxSlot.innerHTML = '';
-    setActiveTab('search');
 
+    var prevQ = STATE.q;
     STATE.q = elQ.value.trim();
     STATE.author = elAuthor.value.trim().replace(/\s*\([\d,]+\)\s*$/, '').trim();
     STATE.yfrom = elYFrom.value;
     STATE.yto = elYTo.value;
-    STATE.sort = elSort.value;
     STATE.att = elAtt.checked;
+
+    // Auto-select Best match when starting a fresh keyword search unless user explicitly chose a sort
+    if(STATE.q && !prevQ && !STATE.userPickedSort){
+      elSort.value = 'rel';
+      elMobSort.value = 'rel';
+    }
+    STATE.sort = elSort.value;
+    elMobSort.value = STATE.sort;
+
     if(resetPage) STATE.rpage = 1;
     updateHistHighlight();
-    syncUrl();
+    updateContribHighlight();
+    renderActiveChips();
 
     var hasQuery = STATE.q.length > 0;
     var hasNonYear = !!(STATE.author || STATE.att);
     var hasFilters = !!(hasNonYear || STATE.yfrom || STATE.yto);
 
-    if(!hasQuery && !hasFilters){
-      // Default landing view: restore full archive histogram and show Page 1
+    if(!hasQuery && !hasFilters && STATE.sort !== 'likes'){
       updateHistogramFromIndices([], false);
-      await renderBrowsePage(1, null, false);
+      STATE.activeCurated = 'page1';
+      updateCuratedHighlight();
+      await renderBrowsePage(1, null, false, !!pushHistory);
       return;
     }
 
-    elStatus.textContent = 'Searching 64,378 posts…';
+    syncUrl(!!pushHistory);
+    elStatus.textContent = 'Searching ' + META.total_posts.toLocaleString() + ' posts…';
     elResults.innerHTML = '<div class="dz-loading">Searching archive…</div>';
 
     try {
-    var parsed = parseQuery(STATE.q);
-    STATE.exactPhrases = parsed.phrases;
-    STATE.highlightTerms = parsed.highlight;
+      var parsed = parseQuery(STATE.q);
+      STATE.exactPhrases = parsed.phrases;
+      STATE.highlightTerms = parsed.highlight;
 
-    var preYearCandidates;
+      var preYearCandidates;
+      var hitMap = null;
+      var termWeightMap = null;
 
-    if(hasQuery){
-      if(!parsed.positives.length && !parsed.phrases.length){
-        updateHistogramFromIndices([], false);
-        elStatus.textContent = 'Enter a keyword longer than 1 character (common glue words like "the" or "and" are skipped unless part of a phrase).';
-        elResults.innerHTML = '<div class="dz-empty"><strong>Try a more specific search term</strong>Search a suspect name, location, piece of evidence, or forum handle.</div>';
-        renderPager(1, 1, function(){});
-        return;
-      }
-
-      // Fetch positive term posting lists in parallel
-      var posLists = await Promise.all(parsed.positives.map(resolveTermSpec));
-      // Sort shortest first for fast intersection
-      posLists.sort(function(a, b){ return a.length - b.length; });
-      preYearCandidates = posLists.length ? posLists[0].slice() : [];
-      for(var i = 1; i < posLists.length && preYearCandidates.length; i++){
-        preYearCandidates = intersectSorted(preYearCandidates, posLists[i]);
-      }
-
-      // Apply negative exclusions
-      if(parsed.negatives.length && preYearCandidates.length){
-        var negLists = await Promise.all(parsed.negatives.map(resolveTermSpec));
-        var negUnion = unionSorted(negLists);
-        preYearCandidates = subtractSorted(preYearCandidates, negUnion);
-      }
-
-      // Apply author + attachment filters BEFORE exact phrase verification
-      preYearCandidates = applyNonYearFilters(preYearCandidates);
-
-      // Exact phrase check if quoted phrases present
-      if(parsed.phrases.length && preYearCandidates.length){
-        var cacheKey = parsed.phrases.join('\x00') + '|' + preYearCandidates.length + '|' + preYearCandidates[0] + '|' + preYearCandidates[preYearCandidates.length - 1];
-        if(STATE.phraseVerifiedCache.has(cacheKey)){
-          preYearCandidates = STATE.phraseVerifiedCache.get(cacheKey);
-        } else {
-          preYearCandidates = await verifyExactPhrases(preYearCandidates, parsed.phrases);
-          STATE.phraseVerifiedCache.set(cacheKey, preYearCandidates);
+      if(hasQuery){
+        if(!parsed.positives.length && !parsed.phrases.length){
+          updateHistogramFromIndices([], false);
+          elStatus.textContent = 'Enter a keyword longer than 1 character (common glue words are skipped unless inside quotes).';
+          elResults.innerHTML = '<div class="dz-empty"><strong>Try a more specific search term</strong>Search a suspect name, location, piece of evidence, or forum handle.</div>';
+          renderPager(1, 1, function(){});
+          return;
         }
+
+        // Resolve positive term specs + keep IDF rarity weights for prefix/multi-term relevance
+        var posLists = await Promise.all(parsed.positives.map(resolveTermSpec));
+        termWeightMap = new Map();
+        var totalN = META.total_posts + 1;
+        for(var pIdx = 0; pIdx < posLists.length; pIdx++){
+          var lst = posLists[pIdx];
+          var idf = Math.log(totalN / (lst.length + 1));
+          if(parsed.positives[pIdx].prefix && lst.length < 15000){
+            for(var j = 0; j < lst.length; j++){
+              termWeightMap.set(lst[j], (termWeightMap.get(lst[j]) || 0) + idf);
+            }
+          }
+        }
+
+        posLists.sort(function(a, b){ return a.length - b.length; });
+        preYearCandidates = posLists.length ? posLists[0].slice() : [];
+        for(var i = 1; i < posLists.length && preYearCandidates.length; i++){
+          preYearCandidates = intersectSorted(preYearCandidates, posLists[i]);
+        }
+
+        if(parsed.negatives.length && preYearCandidates.length){
+          var negLists = await Promise.all(parsed.negatives.map(resolveTermSpec));
+          var negUnion = unionSorted(negLists);
+          preYearCandidates = subtractSorted(preYearCandidates, negUnion);
+        }
+
+        preYearCandidates = applyNonYearFilters(preYearCandidates);
+
+        if(parsed.phrases.length && preYearCandidates.length){
+          var cacheKey = parsed.phrases.join('\x00') + '|' + preYearCandidates.length + '|' + preYearCandidates[0] + '|' + preYearCandidates[preYearCandidates.length - 1];
+          if(STATE.phraseVerifiedCache.has(cacheKey)){
+            var cached = STATE.phraseVerifiedCache.get(cacheKey);
+            preYearCandidates = cached.verified.slice();
+            hitMap = cached.hitMap;
+          } else {
+            var res = await verifyExactPhrases(preYearCandidates, parsed.phrases);
+            STATE.phraseVerifiedCache.set(cacheKey, res);
+            preYearCandidates = res.verified.slice();
+            hitMap = res.hitMap;
+          }
+        } else if(STATE.sort === 'rel' && preYearCandidates.length > 0 && preYearCandidates.length <= 200){
+          // Fast client-side TF boost when candidate set is compact
+          var loaded = await fetchPostsByIndices(preYearCandidates);
+          var pat = buildTermRegex(parsed.highlight);
+          hitMap = new Map();
+          if(pat){
+            for(var li = 0; li < loaded.length; li++){
+              var bTxt = loaded[li].row[6] || '';
+              var cnt = countMatches(bTxt, pat);
+              if(cnt > 0) hitMap.set(loaded[li].idx, Math.min(cnt, 12) * 2);
+            }
+          }
+        }
+
+        updateHistogramFromIndices(preYearCandidates, true);
+      } else if(hasNonYear){
+        var all = new Array(META.total_posts);
+        for(var k = 0; k < META.total_posts; k++) all[k] = k;
+        preYearCandidates = applyNonYearFilters(all);
+        updateHistogramFromIndices(preYearCandidates, true);
+      } else if(!STATE.yfrom && !STATE.yto && STATE.sort === 'likes'){
+        // Most-Liked Reference Posts (all posts with >=1 community like)
+        preYearCandidates = [];
+        for(var lkIdx = 0; lkIdx < LK.length; lkIdx++){
+          if(LK[lkIdx] > 0) preYearCandidates.push(lkIdx);
+        }
+        updateHistogramFromIndices(preYearCandidates, true);
+      } else {
+        var allY = new Array(META.total_posts);
+        for(var m = 0; m < META.total_posts; m++) allY[m] = m;
+        preYearCandidates = allY;
+        updateHistogramFromIndices([], false);
       }
 
-      // Update adaptive histogram from pre-year matches so all matching years stay visible
-      updateHistogramFromIndices(preYearCandidates, true);
-    } else if(hasNonYear) {
-      // Author or attachment filter without keywords
-      var all = new Array(META.total_posts);
-      for(var k = 0; k < META.total_posts; k++) all[k] = k;
-      preYearCandidates = applyNonYearFilters(all);
-      updateHistogramFromIndices(preYearCandidates, true);
-    } else {
-      // Year-only filter (keep full archive bars visible with active year highlighted)
-      var allY = new Array(META.total_posts);
-      for(var m = 0; m < META.total_posts; m++) allY[m] = m;
-      preYearCandidates = allY;
-      updateHistogramFromIndices([], false);
-    }
+      var candidates = applyYearFilter(preYearCandidates);
+      scoreAndSortCandidates(candidates, hitMap, termWeightMap);
 
-    var candidates = applyYearFilter(preYearCandidates);
-    if(STATE.sort === 'newest'){
-      candidates.sort(function(a, b){ return b - a; });
-    } else if(STATE.sort === 'oldest'){
-      candidates.sort(function(a, b){ return a - b; });
-    }
-
-    STATE.matchedIdxs = candidates;
-    await renderSearchPage(STATE.rpage);
-    } catch (err) {
+      STATE.matchedIdxs = candidates;
+      await renderSearchPage(STATE.rpage, false);
+    } catch (err){
       console.error(err);
       elStatus.textContent = 'Search request failed.';
       elResults.innerHTML = '<div class="dz-empty"><strong>Could not fetch archive data</strong>' + escHtml(err.message || String(err)) + '</div>';
@@ -872,15 +2098,16 @@
     }
   }
 
-  async function renderSearchPage(pageNum){
+  async function renderSearchPage(pageNum, pushHistory){
     var total = STATE.matchedIdxs.length;
     var totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
     STATE.rpage = Math.max(1, Math.min(pageNum, totalPages));
-    syncUrl();
+    syncUrl(!!pushHistory);
+    renderActiveChips();
 
     if(!total){
       elStatus.innerHTML = '<strong>0</strong> matching posts.';
-      elResults.innerHTML = '<div class="dz-empty"><strong>No matching posts found</strong>Try broadening your date range, removing an author filter, or checking spelling.</div>';
+      elResults.innerHTML = '<div class="dz-empty"><strong>No matching posts found</strong>Try broadening your date range, clearing an author filter, or checking spelling.</div>';
       renderPager(1, 1, function(){});
       return;
     }
@@ -890,56 +2117,92 @@
     elResults.innerHTML = '<div class="dz-loading">Loading posts…</div>';
     var items = await fetchPostsByIndices(slice);
 
-    var descParts = [];
-    if(STATE.q) descParts.push('for <strong>' + escHtml(STATE.q) + '</strong>');
-    if(STATE.author) descParts.push('by <strong>' + escHtml(STATE.author) + '</strong>');
-    if(STATE.yfrom || STATE.yto) descParts.push('in <strong>' + (STATE.yfrom || '2008') + '–' + (STATE.yto || '2025') + '</strong>');
-    if(STATE.att) descParts.push('with attachments');
+    var authorNote = '';
+    if(STATE.author){
+      var aidSet = resolveMatchingAuthorIds(STATE.author);
+      if(aidSet && aidSet.size > 1){
+        var sampleNames = Array.from(aidSet).slice(0, 3).map(function(id){ return META.authors[id][0]; });
+        authorNote = ' · ' + aidSet.size + ' matching authors (' + escHtml(sampleNames.join(', ')) + (aidSet.size > 3 ? '…' : '') + ')';
+      }
+    }
 
-    elStatus.innerHTML = 'Showing <strong>' + (start + 1).toLocaleString() + '–' + Math.min(start + slice.length, total).toLocaleString() + '</strong> of <strong>' + total.toLocaleString() + '</strong> matching posts ' + descParts.join(' ');
+    elStatus.innerHTML = 'Showing <strong>' + (start + 1).toLocaleString() + '–' + Math.min(start + slice.length, total).toLocaleString() + '</strong> of <strong>' + total.toLocaleString() + '</strong> matching posts' + authorNote;
     elResults.innerHTML = items.map(function(it){
-      return renderPostCard(it, STATE.highlightTerms, false);
+      return renderPostCard(it, STATE.highlightTerms, false, true);
     }).join('');
     wirePostActions();
-    renderPager(STATE.rpage, totalPages, function(p){ renderSearchPage(p); });
+    renderPager(STATE.rpage, totalPages, function(p){ renderSearchPage(p, true); });
   }
 
-  async function renderBrowsePage(pageNum, targetPost, isContext){
+  function renderStickyContextBar(pageNum, targetPost, targetAuthor){
+    var hasReturn = !!(STATE.returnState && STATE.returnState.matchedIdxs && STATE.returnState.matchedIdxs.length);
+    elCtxSlot.innerHTML =
+      '<div class="dz-ctx-bar" role="region" aria-label="Thread context navigation">' +
+        '<div class="dz-ctx-info">' +
+          '<span class="dz-ctx-dot" aria-hidden="true"></span>' +
+          '<span>Viewing <strong>Original Page ' + pageNum.toLocaleString() + '</strong> of ' + META.total_pages.toLocaleString() + '</span>' +
+          (targetPost
+            ? ('<span class="dz-ctx-tag">Post #' + targetPost.toLocaleString() + (targetAuthor ? (' · ' + escHtml(targetAuthor)) : '') + '</span>')
+            : '') +
+        '</div>' +
+        '<div class="dz-ctx-acts">' +
+          (targetPost ? '<button type="button" class="dz-ctx-btn gold" id="dz-ctx-jump">↓ Jump to #' + targetPost.toLocaleString() + '</button>' : '') +
+          '<button type="button" class="dz-ctx-btn" id="dz-ctx-prev"' + (pageNum <= 1 ? ' disabled' : '') + '>‹ Page ' + Math.max(1, pageNum - 1).toLocaleString() + '</button>' +
+          '<button type="button" class="dz-ctx-btn" id="dz-ctx-next"' + (pageNum >= META.total_pages ? ' disabled' : '') + '>Page ' + Math.min(META.total_pages, pageNum + 1).toLocaleString() + ' ›</button>' +
+          (hasReturn
+            ? '<button type="button" class="dz-ctx-btn primary" id="dz-back-search">← Back to search results</button>'
+            : '<button type="button" class="dz-ctx-btn primary" id="dz-back-search">← Browse archive</button>') +
+        '</div>' +
+      '</div>';
+
+    var jBtn = document.getElementById('dz-ctx-jump');
+    if(jBtn && targetPost){
+      jBtn.addEventListener('click', function(){
+        var el = document.getElementById('post-' + targetPost);
+        if(el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    var prevBtn = document.getElementById('dz-ctx-prev');
+    if(prevBtn && pageNum > 1){
+      prevBtn.addEventListener('click', function(){ renderBrowsePage(pageNum - 1, null, true, true); });
+    }
+    var nextBtn = document.getElementById('dz-ctx-next');
+    if(nextBtn && pageNum < META.total_pages){
+      nextBtn.addEventListener('click', function(){ renderBrowsePage(pageNum + 1, null, true, true); });
+    }
+    var backBtn = document.getElementById('dz-back-search');
+    if(backBtn){
+      backBtn.addEventListener('click', function(){
+        var rs = STATE.returnState;
+        STATE.returnState = null;
+        STATE.targetPost = null;
+        elCtxSlot.innerHTML = '';
+        if(rs){
+          STATE.mode = 'search';
+          STATE.matchedIdxs = rs.matchedIdxs;
+          STATE.rpage = rs.rpage;
+          STATE.highlightTerms = rs.highlightTerms;
+          renderSearchPage(STATE.rpage, true);
+        } else {
+          resetAllFilters();
+        }
+      });
+    }
+  }
+
+  async function renderBrowsePage(pageNum, targetPost, isContext, pushHistory){
     if(!META) return;
     var p = Math.max(1, Math.min(Number(pageNum) || 1, META.total_pages));
     STATE.mode = isContext ? 'context' : 'browse';
     STATE.bpage = p;
     STATE.targetPost = targetPost || null;
-    setActiveTab(STATE.mode);
-    syncUrl();
-
-    if(isContext && STATE.returnState){
-      elCtxSlot.innerHTML =
-        '<div class="dz-ctx-bar">' +
-          '<span>Viewing <strong>Original Page ' + p.toLocaleString() + '</strong>' + (targetPost ? ' (highlighted Post #' + targetPost.toLocaleString() + ')' : '') + ' in full chronological context.</span>' +
-          '<button type="button" id="dz-back-search">← Back to search results</button>' +
-        '</div>';
-      document.getElementById('dz-back-search').addEventListener('click', function(){
-        var rs = STATE.returnState;
-        STATE.returnState = null;
-        STATE.mode = 'search';
-        STATE.targetPost = null;
-        elCtxSlot.innerHTML = '';
-        setActiveTab('search');
-        if(rs){
-          STATE.matchedIdxs = rs.matchedIdxs;
-          STATE.rpage = rs.rpage;
-          STATE.highlightTerms = rs.highlightTerms;
-          renderSearchPage(STATE.rpage);
-        } else {
-          runSearch(false);
-        }
-      });
-    } else {
-      elCtxSlot.innerHTML = '';
+    if(!isContext){
+      STATE.activeCurated = (p === 1 ? 'page1' : '');
+      updateCuratedHighlight();
     }
+    renderActiveChips();
+    syncUrl(!!pushHistory);
 
-    // Collect indices belonging to original page p
     var idxs = [];
     for(var i = 0; i < PG.length; i++){
       if(PG[i] === p) idxs.push(i);
@@ -948,17 +2211,34 @@
 
     elResults.innerHTML = '<div class="dz-loading">Loading Original Page ' + p.toLocaleString() + '…</div>';
     var items = await fetchPostsByIndices(idxs);
-    var firstDate = items.length ? formatDate(items[0].row[3]) : '';
-    var lastDate = items.length ? formatDate(items[items.length - 1].row[3]) : '';
+    var firstDate = items.length ? formatDate(items[0].row[3], false) : '';
+    var lastDate = items.length ? formatDate(items[items.length - 1].row[3], false) : '';
     var rangeStr = firstDate === lastDate ? firstDate : (firstDate + ' – ' + lastDate);
 
-    elStatus.innerHTML = '<strong>Original Dropzone Page ' + p.toLocaleString() + ' of ' + META.total_pages.toLocaleString() + '</strong> · ' + items.length + ' posts · ' + rangeStr;
+    var targetAuthor = '';
+    if(targetPost){
+      for(var ti = 0; ti < items.length; ti++){
+        if(items[ti].row[0] === targetPost){
+          var tAid = items[ti].row[2];
+          targetAuthor = META.authors[tAid] ? META.authors[tAid][0] : '';
+          break;
+        }
+      }
+    }
+
+    if(isContext || targetPost){
+      renderStickyContextBar(p, targetPost, targetAuthor);
+    } else {
+      elCtxSlot.innerHTML = '';
+    }
+
+    elStatus.innerHTML = '<strong>Original Page ' + p.toLocaleString() + ' of ' + META.total_pages.toLocaleString() + '</strong> · ' + items.length + ' posts · ' + rangeStr;
     elResults.innerHTML = items.map(function(it){
-      return renderPostCard(it, isContext ? STATE.highlightTerms : [], targetPost && it.row[0] === targetPost);
+      return renderPostCard(it, isContext ? STATE.highlightTerms : [], !!(targetPost && it.row[0] === targetPost), false);
     }).join('');
     wirePostActions();
     renderPager(p, META.total_pages, function(nextP){
-      renderBrowsePage(nextP, null, isContext);
+      renderBrowsePage(nextP, null, isContext, true);
     });
 
     if(targetPost){
@@ -969,14 +2249,39 @@
     }
   }
 
+  function copyTextToClipboard(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
   function wirePostActions(){
     elResults.querySelectorAll('[data-filter-author]').forEach(function(btn){
       btn.addEventListener('click', function(){
         elAuthor.value = btn.getAttribute('data-filter-author');
-        runSearch(true);
-        window.scrollTo({ top: document.querySelector('.dz-panel').offsetTop - 70, behavior: 'smooth' });
+        STATE.activeCurated = (elAuthor.value.toLowerCase() === 'ckret' && !elQ.value) ? 'ckret' : '';
+        updateCuratedHighlight();
+        runSearch(true, true);
+        var anchor = document.querySelector('.dz-search-card');
+        window.scrollTo({ top: anchor ? Math.max(0, anchor.offsetTop - 76) : 0, behavior: 'smooth' });
       });
     });
+
     elResults.querySelectorAll('[data-context-post]').forEach(function(btn){
       btn.addEventListener('click', function(){
         var pn = Number(btn.getAttribute('data-context-post'));
@@ -988,28 +2293,57 @@
             highlightTerms: STATE.highlightTerms
           };
         }
-        renderBrowsePage(pg, pn, true);
+        renderBrowsePage(pg, pn, true, true);
       });
     });
+
     elResults.querySelectorAll('[data-copy-post]').forEach(function(btn){
       btn.addEventListener('click', function(){
         var pn = btn.getAttribute('data-copy-post');
         var url = location.origin + location.pathname + '?post=' + pn;
-        if(navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(url).then(function(){
-            var orig = btn.textContent;
-            btn.textContent = 'Copied';
-            setTimeout(function(){ btn.textContent = orig; }, 1400);
-          });
+        copyTextToClipboard(url).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'Copied';
+          showToast('Link to Post #' + Number(pn).toLocaleString() + ' copied');
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      });
+    });
+
+    elResults.querySelectorAll('[data-kwic-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var postEl = btn.closest('.dz-post');
+        if(!postEl) return;
+        var shortEl = postEl.querySelector('.dz-kwic-short');
+        var fullEl = postEl.querySelector('.dz-kwic-full');
+        if(!shortEl || !fullEl) return;
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        shortEl.hidden = !expanded;
+        fullEl.hidden = expanded;
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.textContent = expanded
+          ? ('▾ Show full post (' + btn.getAttribute('data-len') + ' chars)')
+          : '▴ Show matched excerpt';
+      });
+    });
+
+    elResults.querySelectorAll('[data-att-more]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var row = btn.closest('.dz-att-row');
+        if(!row) return;
+        var extra = row.querySelector('.dz-att-extra');
+        if(extra){
+          extra.hidden = false;
+          extra.style.display = 'contents';
         }
+        btn.remove();
       });
     });
   }
 
-  function jumpToPost(postNum){
+  function jumpToPost(postNum, pushHistory){
     var target = Number(postNum);
     if(!target || !PN) return;
-    // Binary search nearest post_number in PN
     var lo = 0, hi = PN.length - 1, best = 0;
     while(lo <= hi){
       var mid = (lo + hi) >> 1;
@@ -1018,7 +2352,7 @@
       else { hi = mid - 1; }
     }
     var pg = PG[best] || 1;
-    renderBrowsePage(pg, PN[best], false);
+    renderBrowsePage(pg, PN[best], true, !!pushHistory);
   }
 
   function buildHistogram(){
@@ -1028,13 +2362,24 @@
     });
     var html = '';
     for(var y = 2008; y <= 2025; y++){
+      if(y === 2016){
+        html += '<div class="dz-locked-span" title="2016–2018: 0 posts (original moderator thread lock)">' +
+          '<div class="dz-locked-box">' +
+            '<span class="dz-locked-pill dz-locked-pill-full">2016–18 Locked</span>' +
+            '<span class="dz-locked-pill dz-locked-pill-short">Locked</span>' +
+          '</div>' +
+          '<span class="dz-locked-yr">\'16–\'18</span>' +
+        '</div>';
+        y = 2018;
+        continue;
+      }
       var ys = String(y);
-      html += '<button type="button" class="dz-bar-btn" data-yr="' + ys + '">' +
+      html += '<button type="button" class="dz-bar-btn" data-yr="' + ys + '" aria-pressed="false">' +
         '<span class="dz-bar-track">' +
           '<span class="dz-bar-cnt"></span>' +
           '<span class="dz-bar-col"></span>' +
         '</span>' +
-        '<span class="dz-bar-yr"><span class="dz-yr-full">' + ys + '</span><span class="dz-yr-short">\'' + ys.slice(2) + '</span></span>' +
+        '<span class="dz-bar-yr">\'' + ys.slice(2) + '</span>' +
       '</button>';
     }
     elHist.innerHTML = html;
@@ -1048,14 +2393,179 @@
           elYFrom.value = yr;
           elYTo.value = yr;
         }
-        runSearch(true);
+        STATE.activeCurated = '';
+        updateCuratedHighlight();
+        runSearch(true, true);
       });
     });
     updateHistogramFromIndices([], false);
   }
 
+  function buildTopContributors(){
+    var top5 = META.authors.slice(0, 5);
+    var html = top5.map(function(pair){
+      var name = pair[0], cnt = pair[1];
+      return '<button type="button" class="dz-contrib-btn" data-author="' + escHtml(name) + '">' +
+        '<span class="dz-contrib-left">' +
+          '<span class="dz-avatar dz-avatar-sm ' + authorAvatarClass(name) + '" aria-hidden="true">' + escHtml(authorInitials(name)) + '</span>' +
+          '<span class="dz-contrib-name">' + escHtml(name) + '</span>' +
+        '</span>' +
+        '<span class="dz-contrib-cnt">' + cnt.toLocaleString() + '</span>' +
+      '</button>';
+    }).join('');
+
+    // Pinned notable contributor (FBI SA Larry Carr) clearly separated from top-by-count
+    if(CKRET_AID !== -1){
+      var ck = META.authors[CKRET_AID];
+      html += '<button type="button" class="dz-contrib-btn pinned" data-author="' + escHtml(ck[0]) + '" title="Pinned notable contributor: FBI Special Agent Larry Carr (2008)">' +
+        '<span class="dz-contrib-left">' +
+          '<span class="dz-avatar dz-avatar-sm dz-av-fbi" aria-hidden="true">CK</span>' +
+          '<span class="dz-contrib-name">' + escHtml(ck[0]) + '</span>' +
+          '<span class="dz-pin-tag">Pinned · FBI SA</span>' +
+        '</span>' +
+        '<span class="dz-contrib-cnt">' + ck[1].toLocaleString() + '</span>' +
+      '</button>';
+      var ckCnt = document.getElementById('cur-ckret-cnt');
+      if(ckCnt) ckCnt.textContent = ck[1].toLocaleString();
+    }
+    elTopContribs.innerHTML = html;
+    elTopContribs.querySelectorAll('.dz-contrib-btn').forEach(wireContribClick);
+  }
+
+  function renderAllContributorsList(filterStr){
+    var q = (filterStr || '').trim().toLowerCase();
+    var list = META.authors.filter(function(pair){
+      if(!q) return true;
+      var low = pair[0].toLowerCase();
+      if(low.indexOf(q) !== -1) return true;
+      if(low === 'ckret' && ('larry carr fbi'.indexOf(q) !== -1)) return true;
+      return false;
+    }).slice(0, 80);
+
+    elContribScroll.innerHTML = list.map(function(pair){
+      var name = pair[0], cnt = pair[1];
+      var role = ROLE_BADGES[name.toLowerCase()];
+      return '<button type="button" class="dz-contrib-btn" data-author="' + escHtml(name) + '">' +
+        '<span class="dz-contrib-left">' +
+          '<span class="dz-avatar dz-avatar-sm ' + authorAvatarClass(name) + '" aria-hidden="true">' + escHtml(authorInitials(name)) + '</span>' +
+          '<span class="dz-contrib-name">' + escHtml(name) + (role ? (' (' + escHtml(role.shortLbl) + ')') : '') + '</span>' +
+        '</span>' +
+        '<span class="dz-contrib-cnt">' + cnt.toLocaleString() + '</span>' +
+      '</button>';
+    }).join('') || '<div style="padding:8px;font-size:12px;color:var(--muted)">No matching handles</div>';
+
+    elContribScroll.querySelectorAll('.dz-contrib-btn').forEach(wireContribClick);
+    updateContribHighlight();
+  }
+
+  function wireContribClick(btn){
+    btn.addEventListener('click', function(){
+      var a = btn.getAttribute('data-author');
+      if(elAuthor.value.trim().toLowerCase() === a.toLowerCase()){
+        elAuthor.value = '';
+      } else {
+        elAuthor.value = a;
+      }
+      STATE.activeCurated = (elAuthor.value.toLowerCase() === 'ckret' && !elQ.value) ? 'ckret' : '';
+      updateCuratedHighlight();
+      closeMobileRail();
+      runSearch(true, true);
+    });
+  }
+
+  function renderAuthorTypeahead(){
+    var q = elAuthor.value.trim().toLowerCase();
+    var matches = [];
+    for(var i = 0; i < META.authors.length; i++){
+      var name = META.authors[i][0];
+      var low = name.toLowerCase();
+      if(!q || low.indexOf(q) !== -1 || (low === 'ckret' && ('larry carr fbi'.indexOf(q) !== -1))){
+        matches.push(META.authors[i]);
+        if(matches.length >= 10) break;
+      }
+    }
+    if(!matches.length){
+      elAuthorDd.classList.remove('open');
+      return;
+    }
+    elAuthorDd.innerHTML = matches.map(function(pair){
+      var role = ROLE_BADGES[pair[0].toLowerCase()];
+      return '<button type="button" class="dz-author-opt" role="option" data-pick-author="' + escHtml(pair[0]) + '">' +
+        '<span>' + escHtml(pair[0]) + (role ? (' · ' + escHtml(role.label)) : '') + '</span>' +
+        '<span class="dz-ao-cnt">' + pair[1].toLocaleString() + '</span>' +
+      '</button>';
+    }).join('');
+    elAuthorDd.classList.add('open');
+    elAuthorDd.querySelectorAll('[data-pick-author]').forEach(function(opt){
+      opt.addEventListener('mousedown', function(e){
+        e.preventDefault();
+        elAuthor.value = opt.getAttribute('data-pick-author');
+        elAuthorDd.classList.remove('open');
+        STATE.activeCurated = '';
+        updateCuratedHighlight();
+        runSearch(true, true);
+      });
+    });
+  }
+
+  function setMobileRail(open){
+    elRail.classList.toggle('mobile-open', open);
+    elMobFilterBtn.setAttribute('aria-expanded', String(open));
+  }
+  function closeMobileRail(){
+    if(window.innerWidth < 960) setMobileRail(false);
+  }
+
+  function restoreFromUrl(){
+    if(!META) return;
+    var params = new URLSearchParams(location.search);
+    if(params.get('post')){
+      elQ.value = '';
+      elAuthor.value = '';
+      elYFrom.value = '';
+      elYTo.value = '';
+      elAtt.checked = false;
+      updateHistogramFromIndices([], false);
+      jumpToPost(Number(params.get('post')), false);
+    } else if(params.get('page')){
+      elQ.value = '';
+      elAuthor.value = '';
+      elYFrom.value = '';
+      elYTo.value = '';
+      elAtt.checked = false;
+      updateHistogramFromIndices([], false);
+      renderBrowsePage(Number(params.get('page')), null, false, false);
+    } else if(params.get('q') || params.get('author') || params.get('from') || params.get('to') || params.get('att') || params.get('sort') === 'likes'){
+      elQ.value = params.get('q') || '';
+      elAuthor.value = params.get('author') || '';
+      elYFrom.value = params.get('from') || '';
+      elYTo.value = params.get('to') || '';
+      var sParam = params.get('sort') || (params.get('q') ? 'rel' : 'oldest');
+      elSort.value = sParam;
+      elMobSort.value = sParam;
+      STATE.userPickedSort = !!params.get('sort');
+      elAtt.checked = params.get('att') === '1';
+      STATE.rpage = Number(params.get('p')) || 1;
+      STATE.activeCurated = '';
+      updateCuratedHighlight();
+      runSearch(false, false);
+    } else {
+      elQ.value = '';
+      elAuthor.value = '';
+      elYFrom.value = '';
+      elYTo.value = '';
+      elSort.value = 'oldest';
+      elMobSort.value = 'oldest';
+      elAtt.checked = false;
+      STATE.userPickedSort = false;
+      STATE.activeCurated = 'page1';
+      updateCuratedHighlight();
+      updateHistogramFromIndices([], false);
+      renderBrowsePage(1, null, false, false);
+    }
+  }
+
   function initControls(){
-    // Populate year dropdowns
     for(var y = 2008; y <= 2025; y++){
       var o1 = document.createElement('option'); o1.value = String(y); o1.textContent = String(y);
       var o2 = document.createElement('option'); o2.value = String(y); o2.textContent = String(y);
@@ -1063,10 +2573,11 @@
       elYTo.appendChild(o2);
     }
 
-    // Populate author datalist
     var frag = document.createDocumentFragment();
     META.authors.forEach(function(pair, i){
-      AUTHOR_BY_NAME[pair[0].toLowerCase()] = i;
+      var low = pair[0].toLowerCase();
+      AUTHOR_BY_NAME[low] = i;
+      if(low === 'ckret') CKRET_AID = i;
       var opt = document.createElement('option');
       opt.value = pair[0];
       opt.label = pair[0] + ' (' + pair[1].toLocaleString() + ' posts)';
@@ -1079,64 +2590,176 @@
     document.getElementById('st-authors').textContent = META.authors.length.toLocaleString();
     var rTot = (META.redactions.ssn || 0) + (META.redactions.email || 0) + (META.redactions.phone || 0) + (META.redactions.address || 0);
     document.getElementById('st-redactions').textContent = rTot.toLocaleString();
+    document.getElementById('st-red-inline').textContent = rTot.toLocaleString();
+    document.getElementById('st-red-short').textContent = rTot.toLocaleString();
+    elAllAuthorsBtn.textContent = 'All ' + META.authors.length.toLocaleString() + ' →';
+    elContribFilter.placeholder = 'Filter all ' + META.authors.length.toLocaleString() + ' handles…';
 
     buildHistogram();
+    buildTopContributors();
 
     document.getElementById('dz-form').addEventListener('submit', function(e){
       e.preventDefault();
-      runSearch(true);
+      STATE.activeCurated = '';
+      updateCuratedHighlight();
+      closeMobileRail();
+      runSearch(true, true);
     });
-    [elYFrom, elYTo, elSort, elAtt].forEach(function(el){
-      el.addEventListener('change', function(){ runSearch(true); });
-    });
-    elAuthor.addEventListener('change', function(){ runSearch(true); });
 
-    document.getElementById('dz-clear').addEventListener('click', function(){
+    elQ.addEventListener('input', function(){
+      elQClear.classList.toggle('show', elQ.value.length > 0);
+    });
+    elQClear.addEventListener('click', function(){
       elQ.value = '';
-      elAuthor.value = '';
-      elYFrom.value = '';
-      elYTo.value = '';
-      elSort.value = 'oldest';
-      elAtt.checked = false;
-      runSearch(true);
+      elQClear.classList.remove('show');
+      STATE.activeCurated = '';
+      updateCuratedHighlight();
+      runSearch(true, true);
+      elQ.focus();
     });
 
-    elTabSearch.addEventListener('click', function(){
-      STATE.mode = 'search';
-      setActiveTab('search');
-      if(STATE.q || STATE.author || STATE.yfrom || STATE.yto || STATE.att) runSearch(false);
-      else elQ.focus();
-    });
-    elTabBrowse.addEventListener('click', function(){
-      renderBrowsePage(STATE.bpage || 1, null, false);
+    [elYFrom, elYTo, elAtt].forEach(function(el){
+      el.addEventListener('change', function(){
+        STATE.activeCurated = '';
+        updateCuratedHighlight();
+        runSearch(true, true);
+      });
     });
 
-    document.getElementById('dz-jump-page-btn').addEventListener('click', function(){
+    function onSortChange(val){
+      elSort.value = val;
+      elMobSort.value = val;
+      STATE.userPickedSort = true;
+      STATE.activeCurated = (val === 'likes' && !elQ.value && !elAuthor.value && !elYFrom.value && !elYTo.value && !elAtt.checked) ? 'liked' : '';
+      updateCuratedHighlight();
+      runSearch(true, true);
+    }
+    elSort.addEventListener('change', function(){ onSortChange(elSort.value); });
+    elMobSort.addEventListener('change', function(){ onSortChange(elMobSort.value); });
+
+    elAuthor.addEventListener('focus', renderAuthorTypeahead);
+    elAuthor.addEventListener('input', renderAuthorTypeahead);
+    elAuthor.addEventListener('blur', function(){
+      setTimeout(function(){ elAuthorDd.classList.remove('open'); }, 140);
+    });
+    elAuthor.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        elAuthorDd.classList.remove('open');
+        STATE.activeCurated = '';
+        updateCuratedHighlight();
+        closeMobileRail();
+        runSearch(true, true);
+      } else if(e.key === 'Escape'){
+        elAuthorDd.classList.remove('open');
+      }
+    });
+    elAuthor.addEventListener('change', function(){
+      STATE.activeCurated = '';
+      updateCuratedHighlight();
+      runSearch(true, true);
+    });
+
+    // Jump to Page / Post #
+    function doJumpPage(){
       var p = Number(elJumpPage.value);
-      if(p >= 1) renderBrowsePage(p, null, false);
-    });
-    elJumpPage.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){ e.preventDefault(); var p = Number(elJumpPage.value); if(p >= 1) renderBrowsePage(p, null, false); }
-    });
+      if(p >= 1){
+        closeMobileRail();
+        renderBrowsePage(p, null, false, true);
+      }
+    }
+    document.getElementById('dz-jump-page-btn').addEventListener('click', doJumpPage);
+    elJumpPage.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doJumpPage(); } });
 
-    document.getElementById('dz-jump-post-btn').addEventListener('click', function(){
+    function doJumpPost(){
       var pn = Number(elJumpPost.value);
-      if(pn >= 1) jumpToPost(pn);
+      if(pn >= 1){
+        closeMobileRail();
+        jumpToPost(pn, true);
+      }
+    }
+    document.getElementById('dz-jump-post-btn').addEventListener('click', doJumpPost);
+    elJumpPost.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doJumpPost(); } });
+
+    // All 356 contributors toggle
+    elAllAuthorsBtn.addEventListener('click', function(){
+      var open = !elContribAll.classList.contains('open');
+      elContribAll.classList.toggle('open', open);
+      elAllAuthorsBtn.setAttribute('aria-expanded', String(open));
+      elAllAuthorsBtn.textContent = open ? 'Hide list ▴' : ('All ' + META.authors.length.toLocaleString() + ' →');
+      if(open){
+        renderAllContributorsList(elContribFilter.value);
+        elContribFilter.focus();
+      }
     });
-    elJumpPost.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){ e.preventDefault(); var pn = Number(elJumpPost.value); if(pn >= 1) jumpToPost(pn); }
+    elContribFilter.addEventListener('input', function(){
+      renderAllContributorsList(elContribFilter.value);
     });
 
-    document.querySelectorAll('.dz-chip').forEach(function(chip){
-      chip.addEventListener('click', function(){
-        elQ.value = chip.getAttribute('data-q') || '';
-        elAuthor.value = chip.getAttribute('data-author') || '';
+    // Curated Starting Points
+    document.querySelectorAll('#dz-curated .dz-curated-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-curated');
+        var pgAttr = btn.getAttribute('data-page');
+        STATE.activeCurated = id;
+        updateCuratedHighlight();
+        closeMobileRail();
+        if(pgAttr){
+          elQ.value = '';
+          elAuthor.value = '';
+          elYFrom.value = '';
+          elYTo.value = '';
+          elSort.value = 'oldest';
+          elMobSort.value = 'oldest';
+          elAtt.checked = false;
+          STATE.userPickedSort = false;
+          updateHistogramFromIndices([], false);
+          renderBrowsePage(Number(pgAttr), null, false, true);
+          return;
+        }
+        elQ.value = btn.getAttribute('data-q') || '';
+        elAuthor.value = btn.getAttribute('data-author') || '';
         elYFrom.value = '';
         elYTo.value = '';
         elAtt.checked = false;
-        runSearch(true);
+        var s = btn.getAttribute('data-sort') || 'rel';
+        elSort.value = s;
+        elMobSort.value = s;
+        STATE.userPickedSort = true;
+        runSearch(true, true);
       });
     });
+
+    // Mobile Filters drawer & clear
+    elMobFilterBtn.addEventListener('click', function(){
+      setMobileRail(!elRail.classList.contains('mobile-open'));
+    });
+    elRailClose.addEventListener('click', function(){ setMobileRail(false); });
+    elMobClear.addEventListener('click', resetAllFilters);
+
+    // Syntax Tips Popover
+    elHelpBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !elSyntaxPop.classList.contains('open');
+      elSyntaxPop.classList.toggle('open', open);
+      elHelpBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function(e){
+      if(elSyntaxPop.classList.contains('open') && !elSyntaxPop.contains(e.target) && e.target !== elHelpBtn){
+        elSyntaxPop.classList.remove('open');
+        elHelpBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && elSyntaxPop.classList.contains('open')){
+        elSyntaxPop.classList.remove('open');
+        elHelpBtn.setAttribute('aria-expanded', 'false');
+        elHelpBtn.focus();
+      }
+    });
+
+    // Browser Back/Forward support
+    window.addEventListener('popstate', restoreFromUrl);
   }
 
   async function boot(){
@@ -1150,32 +2773,21 @@
       for(var i = 0; i < DY.length; i++){
         YR[i] = new Date(EPOCH_MS + DY[i] * DAY_MS).getUTCFullYear();
       }
+      LK = new Uint16Array(META.total_posts);
+      if(META.lk){
+        var lkKeys = Object.keys(META.lk);
+        for(var k = 0; k < lkKeys.length; k++){
+          var idx = Number(lkKeys[k]);
+          if(idx >= 0 && idx < LK.length) LK[idx] = META.lk[lkKeys[k]];
+        }
+      }
       ATT_SET = new Set(deltaDecode(META.at));
       STOPWORDS = new Set(META.stopwords || []);
       BUCKET_SET = new Set(META.buckets || []);
 
       initControls();
-
-      // Restore deep link from URL query string
-      var params = new URLSearchParams(location.search);
-      if(params.get('post')){
-        jumpToPost(Number(params.get('post')));
-      } else if(params.get('page')){
-        renderBrowsePage(Number(params.get('page')), null, false);
-      } else if(params.get('q') || params.get('author') || params.get('from') || params.get('to') || params.get('att')){
-        elQ.value = params.get('q') || '';
-        elAuthor.value = params.get('author') || '';
-        elYFrom.value = params.get('from') || '';
-        elYTo.value = params.get('to') || '';
-        elSort.value = params.get('sort') || 'oldest';
-        elAtt.checked = params.get('att') === '1';
-        STATE.rpage = Number(params.get('p')) || 1;
-        runSearch(false);
-      } else {
-        // Initial state: show Original Page 1 so visitors immediately see real history
-        renderBrowsePage(1, null, false);
-      }
-    } catch (err) {
+      restoreFromUrl();
+    } catch (err){
       console.error(err);
       elStatus.textContent = 'Could not load Dropzone archive.';
       elResults.innerHTML = '<div class="dz-empty"><strong>Archive failed to load</strong>' + escHtml(err.message || String(err)) + '</div>';

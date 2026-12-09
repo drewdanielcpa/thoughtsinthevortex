@@ -93,6 +93,7 @@ CSS = r'''
   --bg-th:#f2ebdc;
   --bg-code:#efe8d3;
   --bg-hover:#f2ead6;
+  --bg-nav-fade:#fbf7ee;
 
   /* Ink & Typography Colors */
   --ink:#232b2d;
@@ -181,6 +182,7 @@ CSS = r'''
   --bg-th:#152635;
   --bg-code:#172a39;
   --bg-hover:#172b3b;
+  --bg-nav-fade:#0a131c;
 
   --ink:#d7e5e7;
   --text-title:#faf5ea;
@@ -253,10 +255,12 @@ header.top .top-row1{display:contents}
 .brand-mini-vortex{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:contain;will-change:transform;animation:vortex-spin 38s linear infinite reverse;animation-play-state:var(--play-state)}
 .brand-mini-brain{position:relative;z-index:2;width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(5,12,18,.55))}
 
+.top-nav-wrap{display:contents}
 nav.top-nav{display:flex;align-items:center;gap:16px;margin-left:auto}
 nav.top-nav a{font-family:var(--font-ui);font-size:13.5px;font-weight:500;color:var(--text-nav);text-decoration:none;white-space:nowrap;padding:5px 0;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}
 nav.top-nav a:hover{color:var(--coral)}
 nav.top-nav a[aria-current="page"]{color:var(--text-title);font-weight:600;border-bottom:2px solid var(--coral)}
+.nav-more-cue{display:none}
 
 .header-actions{order:3;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
 .nav-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-ui);font-size:12.5px;font-weight:600;color:var(--text-title);background:var(--bg-pill);border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .14s,border-color .14s,color .14s}
@@ -275,8 +279,9 @@ nav.top-nav a[aria-current="page"]{color:var(--text-title);font-weight:600;borde
 /* ============================================================
    SHARED TYPOGRAPHY, SECTION RULES & BUTTONS
    ============================================================ */
-.kicker,.section-rule{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-accent);font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:14px}
-.kicker:after,.section-rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+.kicker,.section-rule{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-accent);font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kicker:after,.section-rule:after{content:"";flex:1;min-width:40px;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+.prov-badge{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--bg-chip);border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
 h1,h2,h3{font-family:var(--font-display);color:var(--text-title);font-weight:800;letter-spacing:.01em}
 h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:6px 0 6px}
 .sub{font-style:italic;color:var(--text-accent);font-size:clamp(17px,2.2vw,20px);margin:0 0 12px}
@@ -291,8 +296,13 @@ h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:6px 0 6px}
 .meta{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
 code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-code);color:var(--text-title);padding:1px 6px;border-radius:4px}
 .about{background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:10px 0 34px;font-size:15.5px;color:var(--text-body);box-shadow:var(--shadow-card)}
-footer{background:var(--bg-footer);border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-family:var(--font-ui);font-size:13.5px;transition:background-color .25s ease}
+footer{background:var(--bg-footer);border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-family:var(--font-ui);font-size:13.5px;transition:background-color .25s ease}
 footer a{color:var(--text-accent)}
+.foot-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line-strong);font-size:13px;font-weight:500}
+.foot-nav a{color:var(--text-title);text-decoration:none}
+.foot-nav a:hover{color:var(--coral);text-decoration:underline}
+.foot-sep{color:var(--line-strong);user-select:none}
+.foot-copy{line-height:1.55}
 .crumb{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;margin:22px 0 6px;color:var(--muted)}
 .crumb a{color:var(--text-accent);text-decoration:none}
 .crumb a:hover{text-decoration:underline}
@@ -326,12 +336,16 @@ main.home-main{padding:0;max-width:none}
 .masthead-lead{font-family:var(--font-serif);font-size:16.5px;line-height:1.62;color:var(--text-body);max-width:580px;margin:0 0 22px}
 .banner-actions{display:flex;flex-wrap:wrap;gap:10px}
 
-/* Telemetry Ledger Ribbon */
-.ledger-bar{background:var(--bg-ledger);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);padding:12px 0;transition:background-color .25s ease}
-.ledger-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+/* Telemetry Ledger Ribbon (Primary FBI Vault + Community & Partner) */
+.ledger-bar{background:var(--bg-ledger);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);padding:11px 0;transition:background-color .25s ease}
+.ledger-stack{display:flex;flex-direction:column;gap:8px}
+.ledger-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.ledger-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:8px;border-top:1px dashed var(--line-strong);font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.ledger-badge{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--gold-badge-bg);border:1px solid var(--gold-border);color:var(--gold-text);white-space:nowrap}
 .ledger-item{display:inline-flex;align-items:baseline;gap:6px}
 .ledger-item:before{content:"◆";color:var(--coral);font-size:9px;transform:translateY(-1px)}
-.ledger-item b{color:var(--text-title);font-size:14px;font-weight:600}
+.ledger-sub .ledger-item:before{color:var(--gold-top)}
+.ledger-item b{color:var(--text-title);font-size:13.5px;font-weight:600}
 
 /* Home Main Canvas */
 .home-canvas{background:var(--bg-canvas-glow),var(--bg);padding:38px 0 56px}
@@ -355,9 +369,14 @@ main.home-main{padding:0;max-width:none}
 .ev-chip b{display:block;font-family:var(--font-mono);font-size:11px;color:var(--text-title);margin-bottom:3px}
 .ev-chip span{display:block;font-family:var(--font-ui);font-size:12px;line-height:1.38;color:var(--muted)}
 
-/* 6-Tile Archive Hub + Gold Interactive Convention */
+/* Balanced 5+2 Archive Hub + Gold Interactive Convention */
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:42px}
 .tiles .tile{grid-column:span 2}
+.tiles.tiles-primary{margin-bottom:28px}
+.tiles.tiles-primary .tile:nth-child(4),
+.tiles.tiles-primary .tile:nth-child(5){grid-column:span 3}
+.tiles.tiles-community{margin-bottom:42px}
+.tiles.tiles-community .tile{grid-column:span 3}
 .tile{position:relative;display:flex;flex-direction:column;gap:9px;background:var(--bg-tile);color:var(--ink);text-decoration:none;border-radius:10px;padding:21px 20px 18px;border:1px solid var(--line);border-top:3px solid var(--tile-top);box-shadow:0 4px 14px rgba(10,22,30,.05);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 .tile:hover{transform:translateY(-3px);border-color:var(--line-strong);border-top-color:var(--coral);box-shadow:var(--shadow-hover);color:var(--ink)}
 .tile.interactive{border:1.5px solid var(--gold-border);border-top:3px solid var(--gold-top);box-shadow:0 4px 16px rgba(196,145,47,.08)}
@@ -763,6 +782,8 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
 .smod-grp{font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--text-coral);padding:8px 8px 4px}
 .smod-item{display:block;padding:8px 10px;border-radius:7px;text-decoration:none;color:var(--ink);border:1px solid transparent}
 .smod-item:hover,.smod-item.sel{background:var(--bg-hover);border-color:var(--gold-border)}
+.smod-item.smod-jump{border:1px dashed var(--gold-border);background:var(--bg-chip);margin-bottom:5px}
+.smod-item.smod-jump:hover,.smod-item.smod-jump.sel{background:var(--bg-hover);border-style:solid;border-color:var(--coral)}
 .smod-item-t{font-size:14px;font-weight:600;color:var(--text-title);line-height:1.3}
 .smod-item-m{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
 .smod-empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:13.5px}
@@ -770,6 +791,22 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
 /* ============================================================
    RESPONSIVE BREAKPOINTS
    ============================================================ */
+@media (max-width:1160px){
+  header.top{position:static}
+  header.top .top-in{flex-direction:column;align-items:stretch;gap:6px;padding:10px 18px 6px}
+  header.top .top-row1{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+  .header-actions{order:0;gap:6px}
+  .top-nav-wrap{position:relative;display:flex;align-items:center;min-width:0;width:100%}
+  nav.top-nav{flex:1;min-width:0;display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;min-height:38px;align-items:center;margin-left:0;padding:0 0 2px;scrollbar-width:none;scroll-behavior:smooth}
+  .top-nav-wrap.has-overflow:not(.at-end) nav.top-nav{padding-right:64px}
+  nav.top-nav::-webkit-scrollbar{display:none}
+  nav.top-nav a{font-size:13.5px;padding:7px 0;white-space:nowrap;flex-shrink:0}
+  .top-nav-wrap.has-overflow:not(.at-end):after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:linear-gradient(90deg,transparent 0%,var(--bg-nav-fade) 58%,var(--bg-nav-fade) 100%);pointer-events:none;z-index:1}
+  .nav-more-cue{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;gap:2px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--stamp-text);background:var(--bg-nav-fade);border:1px solid var(--stamp-border);border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 6px rgba(10,22,30,.08);transition:background .14s,color .14s,border-color .14s}
+  .nav-more-cue:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .nav-more-cue[hidden]{display:none}
+  .abar,.rbar{top:0}
+}
 @media (max-width:1119px){
   .art-shell{display:block}
   .art-toc{display:none}
@@ -784,6 +821,9 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
   .evidence-chips{grid-template-columns:1fr}
   .tiles{grid-template-columns:repeat(2,1fr)}
   .tiles .tile{grid-column:auto}
+  .tiles.tiles-primary .tile:nth-child(4){grid-column:auto}
+  .tiles.tiles-primary .tile:nth-child(5){grid-column:1 / -1}
+  .tiles.tiles-community .tile{grid-column:auto}
   .cover-strip{grid-template-columns:repeat(3,1fr)}
   .foia-stats{grid-template-columns:repeat(2,1fr)}
   .fhead{grid-template-columns:1fr}
@@ -810,17 +850,13 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
   .rbar{top:0}
 }
 @media (max-width:740px){
-  header.top{position:static}
-  header.top .top-in{flex-direction:column;align-items:stretch;gap:6px;padding:10px 14px 6px}
-  header.top .top-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  header.top .top-in{padding:10px 14px 6px}
+  header.top .top-row1{gap:8px}
   .brand{font-size:14.5px;letter-spacing:.05em;gap:7px;min-width:0}
   .brand-logo-mini{width:32px;height:32px}
-  .header-actions{order:0;gap:5px}
+  .header-actions{gap:5px}
   .nav-pill{padding:5px 8px;font-size:12px}
   .nav-pill kbd,.nav-pill.motion-btn{display:none}
-  nav.top-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;min-height:38px;align-items:center;margin-left:0;padding-bottom:2px;scrollbar-width:none}
-  nav.top-nav::-webkit-scrollbar{display:none}
-  nav.top-nav a{font-size:13.5px;padding:7px 0;white-space:nowrap}
 }
 @media (max-width:540px){
   .brand{font-size:13.5px;letter-spacing:.035em;gap:6px}
@@ -830,11 +866,12 @@ body.theme-sepia{--bg:#f2e7cf;--paper:#f8f0dc;--paper-alt:#ece0c4;--ink:#2a2015;
   .nav-pill{padding:5px 8px;min-width:34px;justify-content:center}
   .masthead-h1{font-size:clamp(36px,11vw,48px)}
   .stamp-line{font-size:10px;letter-spacing:.1em}
-  .ledger-inner{justify-content:center;font-size:11.5px;gap:8px 14px}
+  .ledger-inner,.ledger-sub{justify-content:center;font-size:11.5px;gap:8px 14px}
 }
 @media (max-width:600px){
   .wrap{padding:0 16px}
   .tiles{grid-template-columns:1fr}
+  .tiles.tiles-primary .tile:nth-child(5){grid-column:auto}
   .cover-strip{grid-template-columns:repeat(2,1fr)}
   .foia-stats{grid-template-columns:repeat(2,1fr);gap:10px}
   button.fstat{padding:11px 12px}
@@ -934,6 +971,39 @@ THEME_CTRL_JS = r'''<script>
     });
   }
   syncMotionUI();
+
+  // Mobile/Tablet Top-Nav Option A: right-edge fade + clickable More cue + active-link auto-scroll
+  var navWrap = document.querySelector('.top-nav-wrap');
+  var topNav = navWrap && navWrap.querySelector('nav.top-nav');
+  var moreBtn = navWrap && navWrap.querySelector('.nav-more-cue');
+  if (navWrap && topNav) {
+    function syncNavCue(){
+      var hasOv = topNav.scrollWidth > topNav.clientWidth + 6;
+      var atEnd = !hasOv || (topNav.scrollLeft + topNav.clientWidth >= topNav.scrollWidth - 8);
+      navWrap.classList.toggle('has-overflow', hasOv);
+      navWrap.classList.toggle('at-end', atEnd);
+      if (moreBtn) moreBtn.hidden = (!hasOv || atEnd);
+    }
+    function revealActiveNav(){
+      var cur = topNav.querySelector('a[aria-current="page"]');
+      if (cur && topNav.scrollWidth > topNav.clientWidth + 6) {
+        var target = Math.max(0, cur.offsetLeft - Math.round((topNav.clientWidth - cur.offsetWidth) / 2));
+        topNav.scrollLeft = target;
+      }
+      syncNavCue();
+    }
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function(){
+        var step = Math.max(160, Math.round(topNav.clientWidth * 0.65));
+        topNav.scrollBy({ left: step, behavior: 'smooth' });
+      });
+    }
+    topNav.addEventListener('scroll', syncNavCue, { passive: true });
+    window.addEventListener('resize', syncNavCue, { passive: true });
+    revealActiveNav();
+    if (window.requestAnimationFrame) requestAnimationFrame(revealActiveNav);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealActiveNav);
+  }
 })();
 </script>'''
 
@@ -942,10 +1012,10 @@ SEARCH_SVG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-
 SEARCH_MODAL_HTML = r'''<div id="tv-search-modal" role="dialog" aria-modal="true" aria-label="Search site" data-root="__ROOT__">
   <div class="smod-box">
     <div class="smod-head">
-      <input type="search" id="tv-search-in" placeholder="Search write-ups, sections, FOIA requests, files…" autocomplete="off" aria-label="Search Thoughts in the Vortex">
+      <input type="search" id="tv-search-in" placeholder="Search write-ups, sections, FOIA, podcast episodes, or Dropzone…" autocomplete="off" aria-label="Search Thoughts in the Vortex">
       <button type="button" id="tv-search-close">Close</button>
     </div>
-    <div class="smod-meta"><span id="tv-search-stat">Type to search write-ups, sections, and FOIA filings</span><span>↑↓ navigate · Enter open · Esc close</span></div>
+    <div class="smod-meta"><span id="tv-search-stat">Type to search write-ups, sections, FOIA filings, 105 podcast episodes, or Dropzone</span><span>↑↓ navigate · Enter open · Esc close</span></div>
     <div class="smod-results" id="tv-search-res"></div>
   </div>
 </div>
@@ -1009,11 +1079,12 @@ SEARCH_MODAL_HTML = r'''<div id="tv-search-modal" role="dialog" aria-modal="true
 
   function runSearch(){
     if (!idxData) return;
-    var q = (inp.value || '').trim().toLowerCase();
+    var rawQ = (inp.value || '').trim();
+    var q = rawQ.toLowerCase();
     selIdx = -1;
     if (!q) {
-      var featured = idxData.filter(function(x){ return x.type === 'Write-up' || x.type === 'Explore'; }).slice(0, 10);
-      renderGroups(featured, 'Quick links across the archive');
+      var featured = idxData.filter(function(x){ return x.type === 'Write-up' || x.type === 'Explore'; }).slice(0, 12);
+      renderGroups(featured, 'Quick links across the archive (105 podcast episodes & Dropzone searchable)', '');
       return;
     }
     var toks = q.split(/\s+/).filter(Boolean);
@@ -1036,22 +1107,25 @@ SEARCH_MODAL_HTML = r'''<div id="tv-search-modal" role="dialog" aria-modal="true
       if (ok) {
         if (item.type === 'Write-up') score += 4;
         else if (item.type === 'Explore') score += 2;
+        else if (item.type === 'Podcast') score += 1;
         scored.push({ score: score, item: item });
       }
     }
     scored.sort(function(a, b){ return b.score - a.score; });
-    var top = scored.slice(0, 18).map(function(x){ return x.item; });
-    renderGroups(top, scored.length + (scored.length === 1 ? ' match' : ' matches'));
+    var top = scored.slice(0, 20).map(function(x){ return x.item; });
+    renderGroups(top, scored.length + (scored.length === 1 ? ' direct match' : ' direct matches'), rawQ);
   }
 
-  function renderGroups(list, summary){
+  function renderGroups(list, summary, rawQ){
     statEl.textContent = summary;
-    if (!list.length) {
-      resEl.innerHTML = '<div class="smod-empty">No matching pages, sections, or FOIA requests found.</div>';
-      return;
-    }
-    var order = ['Write-up', 'Section', 'FOIA', 'Explore'];
-    var labels = { 'Write-up': 'Write-ups', 'Section': 'Article Sections', 'FOIA': 'FOIA Requests', 'Explore': 'Archive & Tools' };
+    var order = ['Write-up', 'Section', 'FOIA', 'Podcast', 'Explore'];
+    var labels = {
+      'Write-up': 'Write-ups',
+      'Section': 'Article Sections',
+      'FOIA': 'FOIA Requests',
+      'Podcast': 'Cooper Vortex Podcast (Partner Archive)',
+      'Explore': 'Archive & Tools'
+    };
     var byType = {};
     list.forEach(function(it){
       if (!byType[it.type]) byType[it.type] = [];
@@ -1066,6 +1140,17 @@ SEARCH_MODAL_HTML = r'''<div id="tv-search-modal" role="dialog" aria-modal="true
         htmlOut += '<a class="smod-item" href="' + escHtml(href) + '"><div class="smod-item-t">' + escHtml(it.t) + '</div><div class="smod-item-m">' + escHtml(it.m) + '</div></a>';
       });
     });
+    if (rawQ) {
+      if (!list.length) {
+        htmlOut += '<div class="smod-empty">No direct title matches in write-ups, FOIA filings, or episode summaries.</div>';
+      }
+      var encQ = encodeURIComponent(rawQ);
+      htmlOut += '<div class="smod-grp">Deep Archive Search (Community &amp; Partner)</div>';
+      htmlOut += '<a class="smod-item smod-jump" href="' + escHtml(root + 'dropzone/?q=' + encQ) + '"><div class="smod-item-t">Search Dropzone Archive for &ldquo;' + escHtml(rawQ) + '&rdquo; &rarr;</div><div class="smod-item-m">Search 64,378 archived Dropzone.com posts (2008&ndash;2025) &middot; Separate from primary FBI files</div></a>';
+      htmlOut += '<a class="smod-item smod-jump" href="' + escHtml(root + 'podcast/?q=' + encQ) + '"><div class="smod-item-t">Search all 105 Cooper Vortex transcripts for &ldquo;' + escHtml(rawQ) + '&rdquo; &rarr;</div><div class="smod-item-m">Full-text search across 1.88M spoken words &middot; Partner archive</div></a>';
+    } else if (!list.length) {
+      htmlOut = '<div class="smod-empty">No matching pages, sections, or FOIA requests found.</div>';
+    }
     resEl.innerHTML = htmlOut;
   }
 
@@ -1092,8 +1177,9 @@ SEARCH_MODAL_HTML = r'''<div id="tv-search-modal" role="dialog" aria-modal="true
       openModal();
       return;
     }
-    var tag = document.activeElement && document.activeElement.tagName;
-    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+    var ae = document.activeElement;
+    var tag = ae && ae.tagName;
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(ae && ae.isContentEditable)) {
       e.preventDefault();
       openModal();
     }
@@ -1139,9 +1225,9 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
 <link rel="icon" href="{up}favicon.ico" sizes="32x32"><link rel="icon" href="{up}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="{E(S["site_title"])}" href="{up}feed.xml">
 {THEME_BOOT_JS}{FONTS}<link rel="stylesheet" href="{up}assets/site.css?v={CSS_HASH}">{ld_tag}</head><body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="top"><div class="wrap top-in"><div class="top-row1"><a class="brand" href="{up or './'}"><span class="brand-logo-mini" aria-hidden="true"><img class="brand-mini-vortex" src="{up}assets/vortex_medallion.webp" alt="" width="40" height="40"><img class="brand-mini-brain" src="{up}assets/brain_emblem.webp" alt="" width="24" height="24"></span><span>Thoughts in the Vortex</span></a><div class="header-actions"><button type="button" class="nav-pill theme-btn" id="tv-theme-toggle" aria-pressed="false" aria-label="Switch light or dark theme"><span id="tv-theme-ico" aria-hidden="true">☾</span><span id="tv-theme-lbl">Dark</span></button><button type="button" class="nav-pill motion-btn" id="tv-motion-toggle" aria-pressed="false" aria-label="Pause or resume logo animation"><span id="tv-motion-ico" aria-hidden="true">⏸</span><span id="tv-motion-lbl">Motion</span></button><button type="button" class="nav-pill" id="tv-search-open" aria-label="Search site">{SEARCH_SVG}<span>Search</span><kbd>/</kbd></button></div></div><nav class="top-nav" aria-label="Primary">{nav_html}</nav></div></header>
+<header class="top"><div class="wrap top-in"><div class="top-row1"><a class="brand" href="{up or './'}"><span class="brand-logo-mini" aria-hidden="true"><img class="brand-mini-vortex" src="{up}assets/vortex_medallion.webp" alt="" width="40" height="40"><img class="brand-mini-brain" src="{up}assets/brain_emblem.webp" alt="" width="24" height="24"></span><span>Thoughts in the Vortex</span></a><div class="header-actions"><button type="button" class="nav-pill theme-btn" id="tv-theme-toggle" aria-pressed="false" aria-label="Switch light or dark theme"><span id="tv-theme-ico" aria-hidden="true">☾</span><span id="tv-theme-lbl">Dark</span></button><button type="button" class="nav-pill motion-btn" id="tv-motion-toggle" aria-pressed="false" aria-label="Pause or resume logo animation"><span id="tv-motion-ico" aria-hidden="true">⏸</span><span id="tv-motion-lbl">Motion</span></button><button type="button" class="nav-pill" id="tv-search-open" aria-label="Search site">{SEARCH_SVG}<span>Search</span><kbd>/</kbd></button></div></div><div class="top-nav-wrap"><nav class="top-nav" aria-label="Primary">{nav_html}</nav><button type="button" class="nav-more-cue" aria-label="Scroll navigation to more sections" hidden>More ›</button></div></div></header>
 <main id="main-content" class="{wrap_cls}">{body}</main>
-<footer><div class="wrap">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20" target="_blank" rel="noopener">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></footer>
+<footer><div class="wrap"><nav class="foot-nav" aria-label="Footer navigation"><a href="{up or './'}">Home</a><a href="{up}writeups/">Write-ups</a><a href="{up}timeline/">Timeline</a><a href="{up}subfiles/">Subfiles</a><a href="{up}downloads/">FBI Files</a><a href="{up}foia/">FOIA</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}dropzone/">Dropzone Archive</a><a href="{up}podcast/">Cooper Vortex Podcast</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}feedback/">Feedback</a></nav><div class="foot-copy">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20" target="_blank" rel="noopener">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></div></footer>
 {search_html}{THEME_CTRL_JS}
 </body></html>'''
 
@@ -1181,17 +1267,61 @@ PARTS_ALL = json.load(open(parts_path, encoding='utf-8')) if os.path.exists(part
 TOTAL_VAULT_PAGES = sum(n for _, _, n in PARTS_ALL) if PARTS_ALL else 44755
 TOTAL_VAULT_PARTS = len(PARTS_ALL) if PARTS_ALL else 123
 
+# Load Cooper Vortex Podcast metadata & episodes for homepage ledger and global search index
+podcast_json_path = os.path.join(ROOT, 'podcast', 'episodes.json')
+PODCAST_DATA = json.load(open(podcast_json_path, encoding='utf-8')) if os.path.exists(podcast_json_path) else {}
+PODCAST_EPS = PODCAST_DATA.get('episodes', []) if isinstance(PODCAST_DATA, dict) else []
+PODCAST_META = PODCAST_DATA.get('meta', {}) if isinstance(PODCAST_DATA, dict) else {}
+PODCAST_COUNT = int(PODCAST_META.get('episode_count') or len(PODCAST_EPS) or 105)
+PODCAST_HOURS = float(PODCAST_META.get('total_hours') or 189.1)
+PODCAST_WORDS = int(PODCAST_META.get('total_words') or 1881422)
+PODCAST_WORDS_SHORT = f'{PODCAST_WORDS / 1_000_000:.2f}M'
+
 # Collect search index entries and sitemap URLs as we build
 search_index = [
   {'t': 'Write-ups', 'type': 'Explore', 'u': 'writeups/', 'm': 'All long-form NORJAK investigative reports', 's': S.get('intro', '')},
   {'t': S['timeline']['title'], 'type': 'Explore', 'u': S['timeline']['href'], 'm': 'Interactive minute-by-minute Flight 305 timeline (246 entries)', 's': S['timeline']['summary']},
   {'t': 'Subfiles Explorer (1–1,062)', 'type': 'Explore', 'u': 'subfiles/', 'm': 'All 1,062 NORJAK suspect and investigative subfiles with 40 portraits and 5,368 FBI pages', 's': 'subfiles suspects portraits redaction finder cohorts 1062 work copy'},
-  {'t': 'FBI Files (OCR Text & Database)', 'type': 'Explore', 'u': 'downloads/', 'm': 'All 123 FBI Vault parts, 44,755 pages searchable OCR text and SQLite downloads', 's': 'downloads ocr sqlite zip fbi vault 123 parts 44755 pages'},
+  {'t': 'FBI Files (OCR Text & Database)', 'type': 'Explore', 'u': 'downloads/', 'm': f'All {TOTAL_VAULT_PARTS} FBI Vault parts, {TOTAL_VAULT_PAGES:,} pages searchable OCR text and SQLite downloads', 's': f'downloads ocr sqlite zip fbi vault {TOTAL_VAULT_PARTS} parts {TOTAL_VAULT_PAGES} pages'},
   {'t': 'FOIA Tracker', 'type': 'Explore', 'u': 'foia/', 'm': f'{nfoia} primary-source FBI FOIA requests with live daily counters', 's': S.get('foia', {}).get('intro', '')},
   {'t': 'Dropzone Archive (2008–2025)', 'type': 'Explore', 'u': 'dropzone/', 'm': 'Search 64,378 archived community posts from the original Dropzone.com D.B. Cooper thread (separate from FBI files)', 's': 'dropzone skydiveforum forum archive 64378 posts georger skyjack71 ckret 377 snowmman community history'},
-  {'t': 'The Cooper Vortex Podcast Archive', 'type': 'Explore', 'u': 'podcast/', 'm': 'Search all 105 episodes and full speaker-labeled transcripts of Darren Schaefer\'s The Cooper Vortex podcast with suspect % badges and Podbean playback', 's': 'cooper vortex podcast darren schaefer transcripts episodes audio guests suspects podbean russell colbert'},
+  {'t': 'The Cooper Vortex Podcast Archive', 'type': 'Explore', 'u': 'podcast/', 'm': f'Search all {PODCAST_COUNT} episodes and full speaker-labeled transcripts of Darren Schaefer\'s The Cooper Vortex podcast with suspect % badges and Podbean playback', 's': 'cooper vortex podcast darren schaefer transcripts episodes audio guests suspects podbean russell colbert'},
   {'t': 'Feedback & Suggestions', 'type': 'Explore', 'u': 'feedback/', 'm': 'Submit anonymous corrections, leads, or future topic ideas', 's': 'feedback anonymous suggestions tips'},
 ]
+
+# Index all Cooper Vortex Podcast episodes into _search-index.json
+for ep in PODCAST_EPS:
+  ep_num = ep.get('ep')
+  ep_title = (ep.get('title') or '').strip()
+  if not ep_num or not ep_title:
+    continue
+  ep_guests = [g.strip() for g in (ep.get('guests') or []) if g and str(g).strip()]
+  ep_suspects = [sd.get('name', '').strip() for sd in (ep.get('suspect_details') or [])[:5] if sd.get('name')]
+  if not ep_suspects:
+    ep_suspects = [str(x).strip() for x in (ep.get('suspects') or [])[:5] if str(x).strip()]
+  ep_topics = [str(x).strip() for x in (ep.get('topics') or [])[:4] if str(x).strip()]
+  ep_dur = (ep.get('dur') or '').strip()
+  ep_summary = trunc_words(ep.get('summary') or '', 160)
+  meta_parts = [f'Ep. {ep_num}']
+  if ep_guests:
+    meta_parts.append(', '.join(ep_guests[:2]))
+  if ep_dur:
+    meta_parts.append(ep_dur)
+  if ep_suspects:
+    meta_parts.append('Suspects: ' + ', '.join(ep_suspects[:3]))
+  search_index.append({
+    't': f'EP {ep_num}: {ep_title}',
+    'type': 'Podcast',
+    'u': f'podcast/?ep={ep_num}',
+    'm': ' · '.join(meta_parts),
+    's': ' '.join(filter(None, [
+      f'episode {ep_num} ep {ep_num}',
+      ' '.join(ep_guests),
+      ' '.join(ep_suspects),
+      ' '.join(ep_topics),
+      ep_summary,
+    ])),
+  })
 
 sitemap_urls = [
   f'{BASE_URL}/',
@@ -1292,12 +1422,20 @@ body = f'''<section class="masthead-banner" aria-label="Thoughts in the Vortex">
   </div>
 </section>
 <div class="ledger-bar">
-  <div class="wrap ledger-inner">
-    <span class="ledger-item"><b>{TOTAL_VAULT_PAGES:,}</b> FBI Vault Pages</span>
-    <span class="ledger-item"><b>1,062</b> Indexed Subfiles</span>
-    <span class="ledger-item"><b>246</b> Flight 305 Timeline Entries</span>
-    <span class="ledger-item"><b>{n_rep}</b> Long-Form Investigations</span>
-    <span class="ledger-item"><b>{nfoia}</b> Active FOIA Filings</span>
+  <div class="wrap ledger-stack">
+    <div class="ledger-inner">
+      <span class="ledger-item"><b>{TOTAL_VAULT_PAGES:,}</b> FBI Vault Pages</span>
+      <span class="ledger-item"><b>1,062</b> Indexed Subfiles</span>
+      <span class="ledger-item"><b>246</b> Timeline Entries</span>
+      <span class="ledger-item"><b>{n_rep}</b> Reports</span>
+      <span class="ledger-item"><b>{nfoia}</b> FOIA Filings</span>
+    </div>
+    <div class="ledger-sub">
+      <span class="ledger-badge">Community &amp; Partner</span>
+      <span class="ledger-item"><b>64,378</b> Dropzone Posts (2008–2025)</span>
+      <span class="ledger-item"><b>{PODCAST_COUNT}</b> Podcast Episodes</span>
+      <span class="ledger-item"><b>{PODCAST_WORDS_SHORT}</b> Spoken Words</span>
+    </div>
   </div>
 </div>
 <div class="home-canvas">
@@ -1315,15 +1453,19 @@ body = f'''<section class="masthead-banner" aria-label="Thoughts in the Vortex">
       </div>
     </section>
 
-    <div class="section-rule"><span>Explore the Archive</span></div>
-    <nav class="tiles" aria-label="Explore the archive">
+    <div class="section-rule"><span>Primary FBI Vault Research · 01–05</span></div>
+    <nav class="tiles tiles-primary" aria-label="Primary FBI Vault research">
       <a class="tile" href="writeups/"><span class="tile-idx"><span>01 · {n_rep} Investigations</span></span><span class="tk">Write-ups</span><span class="td">{n_rep} long-form primary-source investigations on Flight 305, DNA testing, Elsinore, parachutes, and Tena Bar, each tied directly to FBI Vault scans.</span><span class="tg">Read reports →</span></a>
-      <a class="tile interactive" href="{S["timeline"]["href"]}"><span class="tile-idx"><span>02 · 246 Entries</span><span class="interactive-pill">Interactive</span></span><span class="tk">Flight 305 Timeline</span><span class="td">Flight 305 minute by minute from Portland boarding to Reno touchdown, each entry paired beside the exact FBI page it comes from.</span><span class="tg">Open the wheel →</span></a>
+      <a class="tile interactive" href="{S["timeline"]["href"]}"><span class="tile-idx"><span>02 · 246 Entries</span><span class="interactive-pill">Interactive</span></span><span class="tk">Flight 305 Timeline</span><span class="td">Minute by minute from Portland boarding to Reno touchdown, each entry paired beside the source FBI page it comes from.</span><span class="tg">Open the wheel →</span></a>
       <a class="tile interactive" href="subfiles/"><span class="tile-idx"><span>03 · Folders 1–1,062</span><span class="interactive-pill">Interactive</span></span><span class="tk">Subfiles Explorer</span><span class="td">Every NORJAK suspect and investigative subfile, named and searchable, with 40 suspect portraits and 5,368 linked FBI pages.</span><span class="tg">Explore subfiles →</span></a>
-      <a class="tile" href="downloads/"><span class="tile-idx"><span>04 · {TOTAL_VAULT_PARTS} Vault Parts · {TOTAL_VAULT_PAGES:,} Pages</span></span><span class="tk">Searchable FBI Files</span><span class="td">All {TOTAL_VAULT_PAGES:,} pages of the FBI's Cooper file as downloadable, searchable OCR text with direct links to every scan on vault.fbi.gov.</span><span class="tg">Download &amp; search →</span></a>
-      <a class="tile" href="foia/"><span class="tile-idx"><span>05 · {nfoia} Active Filings</span></span><span class="tk">FOIA Tracker</span><span class="td">{nfoia} FOIA requests hunting missing serials, DNA bench notes, radio tapes, and unredacted files, with live daily wait counters.</span><span class="tg">Track requests →</span></a>
-      <a class="tile interactive" href="dropzone/"><span class="tile-idx"><span>06 · 2008–2025</span><span class="interactive-pill">Interactive</span></span><span class="tk">Dropzone Archive</span><span class="td">Search 64,378 preserved posts from the original Dropzone.com D.B. Cooper thread. Separate from primary FBI records, with personal details redacted inline.</span><span class="tg">Search forum history →</span></a>
-      <a class="tile interactive" href="podcast/"><span class="tile-idx"><span>07 · 105 Episodes</span><span class="interactive-pill">Interactive</span></span><span class="tk">The Cooper Vortex Archive</span><span class="td">Search full speaker-labeled transcripts of Darren Schaefer's podcast by keyword, guest, topic, or suspect, with coverage percentages and click-to-jump Podbean playback.</span><span class="tg">Search podcast transcripts →</span></a>
+      <a class="tile" href="downloads/"><span class="tile-idx"><span>04 · {TOTAL_VAULT_PARTS} Vault Parts · {TOTAL_VAULT_PAGES:,} Pages</span></span><span class="tk">Searchable FBI Files</span><span class="td">Full OCR text pack and SQLite database across all {TOTAL_VAULT_PAGES:,} released pages, with direct links to every scan on vault.fbi.gov.</span><span class="tg">Download &amp; search →</span></a>
+      <a class="tile" href="foia/"><span class="tile-idx"><span>05 · {nfoia} Active Filings</span></span><span class="tk">FOIA Tracker</span><span class="td">{nfoia} active FOIA requests hunting missing serials, DNA bench notes, radio tapes, and unredacted files, with live daily wait counters.</span><span class="tg">Track requests →</span></a>
+    </nav>
+
+    <div class="section-rule section-rule-prov"><span>Community &amp; Partner Archives · 06–07</span><span class="prov-badge">Separate from Primary FBI Files</span></div>
+    <nav class="tiles tiles-community" aria-label="Community and partner archives">
+      <a class="tile interactive" href="dropzone/"><span class="tile-idx"><span>06 · 2008–2025 · 64,378 Posts</span><span class="interactive-pill">Community</span></span><span class="tk">Dropzone Archive</span><span class="td">Preserved Dropzone.com D.B. Cooper mega-thread (2,576 pages). Searchable offline with 628 personal details redacted inline.</span><span class="tg">Search forum history →</span></a>
+      <a class="tile interactive" href="podcast/"><span class="tile-idx"><span>07 · {PODCAST_COUNT} Episodes · {PODCAST_HOURS:.1f} Hrs</span><span class="interactive-pill">Partner</span></span><span class="tk">The Cooper Vortex Archive</span><span class="td">Speaker-labeled transcripts of Darren Schaefer's podcast with suspect % shares, FBI Subfile links, and direct Podbean audio.</span><span class="tg">Search podcast transcripts →</span></a>
     </nav>
 
     <div class="section-rule"><span>Published Investigations · Issues 01–{n_rep:02d}</span></div>
@@ -2169,11 +2311,12 @@ if os.path.exists(rb_path):
     page('Reader · Thoughts in the Vortex', 'Read Thoughts in the Vortex reports in your browser.', rb, 1, 'assets/vortex_logo.jpg', active='writeups', canonical='read/')
   )
 
-# Inject unified B2 Dual-Theme sticky header bar into timeline/index.html if present
+# Inject unified B2 Dual-Theme sticky header bar + Global Search Modal into timeline/index.html if present
 tlp = os.path.join(ROOT, 'timeline', 'index.html')
 if os.path.exists(tlp):
   t = open(tlp, encoding='utf-8').read()
   t = _re.sub(r'<!--tv-bar-->.*?<!--/tv-bar-->', '', t, flags=_re.S)
+  tl_search_html = SEARCH_MODAL_HTML.replace('__ROOT__', '../')
   bar = (
     '<!--tv-bar-->'
     '<style>'
@@ -2181,7 +2324,7 @@ if os.path.exists(tlp):
     ':root[data-motion="paused"] .tv-mini-vortex{animation-play-state:paused!important}'
     '.tv-bar{position:sticky;top:0;z-index:60;background:rgba(251,247,238,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#142d35;border-bottom:1px solid #dcd3be;font-family:"Inter",system-ui,sans-serif;transition:background-color .22s,border-color .22s}'
     ':root[data-theme="dark"] .tv-bar{background:rgba(10,19,28,.92);color:#faf5ea;border-bottom-color:rgba(167,211,206,.16)}'
-    '.tv-bar-in{max-width:1360px;margin:0 auto;padding:8px max(18px, env(safe-area-inset-left, 0px));min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}'
+    '.tv-bar-in{max-width:1360px;margin:0 auto;padding:8px max(18px, env(safe-area-inset-left, 0px));min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap}'
     '.tv-row1{display:contents}'
     '.tv-brand{display:inline-flex;align-items:center;gap:11px;color:#142d35;text-decoration:none;font-family:"Rokkitt",Georgia,serif;font-weight:800;font-size:19px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}'
     ':root[data-theme="dark"] .tv-brand{color:#faf5ea}'
@@ -2191,29 +2334,82 @@ if os.path.exists(tlp):
     ':root[data-theme="dark"] .tv-logo-mini{background:radial-gradient(circle,#17343f 0%,#0a151e 100%);border-color:rgba(167,211,206,.32)}'
     '.tv-mini-vortex{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:contain;animation:tv-vspin 38s linear infinite reverse}'
     '.tv-mini-brain{position:relative;z-index:2;width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(5,12,18,.55))}'
-    '.tv-nav{display:flex;align-items:center;gap:16px;margin-left:auto}'
-    '.tv-nav a{color:#2c464b;text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap;padding:5px 0;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}'
+    '.tv-nav-wrap{display:contents}'
+    '.tv-nav{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:nowrap}'
+    '.tv-nav a{color:#2c464b;text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap;padding:5px 0;border-bottom:2px solid transparent;transition:color .14s,border-color .14s;flex-shrink:0}'
     ':root[data-theme="dark"] .tv-nav a{color:#bdd0d8}'
     '.tv-nav a:hover{color:#c94e35}'
     ':root[data-theme="dark"] .tv-nav a:hover{color:#d95c42}'
     '.tv-nav a[aria-current="page"]{color:#142d35;font-weight:600;border-bottom:2px solid #c94e35}'
     ':root[data-theme="dark"] .tv-nav a[aria-current="page"]{color:#faf5ea;border-bottom-color:#d95c42}'
+    '.tv-more-cue{display:none}'
     '.tv-actions{order:3;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}'
-    '.tv-pill{display:inline-flex;align-items:center;gap:5px;font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;color:#142d35;background:rgba(24,52,59,.055);border:1px solid #c9bea4;border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}'
+    '.tv-pill{display:inline-flex;align-items:center;gap:5px;font-family:"Inter",sans-serif;font-size:12.5px;font-weight:600;color:#142d35;background:rgba(24,52,59,.055);border:1px solid #c9bea4;border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .14s,border-color .14s,color .14s}'
+    '.tv-pill:hover{background:rgba(47,74,76,.12);border-color:#2b5e63}'
+    '.tv-pill kbd{font-family:"JetBrains Mono",monospace;font-size:11px;padding:1px 5px;border-radius:4px;background:rgba(24,52,59,.1);color:#2b5e63}'
+    '.tv-pill svg{width:14px;height:14px;flex-shrink:0}'
     '.tv-pill.theme-p{background:rgba(201,78,53,.11);border-color:rgba(201,78,53,.55);color:#a53b25}'
     ':root[data-theme="dark"] .tv-pill{color:#faf5ea;background:rgba(255,255,255,.055);border-color:rgba(167,211,206,.28)}'
+    ':root[data-theme="dark"] .tv-pill:hover{background:rgba(167,211,206,.14);border-color:#a7d3ce}'
+    ':root[data-theme="dark"] .tv-pill kbd{background:rgba(0,0,0,.4);color:#a7d3ce}'
     ':root[data-theme="dark"] .tv-pill.theme-p{background:rgba(217,92,66,.18);border-color:rgba(217,92,66,.72);color:#f7ae9b}'
     '.tv-pill.theme-p:hover{background:#c94e35;color:#fff;border-color:#c94e35}'
+    '#tv-search-modal{position:fixed;inset:0;z-index:1100;background:rgba(7,14,22,.76);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:64px 14px 20px}'
+    '#tv-search-modal.open{display:flex}'
+    '#tv-search-modal .smod-box{width:100%;max-width:640px;background:#fffdf8;color:#232b2d;border:1.5px solid #c9bea4;border-radius:12px;box-shadow:0 20px 48px rgba(0,0,0,.45);overflow:hidden;font-family:"Inter",system-ui,sans-serif}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-box{background:#11202d;color:#d7e5e7;border-color:rgba(167,211,206,.3)}'
+    '#tv-search-modal .smod-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #dcd3be;background:#f2ebdc}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-head{border-bottom-color:rgba(167,211,206,.16);background:#0d1924}'
+    '#tv-search-modal .smod-head input{flex:1;font:500 15px "Inter",sans-serif;border:1.5px solid #c9bea4;border-radius:7px;padding:8px 11px;background:#fff;color:#232b2d}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-head input{border-color:rgba(167,211,206,.3);background:#0d1924;color:#d7e5e7}'
+    '#tv-search-modal .smod-head input:focus{border-color:#c94e35;outline:none}'
+    '#tv-search-modal .smod-head button{font:600 13px "Inter",sans-serif;background:#c94e35;color:#fff;border:0;border-radius:7px;padding:8px 13px;cursor:pointer;white-space:nowrap}'
+    '#tv-search-modal .smod-head button:hover{background:#d95c42}'
+    '#tv-search-modal .smod-meta{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#58696b;padding:7px 14px;border-bottom:1px solid #dcd3be;display:flex;justify-content:space-between;gap:8px}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-meta{color:#8fa6b0;border-bottom-color:rgba(167,211,206,.16)}'
+    '#tv-search-modal .smod-results{max-height:58vh;overflow-y:auto;padding:8px 10px 12px}'
+    '#tv-search-modal .smod-grp{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#b1412a;padding:8px 8px 4px}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-grp{color:#f4a28e}'
+    '#tv-search-modal .smod-item{display:block;padding:8px 10px;border-radius:7px;text-decoration:none;color:#232b2d;border:1px solid transparent}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-item{color:#d7e5e7}'
+    '#tv-search-modal .smod-item:hover,#tv-search-modal .smod-item.sel{background:#f2ead6;border-color:#c4912f}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-item:hover,:root[data-theme="dark"] #tv-search-modal .smod-item.sel{background:#172b3b;border-color:rgba(214,166,74,.68)}'
+    '#tv-search-modal .smod-item.smod-jump{border:1px dashed #c4912f;background:#f4eee0;margin-bottom:5px}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-item.smod-jump{border-color:rgba(214,166,74,.68);background:rgba(8,17,25,.65)}'
+    '#tv-search-modal .smod-item-t{font-size:14px;font-weight:600;color:#142d35;line-height:1.3}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-item-t{color:#faf5ea}'
+    '#tv-search-modal .smod-item-m{font-size:12px;color:#58696b;margin-top:2px;line-height:1.35}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-item-m{color:#8fa6b0}'
+    '#tv-search-modal .smod-empty{padding:24px 12px;text-align:center;color:#58696b;font-size:13.5px}'
+    ':root[data-theme="dark"] #tv-search-modal .smod-empty{color:#8fa6b0}'
     '@media (prefers-reduced-motion:reduce){.tv-mini-vortex{animation:none!important}}'
-    '@media (max-width:740px){'
+    '@media (max-width:1160px){'
     '.tv-bar{position:static}'
-    '.tv-bar-in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:10px 14px 6px}'
-    '.tv-row1{display:flex;align-items:center;justify-content:space-between;gap:8px}'
-    '.tv-brand{font-size:16px;gap:8px}.tv-logo-mini{width:34px;height:34px}'
-    '.tv-actions{order:0}.tv-pill.motion-p{display:none}'
-    '.tv-nav{display:flex;flex-wrap:nowrap;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;min-height:38px;align-items:center;margin-left:0;padding-bottom:2px;scrollbar-width:none}'
+    '.tv-bar-in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:10px 16px 6px}'
+    '.tv-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}'
+    '.tv-actions{order:0}'
+    '.tv-nav-wrap{position:relative;display:flex;align-items:center;min-width:0;width:100%}'
+    '.tv-nav{flex:1;display:flex;flex-wrap:nowrap;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:14px;min-height:38px;align-items:center;margin-left:0;padding:0 0 2px;scrollbar-width:none;scroll-behavior:smooth}'
+    '.tv-nav-wrap.has-overflow:not(.at-end) .tv-nav{padding-right:64px}'
     '.tv-nav::-webkit-scrollbar{display:none}'
     '.tv-nav a{font-size:13.5px;padding:7px 0;white-space:nowrap}'
+    '.tv-nav-wrap.has-overflow:not(.at-end):after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:linear-gradient(90deg,transparent 0%,#fbf7ee 58%,#fbf7ee 100%);pointer-events:none;z-index:1}'
+    ':root[data-theme="dark"] .tv-nav-wrap.has-overflow:not(.at-end):after{background:linear-gradient(90deg,transparent 0%,#0a131c 58%,#0a131c 100%)}'
+    '.tv-more-cue{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;gap:2px;font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;color:#a53b25;background:#fbf7ee;border:1px solid rgba(201,78,53,.55);border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap}'
+    ':root[data-theme="dark"] .tv-more-cue{color:#f7ae9b;background:#0a131c;border-color:rgba(217,92,66,.72)}'
+    '.tv-more-cue:hover{background:#c94e35;color:#fff;border-color:#c94e35}'
+    '.tv-more-cue[hidden]{display:none}'
+    '}'
+    '@media (max-width:740px){'
+    '.tv-bar-in{padding:10px 14px 6px}'
+    '.tv-brand{font-size:14.5px;letter-spacing:.05em;gap:7px}.tv-logo-mini{width:32px;height:32px}'
+    '.tv-pill{padding:5px 8px;font-size:12px}'
+    '.tv-pill kbd,.tv-pill.motion-p{display:none}'
+    '}'
+    '@media (max-width:540px){'
+    '.tv-brand{font-size:13.5px;letter-spacing:.035em;gap:6px}.tv-logo-mini{width:28px;height:28px}'
+    '#tv-search-open span,#tv-bar-tlbl{display:none}'
+    '.tv-pill{padding:5px 8px;min-width:34px;justify-content:center}'
     '}'
     '</style>'
     '<header class="tv-bar"><div class="tv-bar-in"><div class="tv-row1">'
@@ -2221,8 +2417,9 @@ if os.path.exists(tlp):
     '<div class="tv-actions">'
     '<button type="button" class="tv-pill theme-p" id="tv-bar-theme" aria-label="Switch light or dark theme"><span id="tv-bar-tico">☾</span><span id="tv-bar-tlbl">Dark</span></button>'
     '<button type="button" class="tv-pill motion-p" id="tv-bar-motion" aria-label="Pause or resume motion"><span id="tv-bar-mico">⏸</span><span id="tv-bar-mlbl">Motion</span></button>'
+    f'<button type="button" class="tv-pill" id="tv-search-open" aria-label="Search site">{SEARCH_SVG}<span>Search</span><kbd>/</kbd></button>'
     '</div></div>'
-    '<nav class="tv-nav" aria-label="Primary">'
+    '<div class="tv-nav-wrap"><nav class="tv-nav" aria-label="Primary">'
     '<a href="../writeups/">Write-ups</a>'
     '<a href="../timeline/" aria-current="page">Timeline</a>'
     '<a href="../subfiles/">Subfiles</a>'
@@ -2231,8 +2428,9 @@ if os.path.exists(tlp):
     '<a href="../dropzone/">Dropzone</a>'
     '<a href="../podcast/">Podcast</a>'
     '<a href="../feedback/">Feedback</a>'
-    '</nav></div></header>'
-    '<script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var oc=function(ev){try{if(localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme"))return;}catch(e){}if(ev.matches)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");st();};if(mq.addEventListener)mq.addEventListener("change",oc);else if(mq.addListener)mq.addListener(oc);}new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();})();</script>'
+    '</nav><button type="button" class="tv-more-cue" aria-label="Scroll navigation to more sections" hidden>More ›</button></div></div></header>'
+    + tl_search_html +
+    '<script>(function(){var r=document.documentElement,tb=document.getElementById("tv-bar-theme"),ti=document.getElementById("tv-bar-tico"),tl=document.getElementById("tv-bar-tlbl"),mb=document.getElementById("tv-bar-motion"),mi=document.getElementById("tv-bar-mico"),ml=document.getElementById("tv-bar-mlbl");function st(){var d=r.getAttribute("data-theme")==="dark";if(ti)ti.textContent=d?"☀":"☾";if(tl)tl.textContent=d?"Light":"Dark";if(tb)tb.setAttribute("aria-pressed",String(d));}if(tb)tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";if(n==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");try{localStorage.setItem("tv_site_theme",n);localStorage.setItem("tv-timeline-theme",n);}catch(e){}st();});if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var oc=function(ev){try{if(localStorage.getItem("tv_site_theme")||localStorage.getItem("tv-timeline-theme"))return;}catch(e){}if(ev.matches)r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");st();};if(mq.addEventListener)mq.addEventListener("change",oc);else if(mq.addListener)mq.addListener(oc);}new MutationObserver(st).observe(r,{attributes:true,attributeFilter:["data-theme"]});st();function sm(){var p=r.getAttribute("data-motion")==="paused";if(mi)mi.textContent=p?"▶":"⏸";if(ml)ml.textContent=p?"Paused":"Motion";}if(mb)mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="paused"?"running":"paused";if(n==="paused")r.setAttribute("data-motion","paused");else r.removeAttribute("data-motion");try{localStorage.setItem("tv_motion",n);}catch(e){}sm();});sm();var nw=document.querySelector(".tv-nav-wrap"),nv=nw&&nw.querySelector(".tv-nav"),mc=nw&&nw.querySelector(".tv-more-cue");if(nw&&nv){function sn(){var ov=nv.scrollWidth>nv.clientWidth+6,ae=!ov||(nv.scrollLeft+nv.clientWidth>=nv.scrollWidth-8);nw.classList.toggle("has-overflow",ov);nw.classList.toggle("at-end",ae);if(mc)mc.hidden=(!ov||ae);}function ra(){var c=nv.querySelector("a[aria-current=\'page\']");if(c&&nv.scrollWidth>nv.clientWidth+6){nv.scrollLeft=Math.max(0,c.offsetLeft-Math.round((nv.clientWidth-c.offsetWidth)/2));}sn();}if(mc)mc.addEventListener("click",function(){nv.scrollBy({left:Math.max(160,Math.round(nv.clientWidth*0.65)),behavior:"smooth"});});nv.addEventListener("scroll",sn,{passive:true});window.addEventListener("resize",sn,{passive:true});ra();if(window.requestAnimationFrame)requestAnimationFrame(ra);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ra);}})();</script>'
     '<!--/tv-bar-->'
   )
   t = _re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + bar, t, count=1)

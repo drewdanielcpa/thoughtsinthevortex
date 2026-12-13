@@ -247,7 +247,7 @@ a:hover{color:var(--coral)}
    UNIFIED B2 STICKY HEADER WITH LAYERED MINI VORTEX + BRAIN LOGO
    ============================================================ */
 header.top{position:sticky;top:0;z-index:60;background:var(--bg-header);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background-color .25s ease,border-color .25s ease}
-header.top .top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;padding-top:8px;padding-bottom:8px}
+header.top .top-in{max-width:1260px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding-top:8px;padding-bottom:8px}
 header.top .top-row1{display:contents}
 .brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-title);text-decoration:none;font-size:19px;white-space:nowrap;flex-shrink:0}
 .brand:hover{color:var(--coral)}
@@ -256,8 +256,8 @@ header.top .top-row1{display:contents}
 .brand-mini-brain{position:relative;z-index:2;width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(5,12,18,.55))}
 
 .top-nav-wrap{display:contents}
-nav.top-nav{display:flex;align-items:center;gap:16px;margin-left:auto}
-nav.top-nav a{font-family:var(--font-ui);font-size:13.5px;font-weight:500;color:var(--text-nav);text-decoration:none;white-space:nowrap;padding:5px 0;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}
+nav.top-nav{display:flex;align-items:center;gap:13px;margin-left:auto}
+nav.top-nav a{font-family:var(--font-ui);font-size:13px;font-weight:500;color:var(--text-nav);text-decoration:none;white-space:nowrap;padding:5px 0;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}
 nav.top-nav a:hover{color:var(--coral)}
 nav.top-nav a[aria-current="page"]{color:var(--text-title);font-weight:600;border-bottom:2px solid var(--coral)}
 .nav-more-cue{display:none}
@@ -1205,6 +1205,7 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
   ld_tag = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ''
 
   nav_items = [
+    ('starter', 'Starter Pack', f'{up}db-cooper-starter-pack/'),
     ('writeups', 'Write-ups', f'{up}writeups/'),
     ('timeline', 'Timeline', f'{up}timeline/'),
     ('subfiles', 'Subfiles', f'{up}subfiles/'),
@@ -1223,7 +1224,7 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
   gp_tag = '' if active == 'podcast' else f'<script src="{up}assets/global-player.js?v={GP_HASH}" defer></script>'
 
   return f'''<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)}</title><meta name="description" content="{E(clean_desc)}">
+<title>{E(title)}</title><meta name="description" content="{E(clean_desc)}"><meta name="robots" content="index, follow, max-image-preview:large">
 {canon_tag}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(clean_desc)}"><meta property="og:type" content="{E(og_type)}">{og_url_tag}<meta property="og:image" content="{E(img_url)}">{og_img_extra}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(clean_desc)}"><meta name="twitter:image" content="{E(img_url)}">
@@ -1232,7 +1233,7 @@ def page(title, desc, body, depth=0, og_img=None, active='', canonical='', og_ty
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="top"><div class="wrap top-in"><div class="top-row1"><a class="brand" href="{up or './'}"><span class="brand-logo-mini" aria-hidden="true"><img class="brand-mini-vortex" src="{up}assets/vortex_medallion.webp" alt="" width="40" height="40"><img class="brand-mini-brain" src="{up}assets/brain_emblem.webp" alt="" width="24" height="24"></span><span>Thoughts in the Vortex</span></a><div class="header-actions"><button type="button" class="nav-pill theme-btn" id="tv-theme-toggle" aria-pressed="false" aria-label="Switch light or dark theme"><span id="tv-theme-ico" aria-hidden="true">☾</span><span id="tv-theme-lbl">Dark</span></button><button type="button" class="nav-pill motion-btn" id="tv-motion-toggle" aria-pressed="false" aria-label="Pause or resume logo animation"><span id="tv-motion-ico" aria-hidden="true">⏸</span><span id="tv-motion-lbl">Motion</span></button><button type="button" class="nav-pill" id="tv-search-open" aria-label="Search site">{SEARCH_SVG}<span>Search</span><kbd>/</kbd></button></div></div><div class="top-nav-wrap"><nav class="top-nav" aria-label="Primary">{nav_html}</nav><button type="button" class="nav-more-cue" aria-label="Scroll navigation to more sections" hidden>More ›</button></div></div></header>
 <main id="main-content" class="{wrap_cls}">{body}</main>
-<footer><div class="wrap"><nav class="foot-nav" aria-label="Footer navigation"><a href="{up or './'}">Home</a><a href="{up}writeups/">Write-ups</a><a href="{up}timeline/">Timeline</a><a href="{up}subfiles/">Subfiles</a><a href="{up}downloads/">FBI Files</a><a href="{up}foia/">FOIA</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}dropzone/">Dropzone Archive</a><a href="{up}podcast/">Cooper Vortex Podcast</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}feedback/">Feedback</a></nav><div class="foot-copy">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20" target="_blank" rel="noopener">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></div></footer>
+<footer><div class="wrap"><nav class="foot-nav" aria-label="Footer navigation"><a href="{up or './'}">Home</a><a href="{up}db-cooper-starter-pack/">Starter Pack</a><a href="{up}writeups/">Write-ups</a><a href="{up}timeline/">Timeline</a><a href="{up}subfiles/">Subfiles</a><a href="{up}downloads/">FBI Files</a><a href="{up}foia/">FOIA</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}dropzone/">Dropzone Archive</a><a href="{up}podcast/">Cooper Vortex Podcast</a><span class="foot-sep" aria-hidden="true">·</span><a href="{up}feedback/">Feedback</a></nav><div class="foot-copy">Thoughts in the Vortex · Research on NORJAK / Northwest Orient Flight 305 from the <a href="https://vault.fbi.gov/D-B-Cooper%20" target="_blank" rel="noopener">FBI Vault D.B. Cooper files</a>. Citations read Vault part / PDF page / Bates number.</div></div></footer>
 {search_html}{THEME_CTRL_JS}{gp_tag}
 </body></html>'''
 
@@ -1284,6 +1285,7 @@ PODCAST_WORDS_SHORT = f'{PODCAST_WORDS / 1_000_000:.2f}M'
 
 # Collect search index entries and sitemap URLs as we build
 search_index = [
+  {'t': 'D.B. Cooper Starter Pack (Who Was D.B. Cooper?)', 'type': 'Explore', 'u': 'db-cooper-starter-pack/', 'm': 'Plain-English front door to Flight 305, sketches A & B, evidence, myths vs. reality, and site tools', 's': 'db cooper starter pack who was db cooper norjak flight 305 composite sketch a b parachutes tena bar money tie clip myths reality tina mucklow florence schaffner beginner guide'},
   {'t': 'Write-ups', 'type': 'Explore', 'u': 'writeups/', 'm': 'All long-form NORJAK investigative reports', 's': S.get('intro', '')},
   {'t': S['timeline']['title'], 'type': 'Explore', 'u': S['timeline']['href'], 'm': 'Interactive minute-by-minute Flight 305 timeline (246 entries)', 's': S['timeline']['summary']},
   {'t': 'Subfiles Explorer (1–1,062)', 'type': 'Explore', 'u': 'subfiles/', 'm': 'All 1,062 NORJAK suspect and investigative subfiles with 40 portraits and 5,368 FBI pages', 's': 'subfiles suspects portraits redaction finder cohorts 1062 work copy'},
@@ -1330,6 +1332,7 @@ for ep in PODCAST_EPS:
 
 sitemap_urls = [
   f'{BASE_URL}/',
+  f'{BASE_URL}/db-cooper-starter-pack/',
   f'{BASE_URL}/writeups/',
   f'{BASE_URL}/timeline/',
   f'{BASE_URL}/subfiles/',
@@ -1419,6 +1422,7 @@ body = f'''<section class="masthead-banner" aria-label="Thoughts in the Vortex">
       <h1 class="masthead-h1" aria-label="Thoughts in the Vortex"><span class="word-top">Thoughts in the</span><span class="vortex-word" aria-hidden="true">V{vortex_o_svg}RTEX</span></h1>
       <p class="masthead-lead">Forensic D.B. Cooper research built directly from the FBI Vault archive. Every timeline minute, lab sheet, and suspect subfile is tied to its Vault part, PDF page, and Bates stamp.</p>
       <div class="banner-actions">
+        <a class="btn gold-btn" href="db-cooper-starter-pack/">New Here? D.B. Cooper Starter Pack →</a>
         <a class="btn" href="{home_spot_art}">Read Latest: {E(feat["title"].split(" - ")[0])}</a>
         <a class="btn alt" href="{S["timeline"]["href"]}">Open Flight 305 Timeline</a>
         <a class="btn alt" href="subfiles/">Browse 1,062 Subfiles</a>
@@ -1445,6 +1449,11 @@ body = f'''<section class="masthead-banner" aria-label="Thoughts in the Vortex">
 </div>
 <div class="home-canvas">
   <div class="wrap">
+    <section class="feedback-band" style="margin-bottom:34px;border-color:var(--gold-border);border-left:4px solid var(--gold-top)" aria-label="D.B. Cooper Starter Pack">
+      <p><b>New to D.B. Cooper?</b> Start with the condensed, plain-English <b>D.B. Cooper Starter Pack</b> covering Flight 305, Composite Sketches A &amp; B, the physical evidence, and common myths vs. reality.</p>
+      <a href="db-cooper-starter-pack/" style="border-color:var(--gold-border);color:var(--gold-text)">Open the Starter Pack →</a>
+    </section>
+
     <div class="section-rule"><span>Latest Investigation · {E(feat["date"])}</span></div>
     <section class="spotlight" aria-label="Latest investigation">
       {home_spot_cov}
@@ -1489,6 +1498,7 @@ home_ld = {
   'name': S['site_title'],
   'url': f'{BASE_URL}/',
   'description': S['tagline'],
+  'about': {'@type': 'Person', 'name': 'D. B. Cooper', 'sameAs': 'https://www.wikidata.org/wiki/Q299807'},
 }
 
 os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
@@ -1847,7 +1857,7 @@ for idx_it, it in enumerate(items):
     foot_nav = f'''<div class="art-foot-nav">
   <div class="art-foot-actions">
     <div><a href="../"><b>← Back to {E(it["title"])} overview</b></a></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px">{pdf_links}<a class="apdf" href="../../../feedback/?w={quote(it["slug"])}">Leave feedback →</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">{pdf_links}<a class="apdf" href="../../../db-cooper-starter-pack/">D.B. Cooper Starter Pack</a><a class="apdf" href="../../../feedback/?w={quote(it["slug"])}">Leave feedback →</a></div>
   </div>
   {pn_html}
 </div>'''
@@ -2425,6 +2435,7 @@ if os.path.exists(tlp):
     f'<button type="button" class="tv-pill" id="tv-search-open" aria-label="Search site">{SEARCH_SVG}<span>Search</span><kbd>/</kbd></button>'
     '</div></div>'
     '<div class="tv-nav-wrap"><nav class="tv-nav" aria-label="Primary">'
+    '<a href="../db-cooper-starter-pack/">Starter Pack</a>'
     '<a href="../writeups/">Write-ups</a>'
     '<a href="../timeline/" aria-current="page">Timeline</a>'
     '<a href="../subfiles/">Subfiles</a>'
@@ -2583,6 +2594,7 @@ if pk:
   opts += '<optgroup label="Source packets">' + ''.join(f'<option value="{E(i["slug"])}">{E(i["title"])}</option>' for i in pk) + '</optgroup>'
 opts += (
   '<optgroup label="Elsewhere on the site">'
+  '<option value="starter-pack">D.B. Cooper Starter Pack</option>'
   f'<option value="timeline">{E(S["timeline"]["title"])}</option>'
   '<option value="subfiles">Subfiles Explorer (1–1,062)</option>'
   '<option value="downloads">FBI Files (OCR text and database)</option>'
@@ -2606,7 +2618,7 @@ if os.path.exists(fa_path):
   fa = open(fa_path, encoding='utf-8').read().replace('{{API}}', E(API))
   os.makedirs(os.path.join(ROOT, 'feedback', 'admin'), exist_ok=True)
   open(os.path.join(ROOT, 'feedback', 'admin', 'index.html'), 'w', encoding='utf-8').write(
-    page('Feedback inbox · Thoughts in the Vortex', 'Private', fa, 2, 'assets/og-share.jpg', active='feedback', canonical=None).replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">')
+    page('Feedback inbox · Thoughts in the Vortex', 'Private', fa, 2, 'assets/og-share.jpg', active='feedback', canonical=None).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex,nofollow">')
   )
 
 # Build /dropzone/index.html (Community Forum Archive — separate from FBI files)
@@ -2659,6 +2671,7 @@ for old_ref, new_ref in [
   ('src="assets/', 'src="/assets/'),
   ('href="favicon.ico"', 'href="/favicon.ico"'),
   ('href="feed.xml"', 'href="/feed.xml"'),
+  ('href="db-cooper-starter-pack/', 'href="/db-cooper-starter-pack/'),
   ('href="timeline/', 'href="/timeline/'),
   ('href="subfiles/', 'href="/subfiles/'),
   ('href="writeups/', 'href="/writeups/'),
